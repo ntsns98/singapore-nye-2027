@@ -115,33 +115,41 @@ const DAYS = [
     {time:"00:30", name:"搭地鐵回飯店", q:"Aljunied MRT Station", lat:1.3113, lng:103.8778, desc:"政府大廈站搭綠線到阿裕尼站；當晚地鐵延長營運，但要排隊進站。"}
   ]},
   {id:"D2", date:"1/1（五，元旦）", theme:"雨林冒險、河川生態園、聖誕仙境", color:"#2e8b57", stops:[
+    {time:"08:15", name:"81 飯店公主 出發", q:HOTEL.q, url:HOTEL.url, lat:1.3113, lng:103.8778, desc:"阿裕尼站搭綠線到政府大廈，轉紅線到卡迪站，約 45 分鐘。"},
     {time:"09:00", name:"卡迪地鐵站（Khatib）", q:"Khatib MRT Station", lat:1.4173, lng:103.8329, desc:"轉搭 Mandai 接駁車。"},
     {time:"10:00", name:"Rainforest Wild Adventure", q:"Rainforest Wild Adventure Mandai", url:"https://www.mandai.com/en/tickets-and-passes/single-attractions/rainforest-wild-adventure.html", cost:55, lat:1.4086, lng:103.7867, desc:"西區亞洲雨林＋東區非洲雨林、霍加狓、樹冠滑索。"},
     {time:"14:00", name:"河川生態園 River Wonders", q:"River Wonders Singapore", url:"https://www.mandai.com", cost:45, lat:1.4036, lng:103.7899, desc:"大熊貓、巨大海牛、亞馬遜河探索船（入園後 QR 預約）。"},
     {time:"18:30", name:"Satay by the Bay 晚餐", q:"Satay by the Bay", lat:1.2826, lng:103.8690, desc:"Grab 從萬禮過來最省時。"},
-    {time:"19:30", name:"濱海灣花園 聖誕仙境", q:"Supertree Grove Gardens by the Bay", url:"https://gardensbythebay.com.sg/en/things-to-do/calendar-of-events/christmas-wonderland-presented-by-tripcom.html", cost:16, lat:1.2816, lng:103.8636, desc:"Christmas Wonderland 18:30–23:00，超級樹燈光秀。"}
+    {time:"19:30", name:"濱海灣花園 聖誕仙境", q:"Supertree Grove Gardens by the Bay", url:"https://gardensbythebay.com.sg/en/things-to-do/calendar-of-events/christmas-wonderland-presented-by-tripcom.html", cost:16, lat:1.2816, lng:103.8636, desc:"Christmas Wonderland 18:30–23:00，超級樹燈光秀。"},
+    {time:"22:30", name:"回 81 飯店公主", q:HOTEL.q, url:HOTEL.url, lat:1.3113, lng:103.8778, desc:"海灣舫站或濱海灣站搭地鐵回阿裕尼站，或叫 Grab 約 15 分鐘。"}
   ]},
   {id:"D3", date:"1/2（六）", theme:"環球影城聖誕", color:"#3b6fd8", stops:[
+    {time:"08:00", name:"81 飯店公主 出發", q:HOTEL.q, url:HOTEL.url, lat:1.3113, lng:103.8778, desc:"阿裕尼站搭綠線到歐南園，轉紫線到港灣站，約 35 分鐘。"},
     {time:"08:45", name:"港灣站／怡豐城", q:"VivoCity Singapore", lat:1.2644, lng:103.8222, desc:"從怡豐城 3 樓搭聖淘沙捷運，或在港灣第二大廈搭纜車。"},
     {time:"09:30", name:"新加坡環球影城", q:"Universal Studios Singapore", url:"https://www.rwsentosa.com/en/play/universal-studios-singapore", cost:86, lat:1.2540, lng:103.8238, desc:"A Universal Christmas。週六人多，開園就入場，建議加購快速通關。玩到傍晚。"},
-    {time:"20:00", name:"克拉碼頭 珍寶海鮮", q:"JUMBO Seafood Riverside Point", url:"https://www.jumboseafood.com.sg", lat:1.2898, lng:103.8462, desc:"辣椒螃蟹晚餐；或在怡豐城美食街吃。"}
+    {time:"20:00", name:"克拉碼頭 珍寶海鮮", q:"JUMBO Seafood Riverside Point", url:"https://www.jumboseafood.com.sg", lat:1.2898, lng:103.8462, desc:"辣椒螃蟹晚餐；或在怡豐城美食街吃。"},
+    {time:"21:30", name:"回 81 飯店公主", q:HOTEL.q, url:HOTEL.url, lat:1.3113, lng:103.8778, desc:"克拉碼頭站搭紫線到歐南園轉綠線，或叫 Grab 約 15 分鐘。"}
   ]},
   {id:"D4", date:"1/3（日）", theme:"甘榜格南、福康寧公園、夜間自由行", color:"#e08a1e", stops:[
+    {time:"09:30", name:"81 飯店公主 出發", q:HOTEL.q, url:HOTEL.url, lat:1.3113, lng:103.8778, desc:"阿裕尼站搭綠線 3 站到武吉士。"},
     {time:"10:00", name:"蘇丹回教堂", q:"Sultan Mosque Singapore", url:"https://sultanmosque.sg", lat:1.3022, lng:103.8590, desc:"阿裕尼站搭綠線 3 站到武吉士；入內穿著要保守。"},
     {time:"10:45", name:"阿拉伯街＆哈芝巷", q:"Haji Lane Singapore", lat:1.3008, lng:103.8586, desc:"彩色街屋、文創小店、香水店。"},
     {time:"12:00", name:"Zam Zam 印度煎餅", q:"Zam Zam Restaurant 697 North Bridge Road", lat:1.3026, lng:103.8577, desc:"百年老店午餐。"},
     {time:"14:00", name:"福康寧公園 樹之隧道", q:"Fort Canning Tree Tunnel", lat:1.2946, lng:103.8466, desc:"螺旋梯打卡點。"},
     {time:"15:15", name:"舊禧街警察局", q:"Old Hill Street Police Station", lat:1.2906, lng:103.8487, desc:"彩虹窗戶建築。"},
-    {time:"18:00", name:"烏節路（自由選）", q:"Orchard Road Singapore", lat:1.3040, lng:103.8320, desc:"晚上自由行，也可改小印度；順便到 FairPrice 採買伴手禮。"}
+    {time:"18:00", name:"烏節路（自由選）", q:"Orchard Road Singapore", lat:1.3040, lng:103.8320, desc:"晚上自由行，也可改小印度；順便到 FairPrice 採買伴手禮。"},
+    {time:"21:30", name:"回 81 飯店公主", q:HOTEL.q, url:HOTEL.url, lat:1.3113, lng:103.8778, desc:"烏節站搭地鐵回阿裕尼站，或叫 Grab 約 15–20 分鐘。"}
   ]},
   {id:"D5", date:"1/4（一）", theme:"海洋館、哈利波特、牛車水", color:"#8a5cc2", stops:[
+    {time:"09:30", name:"81 飯店公主 出發", q:HOTEL.q, url:HOTEL.url, lat:1.3113, lng:103.8778, desc:"阿裕尼站搭綠線到歐南園，轉紫線到港灣站，再轉聖淘沙捷運。"},
     {time:"10:30", name:"新加坡海洋館", q:"Singapore Oceanarium Sentosa", url:"https://www.rwsentosa.com", cost:55, lat:1.2583, lng:103.8183, desc:"Singapore Oceanarium，開放時間以官網為準。"},
     {time:"12:30", name:"名勝世界 午餐", q:"Resorts World Sentosa", url:"https://www.rwsentosa.com", lat:1.2565, lng:103.8210, desc:"在聖淘沙名勝世界園區內用餐。"},
     {time:"13:30", name:"哈利波特：魔法幻境", must:true, q:"Harry Potter Visions of Magic WEAVE Resorts World Sentosa", url:"https://www.rwsentosa.com/en/events/harry-potter-visions-of-magic", cost:59, lat:1.2563, lng:103.8203, desc:"WEAVE B1，約 60 分鐘。週一人較少；先在官網確認營運並訂時段。"},
     {time:"15:00", name:"斜坡滑車／西樂索海灘（選配）", q:"Skyline Luge Sentosa", url:"https://www.skylineluge.com", lat:1.2531, lng:103.8137, desc:"有體力再玩，或到海灘散步。"},
     {time:"17:30", name:"牛車水 佛牙寺", q:"Buddha Tooth Relic Temple Singapore", url:"https://www.buddhatoothrelictemple.org.sg", lat:1.2815, lng:103.8443, desc:"傍晚逛街。"},
     {time:"18:30", name:"松發肉骨茶 晚餐", q:"Song Fa Bak Kut Teh Chinatown Point", url:"https://songfa.com.sg", lat:1.2852, lng:103.8448, desc:"胡椒湯頭可續。"},
-    {time:"20:00", name:"濱海灣金沙購物中心", q:"The Shoppes at Marina Bay Sands", url:"https://www.marinabaysands.com/shopping.html", lat:1.2838, lng:103.8591, desc:"夜景、最後採買伴手禮。"}
+    {time:"20:00", name:"濱海灣金沙購物中心", q:"The Shoppes at Marina Bay Sands", url:"https://www.marinabaysands.com/shopping.html", lat:1.2838, lng:103.8591, desc:"夜景、最後採買伴手禮。"},
+    {time:"21:30", name:"回 81 飯店公主", q:HOTEL.q, url:HOTEL.url, lat:1.3113, lng:103.8778, desc:"海灣舫站搭地鐵回阿裕尼站，或叫 Grab 約 15 分鐘。"}
   ]},
   {id:"D6", date:"1/5（二）", theme:"星耀樟宜、返程", color:"#8c959b", stops:[
     {time:"09:30", name:"81 飯店公主 退房", q:HOTEL.q, url:HOTEL.url, lat:1.3113, lng:103.8778, desc:"阿裕尼站搭綠線，在 Expo 轉車到機場，約 35–45 分鐘。"},
