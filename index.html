@@ -68,6 +68,11 @@
   #mapwrap{position:relative}
   #map{height:100%;width:100%;background:#dfe7ea}
   #maperr{display:none;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:14px;padding:20px}
+  .mrtctl{background:#fff;border-radius:8px;box-shadow:0 0 0 2px rgba(0,0,0,.1);padding:6px 8px;font-size:11.5px;line-height:1.5;max-width:170px}
+  .mrtctl label{display:flex;align-items:center;gap:6px;font-weight:700;cursor:pointer}
+  .mrtctl .lg{display:flex;align-items:center;gap:6px;margin-top:2px;color:var(--ink)}
+  .mrtctl .sw{width:14px;height:4px;border-radius:2px;flex:none}
+  .mrtctl .lgwrap{margin-top:4px}
   .pin{border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer}
   .maplibregl-popup-content{padding:10px 12px;font-family:inherit;border-radius:8px}
   .pop-day{font-size:11px;font-weight:700}
@@ -91,7 +96,7 @@
     </header>
     <div class="tabs" id="tabs"></div>
     <div class="list" id="list"></div>
-    <div class="note">地圖上的連線只表示行程順序，不是實際交通路線。點景點可在地圖上定位；「地圖」連到 Google 地圖導航，「官網」連到官方網站。</div>
+    <div class="note">地圖上的連線只表示行程順序，不是實際交通路線。點景點可在地圖上定位；「地圖」連到 Google 地圖導航，「官網」連到官方網站。地鐵資料來自 OpenStreetMap（sgraildata），放大可看站名，點車站可看中文站名。</div>
   </aside>
   <div id="mapwrap"><div id="map"></div><div id="maperr">底圖載入失敗，請確認網路連線後重新整理。</div></div>
 </div>
@@ -247,6 +252,60 @@ DAYS.forEach(day=>{
   });
 });
 
+/* ---------- 地鐵：路線與車站（資料：cheeaun/sgraildata，源自 OpenStreetMap） ---------- */
+const MRT_URL = 'https://cdn.jsdelivr.net/gh/cheeaun/sgraildata/data/v1/sg-rail.geojson';
+const MRT_LINES = [
+  ['red','#d42e12','南北線 NS'], ['green','#009645','東西線 EW'], ['purple','#9900aa','東北線 NE'],
+  ['orange','#fa9e0d','環線 CC'], ['darkslateblue','#005ec4','濱海市區線 DT'], ['brown','#9d5b25','湯申–東海岸線 TE'],
+  ['gray','#748477','輕軌 LRT']
+];
+const mrtColor = ['match',['get','line_color']].concat(MRT_LINES.flatMap(l=>[l[0],l[1]])).concat(['#748477']);
+let mrtOn = true;
+function mrtVisibility(){
+  ['mrt-lines','mrt-stations','mrt-labels'].forEach(id=>{ if(map.getLayer(id)) map.setLayoutProperty(id,'visibility',mrtOn?'visible':'none'); });
+}
+class MrtControl{
+  onAdd(){
+    const el=document.createElement('div'); el.className='maplibregl-ctrl mrtctl';
+    el.innerHTML=`<label><input type="checkbox" id="mrtToggle" checked> 顯示地鐵</label>
+      <div class="lgwrap" id="mrtLegend">${MRT_LINES.map(l=>`<div class="lg"><span class="sw" style="background:${l[1]}"></span>${l[2]}</div>`).join('')}</div>
+      <div id="mrtMsg" style="color:var(--muted);margin-top:3px"></div>`;
+    el.querySelector('#mrtToggle').onchange=e=>{ mrtOn=e.target.checked; el.querySelector('#mrtLegend').style.display=mrtOn?'':'none'; mrtVisibility(); };
+    return el;
+  }
+  onRemove(){}
+}
+map.addControl(new MrtControl(),'top-left');
+async function addMRT(){
+  try{
+    const r = await fetch(MRT_URL); if(!r.ok) throw new Error(r.status);
+    const j = await r.json();
+    const lines = {type:'FeatureCollection',features:j.features.filter(f=>/LineString/.test(f.geometry.type))};
+    const stations = {type:'FeatureCollection',features:j.features.filter(f=>f.geometry.type==='Point'&&f.properties.stop_type==='station')};
+    const before = map.getLayer('route-D1') ? 'route-D1' : undefined;
+    map.addSource('mrt-lines',{type:'geojson',data:lines,attribution:'Rail data © OpenStreetMap contributors via sgraildata'});
+    map.addSource('mrt-stations',{type:'geojson',data:stations});
+    map.addLayer({id:'mrt-lines',type:'line',source:'mrt-lines',layout:{'line-join':'round','line-cap':'round'},
+      paint:{'line-color':mrtColor,'line-width':['interpolate',['linear'],['zoom'],10,1.5,14,4],'line-opacity':.75}},before);
+    map.addLayer({id:'mrt-stations',type:'circle',source:'mrt-stations',minzoom:11,
+      paint:{'circle-radius':['interpolate',['linear'],['zoom'],11,2.5,15,6],'circle-color':'#fff','circle-stroke-color':'#333','circle-stroke-width':1.3}},before);
+    map.addLayer({id:'mrt-labels',type:'symbol',source:'mrt-stations',minzoom:13,
+      layout:{'text-field':['concat',['get','name'],'  ',['get','station_codes']],'text-font':['Noto Sans Regular'],'text-size':11,'text-offset':[0,1.1],'text-anchor':'top'},
+      paint:{'text-color':'#333','text-halo-color':'#fff','text-halo-width':1.5}},before);
+    map.on('click','mrt-stations',e=>{
+      const p=e.features[0].properties;
+      new maplibregl.Popup({offset:8}).setLngLat(e.features[0].geometry.coordinates)
+        .setHTML(`<div class="pop-name">${p['name_zh-Hans']||''} ${p.name}</div><div class="pop-time">${p.station_codes||''}</div>
+          <div class="links"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name+' MRT Station Singapore')}" target="_blank" rel="noopener">地圖</a></div>`).addTo(map);
+    });
+    map.on('mouseenter','mrt-stations',()=>map.getCanvas().style.cursor='pointer');
+    map.on('mouseleave','mrt-stations',()=>map.getCanvas().style.cursor='');
+    mrtVisibility();
+  }catch(err){
+    const m=document.getElementById('mrtMsg'); if(m) m.textContent='地鐵資料載入失敗，請重新整理。';
+  }
+}
+
 let current='ALL';
 map.on('load', ()=>{
   DAYS.forEach(day=>{
@@ -256,6 +315,7 @@ map.on('load', ()=>{
       paint:{'line-color':day.color,'line-width':4,'line-opacity':.85,'line-dasharray':[2,1.5]}});
   });
   applyVisibility();
+  addMRT();
 });
 function applyVisibility(){
   DAYS.forEach(day=>{
