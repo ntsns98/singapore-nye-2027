@@ -73,6 +73,7 @@
   .mrtctl .lg{display:flex;align-items:center;gap:6px;margin-top:2px;color:var(--ink)}
   .mrtctl .sw{width:14px;height:4px;border-radius:2px;flex:none}
   .mrtctl .lgwrap{margin-top:4px}
+  @media (max-width:800px){.mrtctl{font-size:11px;padding:4px 6px}.mrtctl .lgwrap{display:none!important}}
   .pin{border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer}
   .maplibregl-popup-content{padding:10px 12px;font-family:inherit;border-radius:8px}
   .pop-day{font-size:11px;font-weight:700}
@@ -255,11 +256,11 @@ DAYS.forEach(day=>{
 /* ---------- 地鐵：路線與車站（資料：cheeaun/sgraildata，源自 OpenStreetMap） ---------- */
 const MRT_URL = 'https://cdn.jsdelivr.net/gh/cheeaun/sgraildata/data/v1/sg-rail.geojson';
 const MRT_LINES = [
-  ['red','#d42e12','南北線 NS'], ['green','#009645','東西線 EW'], ['purple','#9900aa','東北線 NE'],
-  ['orange','#fa9e0d','環線 CC'], ['darkslateblue','#005ec4','濱海市區線 DT'], ['brown','#9d5b25','湯申–東海岸線 TE'],
-  ['gray','#748477','輕軌 LRT']
+  ['North South Line','#d42e12','南北線 NS'], ['East West Line','#009645','東西線 EW'], ['North East Line','#9900aa','東北線 NE'],
+  ['Circle Line','#fa9e0d','環線 CC'], ['Downtown Line','#005ec4','濱海市區線 DT'], ['Thomson-East Coast Line','#9d5b25','湯申–東海岸線 TE'],
+  ['LRT','#748477','輕軌 LRT']
 ];
-const mrtColor = ['match',['get','line_color']].concat(MRT_LINES.flatMap(l=>[l[0],l[1]])).concat(['#748477']);
+const mrtColor = ['match',['get','name']].concat(MRT_LINES.slice(0,6).flatMap(l=>[l[0],l[1]])).concat(['#748477']);
 let mrtOn = true;
 function mrtVisibility(){
   ['mrt-lines','mrt-stations','mrt-labels'].forEach(id=>{ if(map.getLayer(id)) map.setLayoutProperty(id,'visibility',mrtOn?'visible':'none'); });
