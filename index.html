@@ -96,6 +96,9 @@
   .mrtctl .sw{width:14px;height:4px;border-radius:2px;flex:none}
   .mrtctl .lgwrap{margin-top:4px}
   @media (max-width:800px){.mrtctl{font-size:11px;padding:4px 6px}.mrtctl .lgwrap{display:none!important}}
+  .resetctl button{width:34px;height:34px;display:flex;align-items:center;justify-content:center}
+  .resetctl svg{width:22px;height:22px;transition:transform .1s linear}
+  .resetctl button.tilted{background:#fff4e0}
   .pin{border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer}
   .pin.alt{border:2px dashed #fff;opacity:.85}
   .maplibregl-popup-content{padding:10px 12px;font-family:inherit;border-radius:8px}
@@ -459,6 +462,22 @@ class MrtControl{
   onRemove(){}
 }
 map.addControl(new MrtControl(),'top-left');
+// 回到預設方位：正北朝上、正上方俯視（右鍵拖曳可旋轉、傾斜地圖）
+class ResetViewControl{
+  onAdd(m){
+    const el=document.createElement('div'); el.className='maplibregl-ctrl maplibregl-ctrl-group resetctl';
+    el.innerHTML=`<button type="button" title="回到預設方位（正北朝上、俯視）" aria-label="回到預設方位">
+      <svg viewBox="0 0 24 24"><path d="M12 2.5 15.5 12h-7z" fill="#d1495b"/><path d="M12 21.5 8.5 12h7z" fill="#9aa5aa"/><circle cx="12" cy="12" r="1.6" fill="#fff" stroke="#555" stroke-width=".8"/>
+      <text x="12" y="7.2" text-anchor="middle" font-size="0" fill="#fff">N</text></svg></button>`;
+    const btn=el.querySelector('button'), svg=el.querySelector('svg');
+    const sync=()=>{ svg.style.transform=`rotate(${-m.getBearing()}deg)`; btn.classList.toggle('tilted', Math.abs(m.getBearing())>0.5||m.getPitch()>0.5); };
+    m.on('rotate',sync); m.on('pitch',sync);
+    btn.onclick=()=>m.easeTo({bearing:0,pitch:0,duration:600});
+    return el;
+  }
+  onRemove(){}
+}
+map.addControl(new ResetViewControl(),'top-left');
 const FIRST_ROUTE_LAYER = 'route-D1-rail';
 async function addMRT(){
   try{
