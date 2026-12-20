@@ -244,7 +244,7 @@ const DAYS = [
       desc:"Parkway Parade 購物中心裡的 Shake Shack，漢堡、薯條、奶昔。吃完在附近用 Anywheel App 找最近的停車格借車（停車格位置以 App 地圖為準）。",
       go:{m:'bike', k:'SS-MC', note:'從 Parkway Parade 經地下道進東海岸公園，到 Marine Cove 一帶。'}},
     {time:"14:30", name:"東海岸公園 East Coast Park 騎 Anywheel 共享單車", url:"https://www.nparks.gov.sg", q:"Marine Cove East Coast Park", lat:1.3018, lng:103.91282,
-      desc:"沿海邊自行車道往東騎，邊騎邊停下來看海、拍照，慢慢騎到東海岸潟湖。Anywheel 每 30 分鐘 S$1 起；騎完一定要停進 App 上標「P」的停車格、鎖車並掃停車格的 QR code，在 App 確認行程結束，不然會被罰款。3 人各自用自己的帳號借一台。",
+      desc:"沿海邊自行車道往東騎，邊騎邊停下來看海、拍照，慢慢騎到東海岸潟湖。Anywheel 每 30 分鐘 S$1 起，但每人最少要先儲值 S$10，用不完可能不能退，剩下的額度可以拿來騎早上「巴耶利峇站→174BINGO」、「Heartware→Shake Shack」那兩段；騎完一定要停進 App 上標「P」的停車格、鎖車並掃停車格的 QR code，在 App 確認行程結束，不然會被罰款。3 人各自用自己的帳號借一台。",
       go:{m:'bike', k:'MC-LAG', note:'在東海岸潟湖附近的停車格還車。'}},
     {time:"17:00", name:"(AI)東海岸潟湖小販中心 East Coast Lagoon Food Village 晚餐：沙爹", q:"East Coast Lagoon Food Village", lat:1.30695, lng:103.93494,
       desc:"海邊的熟食中心，沙爹（沙嗲）、炒粿條、辣椒螃蟹，傍晚最熱鬧。熟食中心通常也有甘蔗汁攤。營業時間出發前再確認。", go:grab('叫車回飯店約 20 分鐘。')},
@@ -429,8 +429,8 @@ const BUDGET = [
     ['12/31 吉卜力工作室物語（尖峰價）', S(55)], ['1/1 娘惹文化博物館（含導覽茶點方案）', S(38)], ['1/2 國家美術館', S(20)],
     ['1/2 Nowhere Baths 湯屋 2 小時（週末票）', S(65)], ['1/3 天際線斜坡滑車（2 趟）', S(30)],
     ['1/3 哈利波特：魔法幻境（起價）', S(59)], ['1/4 環球影城（平日價）', S(83)]]},
-  {name:'當地交通（S$84）', twd:Math.round(84*RATE), note:'估算', items:[
-    ['地鐵、聖淘沙捷運，每天約 S$8 × 6 天', S(48)], ['機場來回 Grab 6 人座（3 人分攤）', S(25)], ['1/1 Anywheel 共享單車約 2.5 小時（每 30 分鐘 S$1 起）', S(5)], ['1/1 潟湖回飯店 Grab（3 人分攤）', S(6)]]},
+  {name:'當地交通（S$89）', twd:Math.round(89*RATE), note:'估算', items:[
+    ['地鐵、聖淘沙捷運，每天約 S$8 × 6 天', S(48)], ['機場來回 Grab 6 人座（3 人分攤）', S(25)], ['1/1 Anywheel 儲值（每人最低 S$10，騎約 2.5 小時＋短程）', S(10)], ['1/1 潟湖回飯店 Grab（3 人分攤）', S(6)]]},
   {name:'餐飲 6 天（S$245）', twd:Math.round(245*RATE), note:'熟食中心為主，估算', items:[
     ['12/31 Alani 早午餐、Zam Zam、一家人甜品、晚餐', S(50)], ['1/1 BINGO、MIURA、Shake Shack、潟湖沙爹', S(40)],
     ['1/2 松發肉骨茶、Mr. Coconut、超市買菜自己煮', S(40)], ['1/3 午餐、Ya Kun 下午茶、Taliwang 椰漿飯晚餐', S(50)],
