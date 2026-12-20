@@ -231,15 +231,12 @@ const DAYS = [
     st('VC',"09:15",'上車',"入島車資 S$4，刷卡進站。", sx('往 Beach 方向',1,'名勝世界站 Resorts World',3)),
     st('RW',"09:20",'下車',"", walk('RWSST-USS')),
     {time:"09:30", name:"新加坡環球影城", q:"Universal Studios Singapore", url:"https://www.rwsentosa.com/en/play/universal-studios-singapore", cost:86, lat:1.2542, lng:103.82267,
-      desc:"週六人多，開園就入場，熱門設施先玩，建議加購快速通關。玩到傍晚。", go:walk('USS-RWSST')},
-    st('RW',"17:30",'上車',"", sx('往 Beach 方向',2,'海灘站 Beach',4)),
-    st('BCH',"17:40",'下車',"", walk('BEACH-SIL')),
-    {time:"18:00", name:"(AI)西樂索海灘 看夕陽＆晚餐", q:"Siloso Beach Sentosa", lat:1.25437, lng:103.81333, desc:"沿海灘散步看夕陽（日落約 19:10），晚餐在西樂索海灘一帶的餐廳吃。", go:walk('SIL-BEACH')},
-    st('BCH',"21:00",'上車',"", sx('往 VivoCity 方向',3,'怡豐城站 VivoCity',8)),
-    st('VC',"21:10",'下車',"", walk('VSTA-HBF')),
-    st('HBF',"21:20",'上車',"", mrt('NE','往 Punggol 方向',10,'實龍崗站 Serangoon',['NE:HarbourFront>Serangoon'],25)),
-    st('SER',"21:45",'下車',"", walk('SER-H')),
-    H("22:00","回 布魯姆公寓式酒店","")
+      desc:"週六人多，開園就入場，熱門設施先玩，建議加購快速通關。玩到閉園，晚餐在園區或名勝世界吃。", go:walk('USS-RWSST')},
+    st('RW',"19:30",'上車',"", sx('往 VivoCity 方向',1,'怡豐城站 VivoCity',3)),
+    st('VC',"19:35",'下車',"", walk('VSTA-HBF')),
+    st('HBF',"19:45",'上車',"", mrt('NE','往 Punggol 方向',10,'實龍崗站 Serangoon',['NE:HarbourFront>Serangoon'],25)),
+    st('SER',"20:10",'下車',"", walk('SER-H')),
+    H("20:25","回 布魯姆公寓式酒店","")
   ]},
   {id:"D4", date:"1/3（日）", theme:"斜坡滑車、哈利波特、New Bahru、烏節路", color:"#e08a1e", stops:[
     H("09:00","布魯姆公寓式酒店 出發","", walk('H-SER')),
@@ -299,6 +296,8 @@ const DAYS = [
 /* ---------- 備選清單（候補景點、餐廳） ---------- */
 // 行程裡標成「備選」的點會自動列入；這裡放不在行程裡的候補
 const CANDS = [
+  {name:"(AI)西樂索海灘 Siloso Beach", near:"聖淘沙（1/2、1/3）", q:"Siloso Beach Sentosa", lat:1.25437, lng:103.81333,
+    desc:"原本排在 1/2 環球影城之後。沿海灘散步看夕陽（日落約 19:10），海灘一帶有餐廳可吃晚餐。從名勝世界站搭聖淘沙捷運 2 站到海灘站（Beach），再走約 13 分鐘；1/3 的斜坡滑車也在附近。"},
   {name:"東海岸公園 East Coast Park", near:"近如切（1/1）", q:"East Coast Park Singapore", url:"https://www.nparks.gov.sg", lat:1.30497, lng:103.92708,
     desc:"原本排在 1/4，行程對調後排不下先拿掉。海邊步道，可租腳踏車沿海騎、傍晚看海。從加東一帶走地下道過去，或叫 Grab 約 10 分鐘。"},
   {name:"東海岸潟湖小販中心 East Coast Lagoon Food Village", near:"近如切（1/1）", q:"East Coast Lagoon Food Village", lat:1.30695, lng:103.93494,
@@ -375,7 +374,7 @@ const BUDGET = [
     ['地鐵、聖淘沙捷運，每天約 S$8 × 6 天', S(48)], ['機場來回 Grab 6 人座（3 人分攤）', S(25)]]},
   {name:'餐飲 6 天（S$260）', twd:Math.round(260*RATE), note:'熟食中心為主，估算', items:[
     ['12/31 早餐、金沙午餐、晚餐', S(45)], ['1/1 BINGO、MIURA、加東叻沙、登普西晚餐', S(50)],
-    ['1/2 園區午餐、聖淘沙晚餐', S(55)], ['1/3 名勝世界午餐、高島屋晚餐', S(50)],
+    ['1/2 園區午餐、晚餐', S(55)], ['1/3 名勝世界午餐、高島屋晚餐', S(50)],
     ['1/4 Zam Zam、武吉士晚餐', S(35)], ['1/5 早餐、機場', S(25)]]},
   {name:'雜支：eSIM、接送、旅平險（粗估）', twd:2400, note:'粗估', items:[
     ['新加坡 eSIM','約 400'], ['台北機場接送（3 人分攤）','約 1,300'], ['旅行平安險','約 700']]}
