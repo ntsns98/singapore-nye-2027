@@ -193,33 +193,33 @@ const grab = txt => ({m:'grab', txt});
 // q = Google 地圖搜尋字串，url = 官網，map = 指定的 Google 地圖連結
 const DAYS = [
   {id:"D1", date:"12/31（四）", theme:"清晨抵達、吉卜力展、哈芝巷一帶、濱海灣跨年", color:"#d1495b", stops:[
-    {time:"06:30", name:"樟宜機場 T1", q:"Changi Airport Terminal 1", url:"https://www.changiairport.com", lat:1.3612, lng:103.9900, desc:"酷航 TR873 01:50 桃園起飛，06:30 抵達。",
+    {time:"06:30", name:"樟宜機場 Changi Airport T1", q:"Changi Airport Terminal 1", url:"https://www.changiairport.com", lat:1.3612, lng:103.9900, desc:"酷航 TR873 01:50 桃園起飛，06:30 抵達。",
       go:grab('約 25 分鐘。入境後到 T1 抵達大廳的 Grab 上車處叫車，3 人加行李可叫 6 人座車型。')},
-    H("08:00","布魯姆公寓式酒店 寄放行李","先寄放行李，(AI)附近吃早餐，10:00 左右出發。", walk('H-SER')),
+    H("08:00","布魯姆公寓式酒店 Bloom apart-hotel 寄放行李","先寄放行李，(AI)附近吃早餐，10:00 左右出發。", walk('H-SER')),
     st('SER',"10:15",'上車',"往濱海灣花園。", mrt('CC','往 Paya Lebar 方向（下一站 Bartley）',10,'海灣舫站 Bayfront',['CC:Serangoon>Promenade','CC:Promenade>Bayfront'],25)),
     st('BAYF',"10:45",'下車',"出站後跟著 Gardens by the Bay 指標走。", walk('BAYF-GHIBLI')),
     {time:"11:00", name:"吉卜力工作室物語 The Story of Studio Ghibli", must:true, q:"The Story of Studio Ghibli Gardens by the Bay West Lawn", url:"https://www.gardensbythebay.com.sg", cost:55, lat:1.2838, lng:103.8612,
       desc:"濱海灣花園西草坪，12 個實景電影世界，建議預約入場時段。", go:walk('GHIBLI-MBS')},
-    {time:"12:45", name:"濱海灣金沙 午餐", q:"The Shoppes at Marina Bay Sands", url:"https://www.marinabaysands.com/shopping.html", lat:1.2838, lng:103.8591, desc:"金沙購物中心美食街或餐廳。", go:walk('MBS-BAYF')},
+    {time:"12:45", name:"濱海灣金沙 Marina Bay Sands 午餐", q:"The Shoppes at Marina Bay Sands", url:"https://www.marinabaysands.com/shopping.html", lat:1.2838, lng:103.8591, desc:"金沙購物中心美食街或餐廳。", go:walk('MBS-BAYF')},
     st('BAYF',"13:45",'上車',"往哈芝巷一帶。", mrt('DT','往 Bukit Panjang 方向',2,'武吉士站 Bugis',['DT:Bayfront>Bugis'],4)),
     st('BUG',"13:55",'下車',"", walk('BUG-ZZ')),
     {time:"14:00", name:"(AI)Zam Zam 印度煎餅", q:"Zam Zam Restaurant 697 North Bridge Road", lat:1.3023, lng:103.8585, desc:"百年老店，印度煎餅 Murtabak。剛吃過午餐可以點一份分著吃，或外帶當晚上卡位的晚餐。", go:walk('ZZ-SUL')},
-    {time:"14:30", name:"(AI)蘇丹回教堂", q:"Sultan Mosque Singapore", url:"https://sultanmosque.sg", lat:1.3020, lng:103.8593, desc:"入內穿著要保守，禮拜時間不開放參觀。", go:walk('SUL-HAJI')},
-    {time:"15:00", name:"哈芝巷 Haji Lane＆(AI)阿拉伯街", q:"Haji Lane Singapore", lat:1.3004, lng:103.8594, desc:"彩色街屋、壁畫、文創小店、香水店、咖啡廳。", go:walk('HAJI-BST')},
-    {time:"16:30", name:"(AI)武吉士街", q:"Bugis Street Singapore", lat:1.3009, lng:103.8549, desc:"逛平價小物，順便買晚上卡位要吃的零食、飲料。", go:walk('BST-BUG')},
+    {time:"14:30", name:"(AI)蘇丹回教堂 Sultan Mosque", q:"Sultan Mosque Singapore", url:"https://sultanmosque.sg", lat:1.3020, lng:103.8593, desc:"入內穿著要保守，禮拜時間不開放參觀。", go:walk('SUL-HAJI')},
+    {time:"15:00", name:"哈芝巷 Haji Lane＆(AI)阿拉伯街 Arab Street", q:"Haji Lane Singapore", lat:1.3004, lng:103.8594, desc:"彩色街屋、壁畫、文創小店、香水店、咖啡廳。", go:walk('HAJI-BST')},
+    {time:"16:30", name:"(AI)武吉士街 Bugis Street", q:"Bugis Street Singapore", lat:1.3009, lng:103.8549, desc:"逛平價小物，順便買晚上卡位要吃的零食、飲料。", go:walk('BST-BUG')},
     st('BUG',"17:20",'上車',"回濱海灣。", mrt('DT','往 Expo 方向',2,'海灣舫站 Bayfront',['DT:Bugis>Bayfront'],4)),
     st('BAYF',"17:30",'下車',"", walk('BAYF-PROM')),
-    {time:"17:40", name:"濱海灣岸邊走廊 卡位跨年", must:true, q:"濱海灣岸邊走廊 Singapore", map:"https://maps.app.goo.gl/mNZSDa5txZkVcuzZ8", lat:1.2815, lng:103.8573,
+    {time:"17:40", name:"濱海灣岸邊走廊 Marina Bay Waterfront Promenade 卡位跨年", must:true, q:"濱海灣岸邊走廊 Singapore", map:"https://maps.app.goo.gl/mNZSDa5txZkVcuzZ8", lat:1.2815, lng:103.8573,
       desc:"傍晚回來卡位。跨年夜人潮越晚越多，想要前排位置就縮短哈芝巷的時間、早點回來。3 人輪流去金沙購物中心上廁所、買吃的。帶水、零食、行動電源、輕便雨衣、坐墊。22:30 起分段放煙火到跨年後。19:00 起可看 Crowd@MarinaBay 即時人潮。", go:walk('PROM-MB')},
     st('MB',"00:30",'上車',"散場後往南走到濱海灣站，不用轉車直達實龍崗。海灣舫站（Bayfront）雖然最近，但跨年夜通常最擠，還可能過站不停。",
       mrt('CC','往 Bayfront 方向（下一站 Bayfront）',11,'實龍崗站 Serangoon',['CC:Marina Bay>Promenade','CC:Promenade>Serangoon'],30)),
     {kind:'alt', from:'PROM-DT', time:"00:35", name:"(AI)備案：市中心站 Downtown（DT17）上車", q:"Downtown MRT Station Singapore", lat:STN.DT[3], lng:STN.DT[4],
       desc:"濱海灣站排太久時改走這裡（從跨年地點走約 13 分鐘，C 出口進站）。搭濱海市區線（藍）往 Bukit Panjang 方向 2 站到寶門廊站 Promenade，轉環線（橘）往 Nicoll Highway 方向坐 9 站到實龍崗。"},
     st('SER',"01:05",'下車',"走回飯店。", walk('SER-H')),
-    H("01:15","回 布魯姆公寓式酒店 入住","行李早上已寄放，回來再辦入住。")
+    H("01:15","回 布魯姆公寓式酒店 Bloom apart-hotel 入住","行李早上已寄放，回來再辦入住。")
   ]},
   {id:"D2", date:"1/1（五，元旦）", theme:"如切小店、東海岸騎車、Nowhere Baths 泡湯", color:"#2e8b57", stops:[
-    H("09:15","布魯姆公寓式酒店 出發","跨年晚睡，早上慢慢出門。", walk('H-SER')),
+    H("09:15","布魯姆公寓式酒店 Bloom apart-hotel 出發","跨年晚睡，早上慢慢出門。", walk('H-SER')),
     st('SER',"09:25",'上車',"往如切。", mrt('CC','往 Paya Lebar 方向（下一站 Bartley）',4,'巴耶利峇站 Paya Lebar',['CC:Serangoon>Paya Lebar'],8)),
     st('PL',"09:35",'下車',"出站後沿如切路往南走。", walk('PL-BINGO')),
     {time:"10:00", name:"174BINGO", q:"174BINGO 174 Joo Chiat Road Singapore", map:"https://maps.app.goo.gl/x3XQsv183BDDNBjBA", lat:1.31277, lng:103.89989,
@@ -231,7 +231,7 @@ const DAYS = [
       desc:"可愛搞怪的文藝店＋小藝廊，可買記事本、貼紙，也可拍照，免費入場。在 350B Joo Chiat Rd 樓上。平日 10:30–18:00、週末 12:00–20:00，元旦可能照週末時間。", go:walk('HEART-SS')},
     {time:"12:30", name:"Shake Shack Parkway Parade 午餐", q:"Shake Shack Parkway Parade Singapore", map:"https://maps.app.goo.gl/XQrSG4qyUHWtYnBL6", lat:1.30106, lng:103.90528,
       desc:"Parkway Parade 購物中心裡的 Shake Shack，漢堡、薯條、奶昔。", go:walk('SS-CL')},
-    {time:"13:30", name:"東海岸公園 騎腳踏車", q:"Coastline Leisure 80 Marine Parade Central", lat:1.30231, lng:103.90783,
+    {time:"13:30", name:"東海岸公園 East Coast Park 騎腳踏車", q:"Coastline Leisure 80 Marine Parade Central", lat:1.30231, lng:103.90783,
       desc:"(AI)租車建議：Coastline Leisure（80 Marine Parade Central #01-778），約 9:00–20:00，一般腳踏車約 S$10 起／小時。牽車走地下道到東海岸公園 C 區，沿海邊自行車道往東騎到 Marine Cove、東海岸潟湖一帶再折返，來回約 1.5 小時，還車後走到馬林百列站。", go:walk('CL-MP')},
     st('MP',"15:15",'上車',"往植物園。", mrt('TE','往 Woodlands North 方向',13,'納比雅站 Napier',['TE:Marine Parade>Napier'],30)),
     st('NAP',"15:45",'下車',"往湯屋。", walk('NAP-NWB')),
@@ -241,26 +241,26 @@ const DAYS = [
     st('NAP',"20:00",'上車',"回飯店要轉一次車；累了也可以直接叫 Grab，約 25 分鐘。", mrt('TE','往 Woodlands North 方向',2,'加利谷站 Caldecott',['TE:Napier>Caldecott'],6)),
     st('CAL',"20:10",'轉乘',"轉環線（橘）。", mrt('CC','往 Marymount 方向（下一站 Marymount）',4,'實龍崗站 Serangoon',['CC:Caldecott>Serangoon'],10)),
     st('SER',"20:30",'下車',"走回飯店。", walk('SER-H')),
-    H("20:45","回 布魯姆公寓式酒店",""),
+    H("20:45","回 布魯姆公寓式酒店 Bloom apart-hotel",""),
     {kind:'alt', from:'TS-OD', time:"", name:"備選：Open Door Store", q:"Open Door Store 80 Playfair Road Singapore", map:"https://maps.app.goo.gl/bEVmKcSa1Q7wwkZA8", lat:1.33679, lng:103.88577,
       desc:"本地設計師品牌選物店，在大成站 Tai Seng（CC11）A 出口步行約 6 分鐘的 Kapo Factory Building。就在實龍崗往巴耶利峇的環線上（離飯店 2 站），但大約 11:00 才開門，跟早上的行程對不上。哪天有空檔再順路去。"}
   ]},
   {id:"D3", date:"1/2（六）", theme:"環球影城、聖淘沙", color:"#3b6fd8", stops:[
-    H("08:30","布魯姆公寓式酒店 出發","", walk('H-SER')),
+    H("08:30","布魯姆公寓式酒店 Bloom apart-hotel 出發","", walk('H-SER')),
     st('SER',"08:40",'上車',"往聖淘沙。", mrt('NE','往 HarbourFront 方向',10,'港灣站 HarbourFront',['NE:Serangoon>HarbourFront'],25)),
     st('HBF',"09:05",'下車',"出站後走進怡豐城，搭手扶梯上 3 樓的聖淘沙捷運站。", walk('HBF-VSTA')),
     st('VC',"09:15",'上車',"入島車資 S$4，刷卡進站。", sx('往 Beach 方向',1,'名勝世界站 Resorts World',3)),
     st('RW',"09:20",'下車',"", walk('RWSST-USS')),
-    {time:"09:30", name:"新加坡環球影城", q:"Universal Studios Singapore", url:"https://www.rwsentosa.com/en/play/universal-studios-singapore", cost:86, lat:1.2542, lng:103.82267,
+    {time:"09:30", name:"新加坡環球影城 Universal Studios Singapore", q:"Universal Studios Singapore", url:"https://www.rwsentosa.com/en/play/universal-studios-singapore", cost:86, lat:1.2542, lng:103.82267,
       desc:"週六人多，開園就入場，熱門設施先玩，建議加購快速通關。玩到閉園，晚餐在園區或名勝世界吃。", go:walk('USS-RWSST')},
     st('RW',"19:30",'上車',"", sx('往 VivoCity 方向',1,'怡豐城站 VivoCity',3)),
     st('VC',"19:35",'下車',"", walk('VSTA-HBF')),
     st('HBF',"19:45",'上車',"", mrt('NE','往 Punggol 方向',10,'實龍崗站 Serangoon',['NE:HarbourFront>Serangoon'],25)),
     st('SER',"20:10",'下車',"", walk('SER-H')),
-    H("20:25","回 布魯姆公寓式酒店","")
+    H("20:25","回 布魯姆公寓式酒店 Bloom apart-hotel","")
   ]},
   {id:"D4", date:"1/3（日）", theme:"斜坡滑車、哈利波特、New Bahru、烏節路", color:"#e08a1e", stops:[
-    H("09:00","布魯姆公寓式酒店 出發","", walk('H-SER')),
+    H("09:00","布魯姆公寓式酒店 Bloom apart-hotel 出發","", walk('H-SER')),
     st('SER',"09:10",'上車',"", mrt('NE','往 HarbourFront 方向',10,'港灣站 HarbourFront',['NE:Serangoon>HarbourFront'],25)),
     st('HBF',"09:35",'下車',"走進怡豐城上 3 樓。", walk('HBF-VSTA')),
     st('VC',"09:45",'上車',"", sx('往 Beach 方向',3,'海灘站 Beach',8)),
@@ -268,7 +268,7 @@ const DAYS = [
     {time:"10:00", name:"天際線斜坡滑車 Skyline Luge", q:"Skyline Luge Sentosa", url:"https://www.skylineluge.com", cost:30, lat:1.25505, lng:103.81734, desc:"週日 10:00 開門，一早去人最少。下午 3 點前是離峰價。", go:walk('LUGE-IMB')},
     st('IMB',"12:40",'上車',"", sx('往 VivoCity 方向',1,'名勝世界站 Resorts World',3)),
     st('RW',"12:45",'下車',"", {m:'walk', k:'RWSST-HP'}),
-    {time:"13:00", name:"哈利波特：魔法幻境", must:true, q:"Harry Potter Visions of Magic WEAVE Resorts World Sentosa", url:"https://www.rwsentosa.com/en/events/harry-potter-visions-of-magic", cost:59, lat:1.2563, lng:103.8203,
+    {time:"13:00", name:"哈利波特：魔法幻境 Harry Potter: Visions of Magic", must:true, q:"Harry Potter Visions of Magic WEAVE Resorts World Sentosa", url:"https://www.rwsentosa.com/en/events/harry-potter-visions-of-magic", cost:59, lat:1.2563, lng:103.8203,
       desc:"WEAVE B1，約 60–90 分鐘。先上官網確認營運並預約時段。", go:walk('HP-RWSST')},
     st('RW',"15:00",'上車',"", sx('往 VivoCity 方向',1,'怡豐城站 VivoCity',3)),
     st('VC',"15:05",'下車',"", walk('VSTA-HBF')),
@@ -284,10 +284,10 @@ const DAYS = [
       go:{m:'walk', k:'EM-DG', note:'沿烏節路往東散步到多美歌站，經過 313@somerset、Plaza Singapura，聖誕燈飾通常到元旦後才撤。'}},
     st('DG',"20:45",'上車',"", mrt('NE','往 Punggol 方向',6,'實龍崗站 Serangoon',['NE:Dhoby Ghaut>Serangoon'],15)),
     st('SER',"21:05",'下車',"", walk('SER-H')),
-    H("21:15","回 布魯姆公寓式酒店","")
+    H("21:15","回 布魯姆公寓式酒店 Bloom apart-hotel","")
   ]},
   {id:"D5", date:"1/4（一）", theme:"國家美術館、新加坡植物園", color:"#8a5cc2", stops:[
-    H("09:15","布魯姆公寓式酒店 出發","", walk('H-SER')),
+    H("09:15","布魯姆公寓式酒店 Bloom apart-hotel 出發","", walk('H-SER')),
     st('SER',"09:25",'上車',"", mrt('NE','往 HarbourFront 方向',6,'多美歌站 Dhoby Ghaut',['NE:Serangoon>Dhoby Ghaut'],15)),
     st('DG',"09:40",'轉乘',"轉南北線（紅）。", mrt('NS','往 Marina South Pier 方向',1,'政府大廈站 City Hall',['NS:Dhoby Ghaut>City Hall'],3)),
     st('CH',"09:45",'下車',"", walk('CH-NGS')),
@@ -295,21 +295,21 @@ const DAYS = [
     st('CH',"13:00",'上車',"往植物園。", mrt('NS','往 Jurong East 方向',3,'烏節站 Orchard',['NS:City Hall>Orchard'],7)),
     st('OR',"13:10",'轉乘',"轉湯申–東海岸線（棕）。", mrt('TE','往 Woodlands North 方向',2,'納比雅站 Napier',['TE:Orchard>Napier'],4)),
     st('NAP',"13:20",'下車',"出站就在植物園東陵門（Tanglin Gate）附近。", walk('NAP-BG')),
-    {time:"13:30", name:"新加坡植物園（東陵門入園）", q:"Singapore Botanic Gardens Tanglin Gate", url:"https://www.nparks.gov.sg/sbg", lat:1.30595, lng:103.81565,
+    {time:"13:30", name:"新加坡植物園 Singapore Botanic Gardens（東陵門 Tanglin Gate 入園）", q:"Singapore Botanic Gardens Tanglin Gate", url:"https://www.nparks.gov.sg/sbg", lat:1.30595, lng:103.81565,
       desc:"UNESCO 世界遺產，免費入園，每天 5:00–24:00。從東陵門往北逛天鵝湖、音樂台、大草坪。", go:walk('BG-NOG')},
     {time:"15:00", name:"(AI)國家胡姬花園 National Orchid Garden", q:"National Orchid Garden Singapore", url:"https://www.nparks.gov.sg/sbg", lat:1.31163, lng:103.81478,
       desc:"植物園裡唯一要買票的區域，8:30–19:00（18:00 最後入場），現場售票。不想付費可以跳過。", go:walk('NOG-BGS')},
     st('BGS',"16:30",'上車',"從植物園北邊的武吉知馬門出去就是植物園站，直接搭環線回飯店。", mrt('CC','往 Caldecott 方向（下一站 Caldecott）',5,'實龍崗站 Serangoon',['CC:Botanic Gardens>Serangoon'],15)),
     st('SER',"16:50",'下車',"", walk('SER-H')),
-    H("17:05","回 布魯姆公寓式酒店","晚上空檔，晚餐在飯店附近吃。今晚記得整理行李。")
+    H("17:05","回 布魯姆公寓式酒店 Bloom apart-hotel","晚上空檔，晚餐在飯店附近吃。今晚記得整理行李。")
   ]},
   {id:"D6", date:"1/5（二）", theme:"星耀樟宜瀑布、返程", color:"#8c959b", stops:[
-    H("08:00","布魯姆公寓式酒店 退房","前一晚先確認行李。", grab('約 25 分鐘到樟宜 T1（酷航在第一航廈），3 人加行李可叫 6 人座車型。')),
-    {time:"08:30", name:"(AI)樟宜機場 T1 報到、托運", q:"Changi Airport Terminal 1", url:"https://www.changiairport.com", lat:1.3612, lng:103.9900, desc:"先辦好報到和托運行李，再去星耀樟宜，比較安心。",
+    H("08:00","布魯姆公寓式酒店 Bloom apart-hotel 退房","前一晚先確認行李。", grab('約 25 分鐘到樟宜 T1（酷航在第一航廈），3 人加行李可叫 6 人座車型。')),
+    {time:"08:30", name:"(AI)樟宜機場 Changi Airport T1 報到、托運", q:"Changi Airport Terminal 1", url:"https://www.changiairport.com", lat:1.3612, lng:103.9900, desc:"先辦好報到和托運行李，再去星耀樟宜，比較安心。",
       go:{m:'walk', txt:'從 T1 出境大廳走連通道到星耀樟宜，約 5–10 分鐘。'}},
-    {time:"10:00", name:"星耀樟宜 雨漩渦瀑布", must:true, q:"Jewel Changi Airport Rain Vortex", url:"https://www.jewelchangiairport.com", lat:1.3602, lng:103.9894, desc:"雨漩渦 10:00 開始。星耀樟宜在出境管制外面，看完要回 T1 出關。",
+    {time:"10:00", name:"星耀樟宜 Jewel Changi 雨漩渦瀑布 Rain Vortex", must:true, q:"Jewel Changi Airport Rain Vortex", url:"https://www.jewelchangiairport.com", lat:1.3602, lng:103.9894, desc:"雨漩渦 10:00 開始。星耀樟宜在出境管制外面，看完要回 T1 出關。",
       go:{m:'walk', txt:'走回 T1 出境大廳，約 5–10 分鐘。'}},
-    {time:"10:45", name:"樟宜機場 T1 出關", q:"Changi Airport Terminal 1", url:"https://www.changiairport.com", lat:1.3612, lng:103.9900, desc:"酷航 TR872 12:20 起飛，17:00 抵達桃園。最晚 11:00 前出關。"}
+    {time:"10:45", name:"樟宜機場 Changi Airport T1 出關", q:"Changi Airport Terminal 1", url:"https://www.changiairport.com", lat:1.3612, lng:103.9900, desc:"酷航 TR872 12:20 起飛，17:00 抵達桃園。最晚 11:00 前出關。"}
   ]}
 ];
 
@@ -318,7 +318,7 @@ const DAYS = [
 const CANDS = [
   {name:"(AI)西樂索海灘 Siloso Beach", near:"聖淘沙（1/2、1/3）", q:"Siloso Beach Sentosa", lat:1.25437, lng:103.81333,
     desc:"原本排在 1/2 環球影城之後。沿海灘散步看夕陽（日落約 19:10），海灘一帶有餐廳可吃晚餐。從名勝世界站搭聖淘沙捷運 2 站到海灘站（Beach），再走約 13 分鐘；1/3 的斜坡滑車也在附近。"},
-  {name:"(AI)328 加東叻沙", near:"如切（1/1）", q:"328 Katong Laksa East Coast Road", lat:1.30736, lng:103.90735,
+  {name:"(AI)328 加東叻沙 328 Katong Laksa", near:"如切（1/1）", q:"328 Katong Laksa East Coast Road", lat:1.30736, lng:103.90735,
     desc:"原本是 1/1 的午餐，改吃 Shake Shack 後列為備案。加東叻沙名店，在 East Coast Road 上，從 Heartware 走過去約 8 分鐘，附近也有很多娘惹糕點、伴手禮店。"},
   {name:"東海岸潟湖小販中心 East Coast Lagoon Food Village", near:"近如切（1/1）", q:"East Coast Lagoon Food Village", lat:1.30695, lng:103.93494,
     desc:"原本排在 1/4 的晚餐。1/1 騎腳踏車往東騎就會經過。海邊的熟食中心，沙嗲、辣椒螃蟹、炒粿條，傍晚最熱鬧。從如切叫 Grab 約 10 分鐘。"}
