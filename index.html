@@ -184,8 +184,8 @@
     <label><input type="checkbox"><span>12/31 吉卜力工作室物語：約 12:00 入場時段</span></label>
     <label><input type="checkbox"><span>1/1 娘惹文化博物館：11:00，至少提前 48 小時</span></label>
     <label><input type="checkbox"><span>1/2 Nowhere Baths：16:15，選「週末及國定假日票」，3 人同一時段</span></label>
-    <label><input type="checkbox"><span>1/3 斜坡滑車、哈利波特（13:00 時段）</span></label>
-    <label><input type="checkbox"><span>1/4 環球影城（平日票）</span></label>
+    <label><input type="checkbox"><span>1/3 環球影城（Klook 含 S$20 餐飲券方案）</span></label>
+    <label><input type="checkbox"><span>1/4 斜坡滑車、哈利波特（13:00 時段）</span></label>
   </div>
 
   <h4>手機 App 與網路</h4>
@@ -225,7 +225,7 @@
     <li>地鐵車廂內禁止飲食，被抓到會罰款。</li>
     <li>菜單價格寫「++」表示要另加 10% 服務費和 9% 消費稅；新加坡不用另外給小費。</li>
     <li>熟食中心吃完要自己把餐盤拿去回收處。</li>
-    <li>咖椰醬超過 100ml 不能帶上飛機，1/3 買了要放托運行李（1/5 早上就托運）。</li>
+    <li>咖椰醬超過 100ml 不能帶上飛機，1/4 買了要放托運行李（1/5 早上就托運）。</li>
     <li>出發前一天再確認：Alani 跨年夜、174BINGO 和 Heartware 元旦的營業時間。</li>
   </ol>
 </div></div>
@@ -363,19 +363,35 @@ const DAYS = [
       desc:"實龍崗站上面的 NEX 商場有 FairPrice Xtra 和 Cold Storage 兩家 24 小時超市，出站就到。泡完湯回飯店自己煮。飯店只有電磁爐和平底鍋，買適合簡單煮的：火鍋肉片、青菜、雞蛋、麵或熟飯，加上水果、飲料；也可以買現成熟食回去加熱。", go:walk('SER-H')},
     H("20:00","回 布魯姆公寓式酒店 Bloom apart-hotel 煮晚餐","飯店回覆：廚房有電磁爐和平底鍋等簡單廚具。房間有煙霧警報器、沒有抽油煙機，只能簡單煮（煎蛋、燙青菜、煮麵、加熱熟食），不要大火爆炒或油煎冒煙。")
   ]},
-  {id:"D4", date:"1/3（日）", theme:"天天雞飯、斜坡滑車、哈利波特、New Bahru、Ya Kun、烏節路、Taliwang 椰漿飯", color:"#e08a1e", stops:[
+  {id:"D4", date:"1/3（日）", theme:"天天雞飯、環球影城、回飯店煮晚餐", color:"#e08a1e", stops:[
     H("08:00","布魯姆公寓式酒店 Bloom apart-hotel 出發","", walk('H-SER')),
     st('SER',"08:10",'上車',"先去吃天天雞飯。", mrt('NE','往 HarbourFront 方向',9,'歐南園站 Outram Park',['NE:Serangoon>Outram Park'],22)),
     st('OP',"08:35",'轉乘',"轉湯申–東海岸線（棕）。", mrt('TE','往 Bayshore 方向',1,'麥士威站 Maxwell',['TE:Outram Park>Maxwell'],2)),
     st('MX',"08:40",'下車',"", {m:'walk', txt:'出站就是 Maxwell 熟食中心，約 2 分鐘。'}),
     {time:"08:45", name:"天天海南雞飯 Tian Tian Hainanese Chicken Rice（Maxwell 總店）早餐", q:"Tian Tian Hainanese Chicken Rice Maxwell Food Centre", map:"https://maps.app.goo.gl/98ow2iU8BvzQD1re9", lat:1.28045, lng:103.8448,
       desc:"Maxwell Food Centre #01-10/11，米其林必比登推薦。Google 地圖顯示 08:30–20:00，一早去排隊人最少；週一公休、只收現金。Maxwell 熟食中心很多攤位都只收現金，記得先準備新幣零錢。可以點半隻雞三人分著吃。", go:{m:'walk', txt:'走回麥士威站，約 2 分鐘。'}},
-    st('MX',"09:25",'上車',"往聖淘沙。", mrt('TE','往 Woodlands North 方向',1,'歐南園站 Outram Park',['TE:Maxwell>Outram Park'],2)),
+    st('MX',"09:25",'上車',"往聖淘沙、環球影城。", mrt('TE','往 Woodlands North 方向',1,'歐南園站 Outram Park',['TE:Maxwell>Outram Park'],2)),
     st('OP',"09:30",'轉乘',"轉東北線（紫）。", mrt('NE','往 HarbourFront 方向',1,'港灣站 HarbourFront',['NE:Outram Park>HarbourFront'],3)),
-    st('HBF',"09:40",'下車',"走進怡豐城上 3 樓。", walk('HBF-VSTA')),
-    st('VC',"09:50",'上車',"", sx('往 Beach 方向',3,'海灘站 Beach',8)),
-    st('BCH',"10:00",'下車',"", walk('BEACH-LUGE')),
-    {time:"10:05", name:"天際線斜坡滑車 Skyline Luge", q:"Skyline Luge Sentosa", url:"https://www.skylineluge.com", cost:30, lat:1.25505, lng:103.81734, desc:"週日 10:00 開門，吃完雞飯剛好過來，人還不多。下午 3 點前是離峰價。", go:walk('LUGE-IMB')},
+    st('HBF',"09:40",'下車',"出站後走進怡豐城，搭手扶梯上 3 樓的聖淘沙捷運站。", walk('HBF-VSTA')),
+    st('VC',"09:50",'上車',"入島車資 S$4，刷卡進站。", sx('往 Beach 方向',1,'名勝世界站 Resorts World',3)),
+    st('RW',"09:55",'下車',"", walk('RWSST-USS')),
+    {time:"10:00", name:"新加坡環球影城 Universal Studios Singapore", q:"Universal Studios Singapore", url:"https://www.klook.com/zh-TW/activity/117-universal-studios-singapore/", cost:75, lat:1.2542, lng:103.82267,
+      desc:"門票在 Klook 買「1日門票＋送SGD 20餐飲券＆商品券」，每人 NT$1,909（約 S$75），這個方案只到 1/3。內容是園區內消費 S$10 折扣，加上名勝世界餐飲 S$10 優惠，使用條件以 Klook 方案詳情為準。週日人比較多，開園就入場，熱門設施先玩，建議加購快速通關。玩到閉園，晚餐回飯店簡單煮。", go:walk('USS-RWSST')},
+    st('RW',"19:30",'上車',"", sx('往 VivoCity 方向',1,'怡豐城站 VivoCity',3)),
+    st('VC',"19:35",'下車',"", walk('VSTA-HBF')),
+    st('HBF',"19:45",'上車',"", mrt('NE','往 Punggol 方向',10,'實龍崗站 Serangoon',['NE:HarbourFront>Serangoon'],25)),
+    st('SER',"20:10",'下車',"", {m:'walk', txt:'出站就是 NEX 商場。'}),
+    {time:"20:15", name:"NEX 超市買菜：FairPrice Xtra／Cold Storage", url:"https://www.nex.com.sg", q:"FairPrice Xtra NEX Serangoon", lat:1.3506, lng:103.8722,
+      desc:"實龍崗站上面的 NEX 商場有 FairPrice Xtra 和 Cold Storage 兩家 24 小時超市，出站就到。玩了一整天，買現成熟食、泡麵或微波食品，簡單加熱就好。", go:walk('SER-H')},
+    H("20:45","回 布魯姆公寓式酒店 Bloom apart-hotel 簡單煮晚餐","只有電磁爐和平底鍋，不要大火爆炒。")
+  ]},
+  {id:"D5", date:"1/4（一）", theme:"斜坡滑車、哈利波特、New Bahru、Ya Kun、烏節路、Taliwang 椰漿飯", color:"#8a5cc2", stops:[
+    H("09:50","布魯姆公寓式酒店 Bloom apart-hotel 出發","", walk('H-SER')),
+    st('SER',"10:00",'上車',"往聖淘沙。", mrt('NE','往 HarbourFront 方向',10,'港灣站 HarbourFront',['NE:Serangoon>HarbourFront'],25)),
+    st('HBF',"10:25",'下車',"走進怡豐城上 3 樓，入島車資 S$4。", walk('HBF-VSTA')),
+    st('VC',"10:35",'上車',"", sx('往 Beach 方向',3,'海灘站 Beach',8)),
+    st('BCH',"10:45",'下車',"", walk('BEACH-LUGE')),
+    {time:"11:00", name:"天際線斜坡滑車 Skyline Luge", q:"Skyline Luge Sentosa", url:"https://www.skylineluge.com", cost:30, lat:1.25505, lng:103.81734, desc:"平日 11:00 開門，週一人比較少。下午 3 點前是離峰價。", go:walk('LUGE-IMB')},
     st('IMB',"12:40",'上車',"", sx('往 VivoCity 方向',1,'名勝世界站 Resorts World',3)),
     st('RW',"12:45",'下車',"", {m:'walk', k:'RWSST-HP'}),
     {time:"13:00", name:"哈利波特：魔法幻境 Harry Potter: Visions of Magic", must:true, q:"Harry Potter Visions of Magic WEAVE Resorts World Sentosa", url:"https://www.rwsentosa.com/en/events/harry-potter-visions-of-magic", cost:59, lat:1.2563, lng:103.8203,
@@ -386,7 +402,7 @@ const DAYS = [
     st('OP',"15:20",'轉乘',"轉湯申–東海岸線（棕）。", mrt('TE','往 Woodlands North 方向',2,'大世界站 Great World',['TE:Outram Park>Great World'],5)),
     st('GW',"15:30",'下車',"", walk('GW-NB')),
     {time:"16:00", name:"New Bahru", q:"New Bahru 46 Kim Yam Road Singapore", url:"https://www.newbahru.com", lat:1.2925, lng:103.8386,
-      desc:"舊南僑中學改建的文創聚落，在地品牌小店、咖啡、餐廳，10:00–22:00。逛到傍晚再去烏節路。", go:walk('NB-GW')},
+      desc:"舊南僑中學改建的文創聚落，在地品牌小店、咖啡、餐廳，10:00–22:00，部分店家週一公休。逛到傍晚再去烏節路。", go:walk('NB-GW')},
     st('GW',"17:30",'上車',"", mrt('TE','往 Woodlands North 方向',1,'烏節站 Orchard',['TE:Great World>Orchard'],3)),
     st('OR',"17:40",'下車',"", {m:'walk', txt:'烏節站直接連通 ION Orchard 地下樓層，約 3 分鐘。'}),
     {time:"17:45", name:"亞坤咖椰吐司 Ya Kun Kaya Toast（ION Orchard）下午茶", q:"Ya Kun Kaya Toast ION Orchard", url:"https://ionorchard.com/en/dine/ya-kun-kaya-toast.html", lat:1.3040, lng:103.8318,
@@ -395,26 +411,10 @@ const DAYS = [
       desc:"小紅書推薦的本地女裝品牌旗艦店，在高島屋購物中心 B1，店裡還有咖啡廳 Found。高島屋 10:00–21:30。",
       go:{m:'walk', k:'EM-DG', note:'沿烏節路往東散步，經過 313@somerset，走到多美歌站旁的 Plaza Singapura，聖誕燈飾通常到元旦後才撤。'}},
     {time:"19:30", name:"Nasi Lemak Ayam Taliwang（Plaza Singapura）晚餐：椰漿飯", url:"https://www.taliwang.sg", q:"Nasi Lemak Ayam Taliwang Plaza Singapura", lat:1.30081, lng:103.84507,
-      desc:"68 Orchard Road, Plaza Singapura 6 樓 Kopitiam 美食廣場（#06-15/16/17）。2021 年起入選米其林指南的印尼風椰漿飯，招牌是 Taliwang 烤雞腿配三種辣椒醬。營業約 9:00–21:30，晚餐別太晚到。", go:{m:'walk', txt:'Plaza Singapura 地下直通多美歌站，約 3 分鐘。'}},
+      desc:"68 Orchard Road, Plaza Singapura 6 樓 Kopitiam 美食廣場（#06-15/16/17）。2021 年起入選米其林指南的印尼風椰漿飯，招牌是 Taliwang 烤雞腿配三種辣椒醬。營業約 9:00–21:30，晚餐別太晚到。週一營業資料不一致（有資料寫週一公休），出發前請先確認；沒開的話 Plaza Singapura 裡還有其他餐廳。", go:{m:'walk', txt:'Plaza Singapura 地下直通多美歌站，約 3 分鐘。'}},
     st('DG',"20:30",'上車',"", mrt('NE','往 Punggol 方向',6,'實龍崗站 Serangoon',['NE:Dhoby Ghaut>Serangoon'],15)),
     st('SER',"20:50",'下車',"", walk('SER-H')),
-    H("21:05","回 布魯姆公寓式酒店 Bloom apart-hotel","")
-  ]},
-  {id:"D5", date:"1/4（一）", theme:"環球影城、聖淘沙、回飯店煮晚餐", color:"#8a5cc2", stops:[
-    H("08:30","布魯姆公寓式酒店 Bloom apart-hotel 出發","", walk('H-SER')),
-    st('SER',"08:40",'上車',"往聖淘沙。", mrt('NE','往 HarbourFront 方向',10,'港灣站 HarbourFront',['NE:Serangoon>HarbourFront'],25)),
-    st('HBF',"09:05",'下車',"出站後走進怡豐城，搭手扶梯上 3 樓的聖淘沙捷運站。", walk('HBF-VSTA')),
-    st('VC',"09:15",'上車',"入島車資 S$4，刷卡進站。", sx('往 Beach 方向',1,'名勝世界站 Resorts World',3)),
-    st('RW',"09:20",'下車',"", walk('RWSST-USS')),
-    {time:"09:30", name:"新加坡環球影城 Universal Studios Singapore", q:"Universal Studios Singapore", url:"https://www.rwsentosa.com/en/play/universal-studios-singapore", cost:83, lat:1.2542, lng:103.82267,
-      desc:"平日人比較少，開園就入場，熱門設施先玩，建議加購快速通關。玩到閉園。晚餐回飯店自己煮，園區裡可以先吃點東西墊肚子。", go:walk('USS-RWSST')},
-    st('RW',"19:30",'上車',"", sx('往 VivoCity 方向',1,'怡豐城站 VivoCity',3)),
-    st('VC',"19:35",'下車',"", walk('VSTA-HBF')),
-    st('HBF',"19:45",'上車',"", mrt('NE','往 Punggol 方向',10,'實龍崗站 Serangoon',['NE:HarbourFront>Serangoon'],25)),
-    st('SER',"20:10",'下車',"", {m:'walk', txt:'出站就是 NEX 商場。'}),
-    {time:"20:15", name:"NEX 超市買菜：FairPrice Xtra／Cold Storage", url:"https://www.nex.com.sg", q:"FairPrice Xtra NEX Serangoon", lat:1.3506, lng:103.8722,
-      desc:"實龍崗站上面的 NEX 商場有 FairPrice Xtra 和 Cold Storage 兩家 24 小時超市，出站就到。最後一晚要整理行李，買現成熟食、泡麵或微波食品，簡單加熱就好。", go:walk('SER-H')},
-    H("20:45","回 布魯姆公寓式酒店 Bloom apart-hotel 簡單煮晚餐","今晚記得整理行李。")
+    H("21:05","回 布魯姆公寓式酒店 Bloom apart-hotel","最後一晚，記得整理行李。")
   ]},
   {id:"D6", date:"1/5（二）", theme:"Ya Kun 早餐、星耀樟宜瀑布、伴手禮、返程", color:"#8c959b", stops:[
     H("08:00","布魯姆公寓式酒店 Bloom apart-hotel 退房","前一晚先確認行李，早餐到機場吃 Ya Kun。", grab('約 25 分鐘到樟宜 T1（酷航在第一航廈），3 人加行李可叫 6 人座車型。')),
@@ -426,7 +426,7 @@ const DAYS = [
     {time:"10:00", name:"星耀樟宜 Jewel Changi 雨漩渦瀑布 Rain Vortex", must:true, q:"Jewel Changi Airport Rain Vortex", url:"https://www.jewelchangiairport.com", lat:1.3602, lng:103.9894, desc:"雨漩渦 10:00 開始。星耀樟宜在出境管制外面，看完要回 T1 出關。",
       go:{m:'walk', txt:'在星耀樟宜館內逛伴手禮店。'}},
     {time:"10:15", name:"(AI)伴手禮：斑蘭蛋糕、TWG 茶", q:"Jewel Changi Airport", lat:1.3600, lng:103.9897,
-      desc:"在星耀樟宜或 T1 出關後的商店買斑蘭蛋糕（例如 Bengawan Solo）和 TWG 茶葉。這兩樣可以帶上飛機；咖椰醬要在 1/3 先買好放托運。店家位置出發前在樟宜機場官網查。", go:{m:'walk', txt:'走回 T1 出境大廳，約 5–10 分鐘。'}},
+      desc:"在星耀樟宜或 T1 出關後的商店買斑蘭蛋糕（例如 Bengawan Solo）和 TWG 茶葉。這兩樣可以帶上飛機；咖椰醬要在 1/4 先買好放托運。店家位置出發前在樟宜機場官網查。", go:{m:'walk', txt:'走回 T1 出境大廳，約 5–10 分鐘。'}},
     {time:"10:45", name:"樟宜機場 Changi Airport T1 出關", q:"Changi Airport Terminal 1", url:"https://www.changiairport.com", lat:1.3612, lng:103.9900, desc:"酷航 TR872 12:20 起飛，17:00 抵達桃園。最晚 11:00 前出關。"}
   ]}
 ];
@@ -434,14 +434,14 @@ const DAYS = [
 /* ---------- 備選清單（候補景點、餐廳） ---------- */
 // 行程裡標成「備選」的點會自動列入；這裡放不在行程裡的候補
 const CANDS = [
-  {name:"(AI)西樂索海灘 Siloso Beach", url:"https://www.sentosa.com.sg", near:"聖淘沙（1/3、1/4）", q:"Siloso Beach Sentosa", lat:1.25437, lng:103.81333,
-    desc:"原本排在環球影城（現在是 1/4）之後。沿海灘散步看夕陽（日落約 19:10），海灘一帶有餐廳可吃晚餐。從名勝世界站搭聖淘沙捷運 2 站到海灘站（Beach），再走約 13 分鐘；1/3 的斜坡滑車也在附近。"},
+  {name:"(AI)西樂索海灘 Siloso Beach", url:"https://www.sentosa.com.sg", near:"聖淘沙（1/3 環球影城、1/4 斜坡滑車）", q:"Siloso Beach Sentosa", lat:1.25437, lng:103.81333,
+    desc:"原本排在環球影城（現在是 1/3）之後。沿海灘散步看夕陽（日落約 19:10），海灘一帶有餐廳可吃晚餐。從名勝世界站搭聖淘沙捷運 2 站到海灘站（Beach），再走約 13 分鐘；1/3 的斜坡滑車也在附近。"},
   {name:"(AI)振美珍 Chin Mee Chin（NEX）：椰漿飯、咖椰吐司", near:"實龍崗站 NEX（飯店旁）", url:"https://www.chinmeechin.sg", q:"Chin Mee Chin Confectionery NEX Serangoon", lat:1.3506, lng:103.8722,
     desc:"NEX #B2-60/61，每天 8:00–21:30。1925 年加東老字號的分店，咖椰吐司、南洋咖啡，NEX 店還有椰漿飯等限定餐點。就在飯店旁的實龍崗站，哪天早上或晚上都能順路去。"},
   {name:"(AI)登普西山 Dempsey Hill 晚餐", near:"1/2 湯屋附近", url:"https://www.dempseyhill.com", q:"Dempsey Hill Singapore", lat:1.3041, lng:103.8098,
     desc:"原本是 1/2 泡完湯的晚餐，改成回飯店自己煮。湯屋走過去約 2 分鐘，餐廳、酒吧很多。"},
-  {name:"(AI)名勝世界 Resorts World Sentosa 晚餐", near:"1/4 環球影城旁", url:"https://www.rwsentosa.com", q:"Resorts World Sentosa", lat:1.2565, lng:103.8210,
-    desc:"原本是 1/4 環球影城玩完的晚餐，改成回飯店自己煮。不想煮的話，出園後在名勝世界吃完再回去。"},
+  {name:"(AI)名勝世界 Resorts World Sentosa 晚餐", near:"1/3 環球影城旁", url:"https://www.rwsentosa.com", q:"Resorts World Sentosa", lat:1.2565, lng:103.8210,
+    desc:"原本是環球影城（現在是 1/3）玩完的晚餐，改成回飯店自己煮。不想煮的話，出園後在名勝世界吃完再回去。"},
   {name:"(AI)328 加東叻沙 328 Katong Laksa", near:"如切（1/1）", q:"328 Katong Laksa East Coast Road", lat:1.30736, lng:103.90735,
     desc:"原本是 1/1 的午餐，改吃 Shake Shack 後列為備案。加東叻沙名店，在 East Coast Road 上，從 Heartware 走過去約 8 分鐘，附近也有很多娘惹糕點、伴手禮店。"},
   {name:"Mr. Coconut（Guoco Tower）", url:"https://mrcoconut.sg", near:"丹戎巴葛", q:"Mr Coconut Guoco Tower", lat:1.2765, lng:103.8456,
@@ -515,16 +515,16 @@ const BUDGET = [
   {name:'住宿 5 晚（布魯姆公寓式酒店 ÷ 3 人）', twd:11466, note:'已訂', items:[
     ['布魯姆公寓式酒店，12/31 – 1/5 共 5 晚',''], ['住宿總價','34,397'], ['每晚約','6,879'],
     ['3 人分攤，每人','11,466']]},
-  {name:'門票 7 項（S$350）', twd:Math.round(350*RATE), note:'非居民成人票，依日期與時段可能浮動；國家胡姬花園門票另計（可跳過）', items:[
+  {name:'門票 7 項（S$267＋環球影城 NT$1,909）', twd:Math.round(267*RATE)+1909, note:'非居民成人票，依日期與時段可能浮動；國家胡姬花園門票另計（可跳過）', items:[
     ['12/31 吉卜力工作室物語（尖峰價）', S(55)], ['1/1 娘惹文化博物館（含導覽茶點方案）', S(38)], ['1/2 國家美術館', S(20)],
-    ['1/2 Nowhere Baths 湯屋 2 小時（週末票）', S(65)], ['1/3 天際線斜坡滑車（2 趟）', S(30)],
-    ['1/3 哈利波特：魔法幻境（起價）', S(59)], ['1/4 環球影城（平日價）', S(83)]]},
+    ['1/2 Nowhere Baths 湯屋 2 小時（週末票）', S(65)], ['1/3 環球影城（Klook 1 日門票＋S$20 餐飲券）', 'NT$1,909'],
+    ['1/4 天際線斜坡滑車（2 趟）', S(30)], ['1/4 哈利波特：魔法幻境（起價）', S(59)]]},
   {name:'當地交通（S$89）', twd:Math.round(89*RATE), note:'估算', items:[
     ['地鐵、聖淘沙捷運，每天約 S$8 × 6 天', S(48)], ['機場來回 Grab 6 人座（3 人分攤）', S(25)], ['1/1 Anywheel 儲值（每人最低 S$10，騎約 2.5 小時＋短程）', S(10)], ['1/1 潟湖回飯店 Grab（3 人分攤）', S(6)]]},
   {name:'餐飲 6 天（S$245）', twd:Math.round(245*RATE), note:'熟食中心為主，估算', items:[
     ['12/31 Alani 早午餐、Zam Zam、一家人甜品、晚餐', S(50)], ['1/1 BINGO、MIURA、Shake Shack、潟湖沙爹', S(40)],
-    ['1/2 松發肉骨茶、Mr. Coconut、超市買菜自己煮', S(40)], ['1/3 天天雞飯、Ya Kun 下午茶、Taliwang 椰漿飯晚餐', S(50)],
-    ['1/4 園區午餐、超市熟食', S(40)], ['1/5 Ya Kun 早餐、機場', S(25)]]},
+    ['1/2 松發肉骨茶、Mr. Coconut、超市買菜自己煮', S(40)], ['1/3 天天雞飯、園區午餐、超市熟食', S(45)],
+    ['1/4 Ya Kun 下午茶、Taliwang 椰漿飯晚餐', S(45)], ['1/5 Ya Kun 早餐、機場', S(25)]]},
   {name:'雜支：eSIM、旅平險、伴手禮（粗估）', twd:2100, note:'粗估；往返桃園機場的停車與機捷費用另計', items:[
     ['新加坡 eSIM','約 400'], ['往返桃園機場：自駕＋機捷','另計'], ['旅行平安險','約 700'], ['伴手禮：斑蘭蛋糕、咖椰醬、TWG 茶','約 1,000']]}
 ];
