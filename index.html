@@ -62,6 +62,22 @@
   .cand .near{display:inline-block;font-size:11px;color:#5b6a70;background:#eef1f2;border-radius:999px;padding:1px 7px;margin-top:3px}
   .candhead{font-size:12px;color:var(--muted);margin:4px 0 6px 12px;line-height:1.5}
   /* 摘要模式 */
+  .seg{display:flex;gap:4px;margin:6px 16px 2px;background:#eef1f2;border-radius:999px;padding:3px;width:max-content}
+  .seg button{border:0;background:none;border-radius:999px;padding:3px 12px;font:inherit;font-size:12px;cursor:pointer;color:var(--ink)}
+  .seg button.on{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.15);font-weight:700}
+  .prep-bg{position:fixed;inset:0;background:rgba(20,28,31,.45);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+  .prep-bg.open{display:flex}
+  .prep{background:#fff;border-radius:14px;max-width:560px;width:100%;max-height:86vh;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.3);padding:16px 18px 18px}
+  .prep h3{margin:0;font-size:17px;display:flex;align-items:center;gap:8px}
+  .prep .x{margin-left:auto;border:0;background:#eef1f2;border-radius:50%;width:28px;height:28px;font-size:15px;cursor:pointer}
+  .prep .psub{font-size:12px;color:var(--muted);margin:4px 0 6px}
+  .prep h4{font-size:14px;margin:14px 0 4px;padding-top:10px;border-top:1px solid var(--line)}
+  .prep label{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.5;padding:3px 0;cursor:pointer}
+  .prep label input{margin-top:3px;flex:none}
+  .prep label.done span{color:#9aa5aa;text-decoration:line-through}
+  .prep ol{margin:4px 0 0 0;padding-left:20px;font-size:13px;line-height:1.55}
+  .prep ol li{margin:3px 0}
+  .prep b.warn{color:#b2283a}
   .stop.brief{grid-template-columns:22px 52px 1fr;gap:6px;padding:4px 8px;align-items:center}
   .stop.brief .num{width:20px;height:20px;font-size:11px;margin:0}
   .stop.brief .t{font-size:12px;font-variant-numeric:tabular-nums}
@@ -147,6 +163,72 @@
   </aside>
   <div id="mapwrap"><div id="map"></div><div id="maperr">底圖載入失敗，請確認網路連線後重新整理。</div></div>
 </div>
+
+<div class="prep-bg" id="prepBg"><div class="prep" role="dialog" aria-label="行前準備">
+  <h3>行前準備與注意事項<button class="x" id="prepX" type="button" aria-label="關閉">✕</button></h3>
+  <div class="psub">打勾會記在這台手機／電腦上，方便逐項確認。</div>
+
+  <h4>證件與文件</h4>
+  <div class="ck">
+    <label><input type="checkbox"><span>護照（效期還有 6 個月以上）</span></label>
+    <label><input type="checkbox"><span><b class="warn">SG Arrival Card（入境卡）</b>：抵達前 3 天內（含當天）免費填寫，12/31 抵達 → 12/29 起可填。只用 ICA 官網或 MyICA App，收費的都是假網站。</span></label>
+    <label><input type="checkbox"><span>酷航電子機票（去程 TR873、回程 TR872），12/28 起可以手機報到</span></label>
+    <label><input type="checkbox"><span>回程經濟艙的托運行李額度確認，不夠的話先加購</span></label>
+    <label><input type="checkbox"><span>布魯姆公寓式酒店訂房確認；問好鍋具、12/31 早上 8 點能不能寄放行李</span></label>
+    <label><input type="checkbox"><span>旅遊平安險</span></label>
+    <label><input type="checkbox"><span>感應式信用卡（Visa／Mastercard），可直接刷地鐵；一點新幣現金備用</span></label>
+  </div>
+
+  <h4>要先預約的票</h4>
+  <div class="ck">
+    <label><input type="checkbox"><span>12/31 吉卜力工作室物語：約 12:00 入場時段</span></label>
+    <label><input type="checkbox"><span>1/1 娘惹文化博物館：11:00，至少提前 48 小時</span></label>
+    <label><input type="checkbox"><span>1/2 Nowhere Baths：16:15，選「週末及國定假日票」，3 人同一時段</span></label>
+    <label><input type="checkbox"><span>1/3 斜坡滑車、哈利波特（13:00 時段）</span></label>
+    <label><input type="checkbox"><span>1/4 環球影城（平日票）</span></label>
+  </div>
+
+  <h4>手機 App 與網路</h4>
+  <div class="ck">
+    <label><input type="checkbox"><span>eSIM 或網卡</span></label>
+    <label><input type="checkbox"><span>Grab（叫車）</span></label>
+    <label><input type="checkbox"><span>Anywheel（1/1 騎車）：3 人各自註冊、綁卡，每人最少儲值 S$10</span></label>
+    <label><input type="checkbox"><span>Google 地圖：把這份行程網頁加到書籤</span></label>
+  </div>
+
+  <h4>衣物</h4>
+  <div class="ck">
+    <label><input type="checkbox"><span>夏天衣服：白天約 30°C、很潮濕，選透氣好乾的</span></label>
+    <label><input type="checkbox"><span>薄外套：室內和地鐵冷氣很強</span></label>
+    <label><input type="checkbox"><span>好走的鞋＋拖鞋（每天步行量不少）</span></label>
+    <label><input type="checkbox"><span><b class="warn">泳衣</b>：Nowhere Baths 男女混湯，一定要穿</span></label>
+  </div>
+
+  <h4>隨身用品</h4>
+  <div class="ck">
+    <label><input type="checkbox"><span><b class="warn">雨傘或輕便雨衣</b>：12–1 月是雨季，常有午後大雨</span></label>
+    <label><input type="checkbox"><span>轉接頭：新加坡是英規三孔插座（G 型），電壓 230V</span></label>
+    <label><input type="checkbox"><span>行動電源：跨年夜卡位一整晚會用到</span></label>
+    <label><input type="checkbox"><span>野餐墊或坐墊（跨年卡位）、隨身水壺</span></label>
+    <label><input type="checkbox"><span>防曬、防蚊液、個人常備藥</span></label>
+  </div>
+
+  <h4>注意事項</h4>
+  <ol>
+    <li><b>不要在 7-Eleven 買瓶裝水</b>，到 FairPrice 等超市買便宜很多；NEX 商場的 FairPrice Xtra 24 小時營業。</li>
+    <li><b>盡量不要搭計程車</b>，很貴。以地鐵為主，真的要叫車就 3 人一起用 Grab 分攤。</li>
+    <li><b>帶雨傘</b>，12–1 月是雨季。</li>
+    <li><b>住宿冰箱冰冰塊／冰水</b>，出門用水壺裝，一整天都有冰水喝，也省下買水的錢。</li>
+    <li><b>搭手扶梯靠左站</b>，右邊留給趕路的人走。</li>
+    <li>地鐵、公車可以直接用感應式信用卡或手機刷，不用另外買卡；海外發行的卡每天會收 S$0.60 手續費。</li>
+    <li><b class="warn">電子菸絕對不要帶</b>：持有、使用都違法，入境時會檢查，罰款很重，機場有丟棄箱。</li>
+    <li>地鐵車廂內禁止飲食，被抓到會罰款。</li>
+    <li>菜單價格寫「++」表示要另加 10% 服務費和 9% 消費稅；新加坡不用另外給小費。</li>
+    <li>熟食中心吃完要自己把餐盤拿去回收處。</li>
+    <li>咖椰醬超過 100ml 不能帶上飛機，1/3 買了要放托運行李（1/5 早上就托運）。</li>
+    <li>出發前一天再確認：Alani 跨年夜、174BINGO 和 Heartware 元旦的營業時間。</li>
+  </ol>
+</div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="routes.js?v=10"></script>
@@ -582,6 +664,9 @@ async function addMRT(){
 let current='ALL';
 let brief=false; // 摘要模式：只列景點與餐廳
 let altView=false; // 備選清單
+let briefCat='all'; // 摘要分類：all／sight／food
+const FOOD_RE=/(早餐|午餐|晚餐|早午餐|下午茶|甜品|抹茶|BINGO|Shake Shack|Ya Kun|Coconut|Taliwang|Zam Zam|叻沙|沙爹|肉骨茶|Alani|超市|小販中心|美食)/;
+const isFood = s => FOOD_RE.test(s.name);
 // 備選清單＝行程中標成備選的點（交通備案除外）＋ CANDS
 function candidates(){
   const fromDays=[];
@@ -643,6 +728,11 @@ function renderTabs(){
   ab.innerHTML=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/></svg>備選`;
   ab.onclick=()=>{altView=!altView; if(altView) brief=false; show();};
   tabsEl.appendChild(ab);
+  const pb=document.createElement('button');
+  pb.className='briefbtn'; pb.type='button'; pb.title='行前準備與注意事項';
+  pb.innerHTML=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2.5" width="10" height="12" rx="1.5"/><path d="M6 2.5V1.5h4v1M5.5 7l1.2 1.2L9 6M5.5 11h5"/></svg>行前`;
+  pb.onclick=openPrep;
+  tabsEl.appendChild(pb);
 }
 function legRow(go, day){
   const row=document.createElement('div'); row.className='leg';
@@ -681,6 +771,22 @@ function renderCands(){
   });
   listEl.appendChild(wrap);
 }
+/* ---------- 行前準備 ---------- */
+const prepBg=document.getElementById('prepBg');
+function openPrep(){ prepBg.classList.add('open'); }
+document.getElementById('prepX').onclick=()=>prepBg.classList.remove('open');
+prepBg.addEventListener('click',e=>{ if(e.target===prepBg) prepBg.classList.remove('open'); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') prepBg.classList.remove('open'); });
+(function(){
+  const boxes=[...prepBg.querySelectorAll('.ck input')];
+  let saved=[]; try{ saved=JSON.parse(localStorage.getItem('prep-v1')||'[]'); }catch(e){}
+  boxes.forEach((b,i)=>{
+    b.checked=!!saved[i]; b.parentElement.classList.toggle('done',b.checked);
+    b.onchange=()=>{ b.parentElement.classList.toggle('done',b.checked);
+      try{ localStorage.setItem('prep-v1',JSON.stringify(boxes.map(x=>x.checked))); }catch(e){} };
+  });
+})();
+
 /* ---------- 搜尋 ---------- */
 let query='';
 const qEl=document.getElementById('q'), qClr=document.getElementById('qclr');
@@ -722,6 +828,14 @@ function renderList(){
   listEl.innerHTML='';
   if(query){ renderSearch(); return; }
   if(altView){ renderCands(); return; }
+  if(brief){
+    const seg=document.createElement('div'); seg.className='seg';
+    [['all','全部'],['sight','景點'],['food','餐飲']].forEach(([k,l])=>{
+      const b=document.createElement('button'); b.type='button'; b.textContent=l; if(briefCat===k) b.className='on';
+      b.onclick=()=>{briefCat=k; renderList();}; seg.appendChild(b);
+    });
+    listEl.appendChild(seg);
+  }
   DAYS.filter(d=>current==='ALL'||d.id===current).forEach(day=>{
     const wrap=document.createElement('div'); wrap.className='day';
     const tk=dayTicket(day);
@@ -731,7 +845,9 @@ function renderList(){
     day.stops.forEach((s,i)=>{
       const key=`${day.id}-${i}`, row=document.createElement('div');
       if(brief){
-        if(s.kind==='st'||isHotel(s)) return;
+        if(s.kind==='st'||isHotel(s)||/備案/.test(s.name)) return;
+        if(briefCat==='food' && !isFood(s)) return;
+        if(briefCat==='sight' && isFood(s)) return;
         row.className='stop brief';
         row.innerHTML=`<div class="num" style="background:${day.color}">${labels[key]}</div><div class="t">${s.time||''}</div>
           <div class="n">${s.name}${s.must?'<span class="must">必去</span>':''}${s.kind==='alt'?'<span class="alttag">備選</span>':''}${s.cost?`<span class="cost">${S(s.cost)}</span>`:''}</div>`;
