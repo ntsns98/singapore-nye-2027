@@ -116,9 +116,10 @@ const DAYS = [
     {time:"08:00", name:"布魯姆公寓式酒店 寄放行李", q:HOTEL.q, lat:1.3540, lng:103.8786, desc:"入境後在 T1 抵達大廳的 Grab 上車處叫車，約 25 分鐘到飯店。3 人加行李可叫 6 人座車型。先寄放行李，附近吃早餐。"},
     {time:"11:00", name:"吉卜力工作室物語 The Story of Studio Ghibli", must:true, q:"The Story of Studio Ghibli Gardens by the Bay West Lawn", url:"https://www.gardensbythebay.com.sg", cost:55, lat:1.2838, lng:103.8612, desc:"濱海灣花園西草坪，12 個實景電影世界，建議預約入場時段。實龍崗站搭環線直達海灣舫站，約 25 分鐘。"},
     {time:"13:30", name:"濱海灣金沙 午餐", q:"The Shoppes at Marina Bay Sands", url:"https://www.marinabaysands.com/shopping.html", lat:1.2838, lng:103.8591, desc:"從吉卜力展走過去約 10 分鐘。"},
-    {time:"14:30", name:"回飯店 入住、補眠", q:HOTEL.q, lat:1.3540, lng:103.8786, desc:"14:00 起可入住。紅眼班機加上晚上要站很久，先睡一下。海灣舫站搭環線直達實龍崗站。"},
-    {time:"18:30", name:"濱海灣岸邊步道 卡位跨年", q:"Marina Bay Waterfront Promenade", url:"https://www.marinabaycountdown.sg", lat:1.2847, lng:103.8580, desc:"沿濱海灣金沙到 The Promontory 的岸邊步道看煙火，越早到越好。22:30 開始分段放煙火到跨年後。附近先吃晚餐、上廁所。"},
-    {time:"00:30", name:"回 布魯姆公寓式酒店", q:HOTEL.q, lat:1.3540, lng:103.8786, desc:"海灣舫站搭環線直達實龍崗站；當晚地鐵延長營運，但要排隊進站。"}
+    {time:"14:30", name:"濱海灣岸邊走廊 卡位跨年", must:true, q:"濱海灣岸邊走廊 Singapore", map:"https://maps.app.goo.gl/mNZSDa5txZkVcuzZ8", lat:1.2815, lng:103.8573, desc:"午餐後直接過來卡位，3 人輪流去金沙購物中心上廁所、買吃的。帶水、零食、行動電源、輕便雨衣、坐墊。22:30 起分段放煙火到跨年後。19:00 起可看 Crowd@MarinaBay 即時人潮。"},
+    {time:"00:30", name:"濱海灣地鐵站 Marina Bay MRT（上車點）", q:"Marina Bay MRT Station Singapore", lat:1.2765, lng:103.8546, desc:"從跨年地點往南步行約 10 分鐘。搭環線（橘線）直達實龍崗站，不用轉車，約 30 分鐘。海灣舫站（Bayfront）雖然最近，但跨年夜通常最擠，還可能過站不停。"},
+    {time:"00:35", name:"備案：市中心地鐵站 Downtown MRT", q:"Downtown MRT Station Singapore", lat:1.2794, lng:103.8527, desc:"濱海灣站排太久時改走這裡，步行約 8 分鐘。搭藍線到寶門廊站（Promenade）轉環線到實龍崗站。"},
+    {time:"01:15", name:"回 布魯姆公寓式酒店 入住", q:HOTEL.q, lat:1.3540, lng:103.8786, desc:"實龍崗站出站步行約 10 分鐘。行李早上已寄放，回來再辦入住。"}
   ]},
   {id:"D2", date:"1/1（五，元旦）", theme:"國家美術館、哈芝巷一帶", color:"#2e8b57", stops:[
     {time:"09:30", name:"布魯姆公寓式酒店 出發", q:HOTEL.q, lat:1.3540, lng:103.8786, desc:"跨年晚睡，早上慢慢出門。實龍崗站搭東北線到多美歌，轉紅線 1 站到政府大廈站，約 25 分鐘。"},
@@ -163,7 +164,7 @@ const DAYS = [
 
 const gmap = q => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 function linksHtml(s){
-  return `<div class="links"><a href="${gmap(s.q)}" target="_blank" rel="noopener">地圖</a>${s.url?`<a href="${s.url}" target="_blank" rel="noopener">官網</a>`:''}</div>`;
+  return `<div class="links"><a href="${s.map||gmap(s.q)}" target="_blank" rel="noopener">地圖</a>${s.url?`<a href="${s.url}" target="_blank" rel="noopener">官網</a>`:''}</div>`;
 }
 
 /* ---------- 預算 ---------- */
