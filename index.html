@@ -92,7 +92,7 @@
   <aside>
     <header>
       <h1>新加坡六天五夜跨年路線</h1>
-      <div class="sub">2026/12/31（四）– 2027/1/5（二）· 中華航空 · 住 Arcadia Hotel（勞明達／明地迷亞）</div>
+      <div class="sub">2026/12/31（四）– 2027/1/5（二）· 酷航 · 住 Arcadia Hotel（勞明達／明地迷亞）</div>
       <details class="budget" id="budget"></details>
     </header>
     <div class="tabs" id="tabs"></div>
@@ -111,9 +111,12 @@ const HOTEL = {name:"Arcadia Hotel（住宿）", q:"Arcadia Hotel, 32 Hamilton R
 
 // q = Google 地圖搜尋字串，url = 官網（沒有就只放地圖）
 const DAYS = [
-  {id:"D1", date:"12/31（四）", theme:"抵達、濱海灣跨年", color:"#d1495b", stops:[
-    {time:"13:05", name:"樟宜機場 T3", q:"Changi Airport Terminal 3", url:"https://www.changiairport.com", lat:1.3555, lng:103.9867, desc:"中華航空 08:20 桃園起飛，13:05 抵達。"},
-    {time:"15:00", name:"Arcadia Hotel 入住", q:HOTEL.q, lat:1.3120, lng:103.8613, desc:"機場站搭綠線到 Expo，轉藍線（濱海市區線）直達明地迷亞站（Bendemeer），約 40 分鐘，出站步行 4 分鐘。先休息補眠。"},
+  {id:"D1", date:"12/31（四）", theme:"清晨抵達、星耀樟宜、濱海灣跨年", color:"#d1495b", stops:[
+    {time:"06:30", name:"樟宜機場 T1", q:"Changi Airport Terminal 1", url:"https://www.changiairport.com", lat:1.3612, lng:103.9900, desc:"酷航 TR873 01:50 桃園起飛，06:30 抵達第一航廈。紅眼班機，飛機上盡量睡。"},
+    {time:"07:00", name:"星耀樟宜 早餐", q:"Jewel Changi Airport", url:"https://www.jewelchangiairport.com", lat:1.3602, lng:103.9894, desc:"和 T1 相連，入境後直接過去吃早餐、看雨漩渦和森林谷（雨漩渦開放時間以官網為準）。"},
+    {time:"10:00", name:"Arcadia Hotel 寄放行李", q:HOTEL.q, lat:1.3120, lng:103.8613, desc:"機場站搭綠線到 Expo，轉藍線直達明地迷亞站，約 40 分鐘，出站步行 4 分鐘。入住前先請櫃檯寄放行李。"},
+    {time:"11:00", name:"慕斯達法中心＆附近午餐", q:"Mustafa Centre Singapore", lat:1.3098, lng:103.8555, desc:"從飯店步行約 11 分鐘，24 小時營業的大型百貨，可順便買零食和伴手禮。"},
+    {time:"15:00", name:"Arcadia Hotel 入住", q:HOTEL.q, lat:1.3120, lng:103.8613, desc:"15:00 起可入住，先補眠，晚上要站很久。"},
     {time:"17:00", name:"麥士威熟食中心", q:"Maxwell Food Centre Singapore", lat:1.2803, lng:103.8448, desc:"天天海南雞飯。跨年夜早點吃。"},
     {time:"18:30", name:"魚尾獅公園", q:"Merlion Park Singapore", lat:1.2868, lng:103.8545, desc:"拍夕陽與經典照。"},
     {time:"19:00", name:"濱海藝術中心", q:"Esplanade Theatres on the Bay", url:"https://www.esplanade.com", lat:1.2898, lng:103.8555, desc:"附近有免費跨年音樂會。"},
@@ -157,10 +160,9 @@ const DAYS = [
     {time:"20:00", name:"濱海灣金沙購物中心", q:"The Shoppes at Marina Bay Sands", url:"https://www.marinabaysands.com/shopping.html", lat:1.2838, lng:103.8591, desc:"夜景、最後採買伴手禮。"},
     {time:"21:30", name:"回 Arcadia Hotel", q:HOTEL.q, lat:1.3120, lng:103.8613, desc:"海灣舫站搭藍線直達明地迷亞站，約 15 分鐘。"}
   ]},
-  {id:"D6", date:"1/5（二）", theme:"星耀樟宜、返程", color:"#8c959b", stops:[
-    {time:"09:30", name:"Arcadia Hotel 退房", q:HOTEL.q, lat:1.3120, lng:103.8613, desc:"明地迷亞站搭藍線到 Expo，轉綠線到機場，約 40 分鐘。"},
-    {time:"10:30", name:"星耀樟宜", q:"Jewel Changi Airport", url:"https://www.jewelchangiairport.com", lat:1.3602, lng:103.9894, desc:"先辦登機托運，再逛雨漩渦、森林谷。"},
-    {time:"12:45", name:"樟宜機場 T3 出關", q:"Changi Airport Terminal 3", url:"https://www.changiairport.com", lat:1.3555, lng:103.9867, desc:"中華航空 14:25 起飛，19:05 抵達桃園。"}
+  {id:"D6", date:"1/5（二）", theme:"返程", color:"#8c959b", stops:[
+    {time:"08:30", name:"Arcadia Hotel 退房", q:HOTEL.q, lat:1.3120, lng:103.8613, desc:"明地迷亞站搭藍線到 Expo，轉綠線到機場，約 40 分鐘。"},
+    {time:"09:30", name:"樟宜機場 T1 報到、出關", q:"Changi Airport Terminal 1", url:"https://www.changiairport.com", lat:1.3612, lng:103.9900, desc:"酷航 TR872 12:20 起飛，17:00 抵達桃園。廉航櫃檯可能大排長龍，建議提早網路報到。"}
   ]}
 ];
 
@@ -171,9 +173,9 @@ function linksHtml(s){
 
 /* ---------- 預算 ---------- */
 const BUDGET = [
-  {name:'機票（中華航空來回）', twd:15941, note:'已訂票價', items:[
-    ['去程 12/31 08:20 桃園 → 13:05 樟宜',''], ['回程 1/5 14:25 樟宜 → 19:05 桃園',''],
-    ['基本票價','10,085'], ['稅金與其他費用','7,110'], ['優惠折扣','−1,254'], ['含手提 7 公斤、托運行李','']]},
+  {name:'機票（酷航來回）', twd:18780, note:'已訂票價', items:[
+    ['去程 TR873 12/31 01:50 桃園 T1 → 06:30 樟宜 T1','酷航 PLUS'], ['回程 TR872 1/5 12:20 樟宜 T1 → 17:00 桃園 T1','經濟艙'],
+    ['來回總價','18,780'], ['回程經濟艙的托運行李額度請在訂位紀錄確認','']]},
   {name:'住宿 5 晚（Arcadia Hotel ÷ 4 人）', twd:11529, note:'已訂', items:[
     ['Arcadia Hotel，12/31 – 1/5 共 5 晚',''], ['住宿總價','46,114'], ['每晚約','9,223'],
     ['4 人分攤，每人','11,529'], ['2 人分攤，每人','23,057']]},
