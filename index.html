@@ -45,6 +45,14 @@
   .tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 9px;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:5px;color:var(--ink)}
   .tab .dot{width:8px;height:8px;border-radius:50%}
   .tab.active{border-color:var(--ink);background:var(--ink);color:#fff}
+  .briefbtn{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 9px;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:4px;color:var(--ink)}
+  .briefbtn svg{width:14px;height:14px}
+  .briefbtn.on{border-color:var(--ink);background:var(--ink);color:#fff}
+  /* 摘要模式 */
+  .stop.brief{grid-template-columns:22px 52px 1fr;gap:6px;padding:4px 8px;align-items:center}
+  .stop.brief .num{width:20px;height:20px;font-size:11px;margin:0}
+  .stop.brief .t{font-size:12px;font-variant-numeric:tabular-nums}
+  .stop.brief .n{font-size:13.5px}
 
   .list{padding:4px 0 8px}
   .day{padding:8px 16px 2px}
@@ -482,6 +490,7 @@ async function addMRT(){
 }
 
 let current='ALL';
+let brief=false; // 摘要模式：只列景點與餐廳
 const routeLayers = id => ['rail','walk','grab','alt'].map(t=>`route-${id}-${t}`);
 map.on('load', ()=>{
   DAYS.forEach(day=>{
@@ -521,12 +530,27 @@ function renderTabs(){
     b.onclick=()=>{current=it.id; show();};
     tabsEl.appendChild(b);
   });
+  const bb=document.createElement('button');
+  bb.className='briefbtn'+(brief?' on':''); bb.type='button';
+  bb.title=brief?'切回詳細行程':'只看景點與餐廳摘要'; bb.setAttribute('aria-pressed',brief);
+  bb.innerHTML=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 3.5h1M5.5 3.5H14M2 8h1M5.5 8H14M2 12.5h1M5.5 12.5H14"/></svg>摘要`;
+  bb.onclick=()=>{brief=!brief; renderTabs(); renderList();};
+  tabsEl.appendChild(bb);
 }
 function legRow(go, day){
   const row=document.createElement('div'); row.className='leg';
   const c = (go.m==='mrt'||go.m==='sx') ? LINE[go.line].c : go.m==='grab' ? '#8c959b' : day.color;
   row.innerHTML=`<div class="rail${go.m==='walk'?' walk':''}" style="border-color:${c}"></div><div class="txt">${legHtml(go,day)}</div>`;
   return row;
+}
+function focusStop(day,s,key){
+  const m=markerIndex[key];
+  document.querySelectorAll('.maplibregl-popup').forEach(p=>p.remove());
+  map.flyTo({center:[s.lng,s.lat],zoom:16,duration:800});
+  setTimeout(()=>{
+    if(m){ if(!m.getPopup().isOpen()) m.togglePopup(); }
+    else new maplibregl.Popup({offset:16}).setLngLat([s.lng,s.lat]).setHTML(popupHtml(day,s)).addTo(map);
+  },850);
 }
 function renderList(){
   listEl.innerHTML='';
@@ -538,6 +562,14 @@ function renderList(){
     const seqLast = day.stops.filter(s=>s.kind!=='alt').slice(-1)[0];
     day.stops.forEach((s,i)=>{
       const key=`${day.id}-${i}`, row=document.createElement('div');
+      if(brief){
+        if(s.kind==='st'||isHotel(s)) return;
+        row.className='stop brief';
+        row.innerHTML=`<div class="num" style="background:${day.color}">${labels[key]}</div><div class="t">${s.time||''}</div>
+          <div class="n">${s.name}${s.must?'<span class="must">必去</span>':''}${s.kind==='alt'?'<span class="alttag">備選</span>':''}${s.cost?`<span class="cost">${S(s.cost)}</span>`:''}</div>`;
+        row.onclick=()=>focusStop(day,s,key);
+        wrap.appendChild(row); return;
+      }
       row.className='stop'+(s.kind==='st'?' st':'')+(s.kind==='alt'?' alt':'');
       const bg = s.kind==='st' ? (s.pin||'#555') : isHotel(s) ? '#1f2a2e' : day.color;
       const num = labels[key];
@@ -546,15 +578,7 @@ function renderList(){
         <div class="n">${s.name}${s.must?'<span class="must">必去</span>':''}${s.kind==='alt'?'<span class="alttag">備選</span>':''}${s.cost?`<span class="cost">${S(s.cost)}</span>`:''}</div>
         ${s.desc?`<div class="d">${s.desc}</div>`:''}${s.kind==='st'?'':linksHtml(s)}</div>`;
       row.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>e.stopPropagation()));
-      row.onclick=()=>{
-        const m=markerIndex[key];
-        document.querySelectorAll('.maplibregl-popup').forEach(p=>p.remove());
-        map.flyTo({center:[s.lng,s.lat],zoom:16,duration:800});
-        setTimeout(()=>{
-          if(m){ if(!m.getPopup().isOpen()) m.togglePopup(); }
-          else new maplibregl.Popup({offset:16}).setLngLat([s.lng,s.lat]).setHTML(popupHtml(day,s)).addTo(map);
-        },850);
-      };
+      row.onclick=()=>focusStop(day,s,key);
       wrap.appendChild(row);
       if(s.go && s!==seqLast && s.kind!=='alt') wrap.appendChild(legRow(s.go, day));
     });
