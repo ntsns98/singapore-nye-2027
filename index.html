@@ -388,12 +388,15 @@ const DAYS = [
       desc:"實龍崗站上面的 NEX 商場有 FairPrice Xtra 和 Cold Storage 兩家 24 小時超市，出站就到。玩了一整天，買現成熟食、泡麵或微波食品，簡單加熱就好。", go:walk('SER-H')},
     H("20:45","回 布魯姆公寓式酒店 Bloom apart-hotel 簡單煮晚餐","只有電磁爐和平底鍋，不要大火爆炒。")
   ]},
-  {id:"D5", date:"1/4（一）", theme:"國家美術館、魚尾獅、松發肉骨茶、植物園、Nowhere Baths（女生）／Baker & Cook（男生）、回飯店煮晚餐", color:"#8a5cc2", stops:[
+  {id:"D5", date:"1/4（一）", theme:"樹之隧道、舊禧街警察局、國家美術館、魚尾獅、松發肉骨茶、植物園、Nowhere Baths（女生）／Baker & Cook（男生）、回飯店煮晚餐", color:"#8a5cc2", stops:[
     H("09:15","布魯姆公寓式酒店 Bloom apart-hotel 出發","", walk('H-SER')),
     st('SER',"09:25",'上車',"", mrt('NE','往 HarbourFront 方向',6,'多美歌站 Dhoby Ghaut',['NE:Serangoon>Dhoby Ghaut'],15)),
-    st('DG',"09:40",'轉乘',"轉南北線（紅）。", mrt('NS','往 Marina South Pier 方向',1,'政府大廈站 City Hall',['NS:Dhoby Ghaut>City Hall'],3)),
-    st('CH',"09:45",'下車',"", walk('CH-NGS')),
-    {time:"10:00", name:"新加坡國家美術館 National Gallery Singapore", q:"National Gallery Singapore", url:"https://www.nationalgallery.sg", cost:20, lat:1.2903, lng:103.8515, desc:"10:00–19:00，逛約 1.5 小時。頂樓花園可看濱海灣景色。", go:{m:'walk', txt:'經過浮爾頓一帶走到魚尾獅公園，約 10 分鐘（約 0.8 公里）。'}},
+    st('DG',"09:40",'下車',"走 B 出口（Exit B），過 Penang Road 往 Park Mall 方向。", {m:'walk', txt:'跟著「Fort Canning Link」指標走到地下通道，約 5 分鐘。'}),
+    {time:"09:45", name:"福康寧公園 樹之隧道 Fort Canning Tree Tunnel", q:"Fort Canning Tree Tunnel", lat:1.2975, lng:103.8460,
+      desc:"連接 Penang Road 和福康寧公園的地下通道，從螺旋樓梯底部往上拍，像被樹木包圍的圓形隧道。免費、全天開放。週末假日要排隊拍照，平日早上人比較少。", go:{m:'walk', txt:'爬上螺旋樓梯進入福康寧公園，往東南穿過公園、下坡到 Hill Street，約 15 分鐘（約 1 公里）。'}},
+    {time:"10:05", name:"舊禧街警察局 Old Hill Street Police Station", q:"Old Hill Street Police Station Singapore", lat:1.2904, lng:103.8487,
+      desc:"140 Hill Street，1934 年的殖民時期警察局，外牆九百多扇彩色窗戶，現在是政府辦公大樓，在外面拍照就好，約 10 分鐘。", go:{m:'walk', txt:'經過國會大廈旁走到國家美術館，約 8 分鐘。'}},
+    {time:"10:25", name:"新加坡國家美術館 National Gallery Singapore", q:"National Gallery Singapore", url:"https://www.nationalgallery.sg", cost:20, lat:1.2903, lng:103.8515, desc:"10:00–19:00，逛約 1 小時 15 分。頂樓花園可看濱海灣景色。", go:{m:'walk', txt:'經過浮爾頓一帶走到魚尾獅公園，約 10 分鐘（約 0.8 公里）。'}},
     {time:"11:45", name:"魚尾獅公園 Merlion Park", q:"Merlion Park Singapore", lat:1.2868, lng:103.85447,
       desc:"新加坡地標，對岸就是濱海灣金沙，拍照約 20 分鐘。", go:{m:'walk', txt:'沿新加坡河經駁船碼頭（Boat Quay）走到松發，約 15 分鐘（約 1 公里）。'}},
     {time:"12:20", name:"松發肉骨茶 Song Fa Bak Kut Teh（新橋路總店）午餐", url:"https://songfa.com.sg", q:"Song Fa Bak Kut Teh 11 New Bridge Road", lat:1.28902, lng:103.84771,
