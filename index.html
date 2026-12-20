@@ -149,7 +149,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="routes.js?v=9"></script>
+<script src="routes.js?v=10"></script>
 <script>
 const RATE = 25.5; // 1 SGD ≈ NT$25.5
 const T = n => Math.round(n).toLocaleString();
@@ -252,7 +252,7 @@ const DAYS = [
     {kind:'alt', from:'TS-OD', time:"", name:"備選：Open Door Store", url:"https://www.instagram.com/open.door.store/", q:"Open Door Store 80 Playfair Road Singapore", map:"https://maps.app.goo.gl/bEVmKcSa1Q7wwkZA8", lat:1.33679, lng:103.88577,
       desc:"本地設計師品牌選物店，在大成站 Tai Seng（CC11）A 出口步行約 6 分鐘的 Kapo Factory Building。就在實龍崗往巴耶利峇的環線上（離飯店 2 站），但大約 11:00 才開門，跟早上的行程對不上。哪天有空檔再順路去。"}
   ]},
-  {id:"D3", date:"1/2（六）", theme:"國家美術館、松發肉骨茶、植物園、Nowhere Baths 泡湯", color:"#3b6fd8", stops:[
+  {id:"D3", date:"1/2（六）", theme:"國家美術館、松發肉骨茶、植物園、Nowhere Baths 泡湯、回飯店煮晚餐", color:"#3b6fd8", stops:[
     H("09:15","布魯姆公寓式酒店 Bloom apart-hotel 出發","", walk('H-SER')),
     st('SER',"09:25",'上車',"", mrt('NE','往 HarbourFront 方向',6,'多美歌站 Dhoby Ghaut',['NE:Serangoon>Dhoby Ghaut'],15)),
     st('DG',"09:40",'轉乘',"轉南北線（紅）。", mrt('NS','往 Marina South Pier 方向',1,'政府大廈站 City Hall',['NS:Dhoby Ghaut>City Hall'],3)),
@@ -270,12 +270,13 @@ const DAYS = [
     {time:"14:45", name:"(AI)國家胡姬花園 National Orchid Garden", q:"National Orchid Garden Singapore", url:"https://www.nparks.gov.sg/sbg", lat:1.31163, lng:103.81478,
       desc:"植物園裡唯一要買票的區域，8:30–19:00（18:00 最後入場），現場售票。不想付費可以跳過。", go:walk('NOG-NWB')},
     {time:"16:15", name:"Nowhere Baths 湯屋", url:"https://www.nowherebaths.com/", must:true, cost:65, q:"Nowhere Baths 14A Dempsey Road Singapore", map:"https://maps.app.goo.gl/LL25fW8DBeoZbLwk6", lat:1.30548, lng:103.80963,
-      desc:"登普西山上的現代湯屋，熱池、冷池、桑拿、蒸氣室，一次 2 小時，含毛巾和淋浴；週末適用週末及國定假日票 S$65。不分男女、要穿泳衣（記得帶），須先上官網預約時段。逛完植物園正好泡湯放鬆。週一整天只開放女性，所以排在週六。週末時段搶手，確定後早點預約。", go:walk('NWB-DEMP')},
-    {time:"18:30", name:"(AI)登普西山 Dempsey Hill 晚餐", url:"https://www.dempseyhill.com", q:"Dempsey Hill Singapore", lat:1.3041, lng:103.8098, desc:"湯屋附近餐廳、酒吧很多，泡完就近吃。", go:walk('DEMP-NAP')},
-    st('NAP',"20:00",'上車',"回飯店要轉一次車；累了也可以直接叫 Grab，約 25 分鐘。", mrt('TE','往 Woodlands North 方向',2,'加利谷站 Caldecott',['TE:Napier>Caldecott'],6)),
-    st('CAL',"20:10",'轉乘',"轉環線（橘）。", mrt('CC','往 Marymount 方向（下一站 Marymount）',4,'實龍崗站 Serangoon',['CC:Caldecott>Serangoon'],10)),
-    st('SER',"20:30",'下車',"走回飯店。", walk('SER-H')),
-    H("20:45","回 布魯姆公寓式酒店 Bloom apart-hotel","")
+      desc:"登普西山上的現代湯屋，熱池、冷池、桑拿、蒸氣室，一次 2 小時，含毛巾和淋浴；週末適用週末及國定假日票 S$65。不分男女、要穿泳衣（記得帶），須先上官網預約時段。逛完植物園正好泡湯放鬆。週一整天只開放女性，所以排在週六。週末時段搶手，確定後早點預約。", go:walk('NWB-NAP')},
+    st('NAP',"18:40",'上車',"回飯店要轉一次車；累了也可以直接叫 Grab，約 25 分鐘。", mrt('TE','往 Woodlands North 方向',2,'加利谷站 Caldecott',['TE:Napier>Caldecott'],6)),
+    st('CAL',"18:50",'轉乘',"轉環線（橘）。", mrt('CC','往 Marymount 方向（下一站 Marymount）',4,'實龍崗站 Serangoon',['CC:Caldecott>Serangoon'],10)),
+    st('SER',"19:10",'下車',"", {m:'walk', txt:'出站就是 NEX 商場。'}),
+    {time:"19:15", name:"NEX 超市買菜：FairPrice Xtra／Cold Storage", url:"https://www.nex.com.sg", q:"FairPrice Xtra NEX Serangoon", lat:1.3506, lng:103.8722,
+      desc:"實龍崗站上面的 NEX 商場有 FairPrice Xtra 和 Cold Storage 兩家 24 小時超市，出站就到。泡完湯回飯店自己煮，買些肉、青菜、麵或飯，加上水果、飲料。", go:walk('SER-H')},
+    H("20:00","回 布魯姆公寓式酒店 Bloom apart-hotel 煮晚餐","房間有電磁爐、微波爐和冰箱；鍋具請先跟飯店確認。")
   ]},
   {id:"D4", date:"1/3（日）", theme:"斜坡滑車、哈利波特、New Bahru、Ya Kun、烏節路、Taliwang 椰漿飯", color:"#e08a1e", stops:[
     H("09:00","布魯姆公寓式酒店 Bloom apart-hotel 出發","", walk('H-SER')),
@@ -308,19 +309,21 @@ const DAYS = [
     st('SER',"20:50",'下車',"", walk('SER-H')),
     H("21:05","回 布魯姆公寓式酒店 Bloom apart-hotel","")
   ]},
-  {id:"D5", date:"1/4（一）", theme:"環球影城、聖淘沙", color:"#8a5cc2", stops:[
+  {id:"D5", date:"1/4（一）", theme:"環球影城、聖淘沙、回飯店煮晚餐", color:"#8a5cc2", stops:[
     H("08:30","布魯姆公寓式酒店 Bloom apart-hotel 出發","", walk('H-SER')),
     st('SER',"08:40",'上車',"往聖淘沙。", mrt('NE','往 HarbourFront 方向',10,'港灣站 HarbourFront',['NE:Serangoon>HarbourFront'],25)),
     st('HBF',"09:05",'下車',"出站後走進怡豐城，搭手扶梯上 3 樓的聖淘沙捷運站。", walk('HBF-VSTA')),
     st('VC',"09:15",'上車',"入島車資 S$4，刷卡進站。", sx('往 Beach 方向',1,'名勝世界站 Resorts World',3)),
     st('RW',"09:20",'下車',"", walk('RWSST-USS')),
     {time:"09:30", name:"新加坡環球影城 Universal Studios Singapore", q:"Universal Studios Singapore", url:"https://www.rwsentosa.com/en/play/universal-studios-singapore", cost:83, lat:1.2542, lng:103.82267,
-      desc:"平日人比較少，開園就入場，熱門設施先玩，建議加購快速通關。玩到閉園，晚餐在園區或名勝世界吃。", go:walk('USS-RWSST')},
+      desc:"平日人比較少，開園就入場，熱門設施先玩，建議加購快速通關。玩到閉園。晚餐回飯店自己煮，園區裡可以先吃點東西墊肚子。", go:walk('USS-RWSST')},
     st('RW',"19:30",'上車',"", sx('往 VivoCity 方向',1,'怡豐城站 VivoCity',3)),
     st('VC',"19:35",'下車',"", walk('VSTA-HBF')),
     st('HBF',"19:45",'上車',"", mrt('NE','往 Punggol 方向',10,'實龍崗站 Serangoon',['NE:HarbourFront>Serangoon'],25)),
-    st('SER',"20:10",'下車',"", walk('SER-H')),
-    H("20:25","回 布魯姆公寓式酒店 Bloom apart-hotel","今晚記得整理行李。")
+    st('SER',"20:10",'下車',"", {m:'walk', txt:'出站就是 NEX 商場。'}),
+    {time:"20:15", name:"NEX 超市買菜：FairPrice Xtra／Cold Storage", url:"https://www.nex.com.sg", q:"FairPrice Xtra NEX Serangoon", lat:1.3506, lng:103.8722,
+      desc:"實龍崗站上面的 NEX 商場有 FairPrice Xtra 和 Cold Storage 兩家 24 小時超市，出站就到。最後一晚要整理行李，買現成熟食、泡麵或微波食品，簡單加熱就好。", go:walk('SER-H')},
+    H("20:45","回 布魯姆公寓式酒店 Bloom apart-hotel 簡單煮晚餐","今晚記得整理行李。")
   ]},
   {id:"D6", date:"1/5（二）", theme:"Ya Kun 早餐、星耀樟宜瀑布、伴手禮、返程", color:"#8c959b", stops:[
     H("08:00","布魯姆公寓式酒店 Bloom apart-hotel 退房","前一晚先確認行李，早餐到機場吃 Ya Kun。", grab('約 25 分鐘到樟宜 T1（酷航在第一航廈），3 人加行李可叫 6 人座車型。')),
@@ -344,6 +347,10 @@ const CANDS = [
     desc:"原本排在環球影城（現在是 1/4）之後。沿海灘散步看夕陽（日落約 19:10），海灘一帶有餐廳可吃晚餐。從名勝世界站搭聖淘沙捷運 2 站到海灘站（Beach），再走約 13 分鐘；1/3 的斜坡滑車也在附近。"},
   {name:"(AI)振美珍 Chin Mee Chin（NEX）：椰漿飯、咖椰吐司", near:"實龍崗站 NEX（飯店旁）", url:"https://www.chinmeechin.sg", q:"Chin Mee Chin Confectionery NEX Serangoon", lat:1.3506, lng:103.8722,
     desc:"NEX #B2-60/61，每天 8:00–21:30。1925 年加東老字號的分店，咖椰吐司、南洋咖啡，NEX 店還有椰漿飯等限定餐點。就在飯店旁的實龍崗站，哪天早上或晚上都能順路去。"},
+  {name:"(AI)登普西山 Dempsey Hill 晚餐", near:"1/2 湯屋附近", url:"https://www.dempseyhill.com", q:"Dempsey Hill Singapore", lat:1.3041, lng:103.8098,
+    desc:"原本是 1/2 泡完湯的晚餐，改成回飯店自己煮。湯屋走過去約 2 分鐘，餐廳、酒吧很多。"},
+  {name:"(AI)名勝世界 Resorts World Sentosa 晚餐", near:"1/4 環球影城旁", url:"https://www.rwsentosa.com", q:"Resorts World Sentosa", lat:1.2565, lng:103.8210,
+    desc:"原本是 1/4 環球影城玩完的晚餐，改成回飯店自己煮。不想煮的話，出園後在名勝世界吃完再回去。"},
   {name:"(AI)328 加東叻沙 328 Katong Laksa", near:"如切（1/1）", q:"328 Katong Laksa East Coast Road", lat:1.30736, lng:103.90735,
     desc:"原本是 1/1 的午餐，改吃 Shake Shack 後列為備案。加東叻沙名店，在 East Coast Road 上，從 Heartware 走過去約 8 分鐘，附近也有很多娘惹糕點、伴手禮店。"},
   {name:"Mr. Coconut（Guoco Tower）", url:"https://mrcoconut.sg", near:"丹戎巴葛", q:"Mr Coconut Guoco Tower", lat:1.2765, lng:103.8456,
@@ -424,10 +431,10 @@ const BUDGET = [
     ['1/3 哈利波特：魔法幻境（起價）', S(59)], ['1/4 環球影城（平日價）', S(83)]]},
   {name:'當地交通（S$84）', twd:Math.round(84*RATE), note:'估算', items:[
     ['地鐵、聖淘沙捷運，每天約 S$8 × 6 天', S(48)], ['機場來回 Grab 6 人座（3 人分攤）', S(25)], ['1/1 Anywheel 共享單車約 2.5 小時（每 30 分鐘 S$1 起）', S(5)], ['1/1 潟湖回飯店 Grab（3 人分攤）', S(6)]]},
-  {name:'餐飲 6 天（S$275）', twd:Math.round(275*RATE), note:'熟食中心為主，估算', items:[
+  {name:'餐飲 6 天（S$245）', twd:Math.round(245*RATE), note:'熟食中心為主，估算', items:[
     ['12/31 Alani 早午餐、Zam Zam、一家人甜品、晚餐', S(50)], ['1/1 BINGO、MIURA、Shake Shack、潟湖沙爹', S(40)],
-    ['1/2 松發肉骨茶、Mr. Coconut、登普西晚餐', S(55)], ['1/3 午餐、Ya Kun 下午茶、Taliwang 椰漿飯晚餐', S(50)],
-    ['1/4 園區午餐、晚餐', S(55)], ['1/5 Ya Kun 早餐、機場', S(25)]]},
+    ['1/2 松發肉骨茶、Mr. Coconut、超市買菜自己煮', S(40)], ['1/3 午餐、Ya Kun 下午茶、Taliwang 椰漿飯晚餐', S(50)],
+    ['1/4 園區午餐、超市熟食', S(40)], ['1/5 Ya Kun 早餐、機場', S(25)]]},
   {name:'雜支：eSIM、接送、旅平險、伴手禮（粗估）', twd:3400, note:'粗估', items:[
     ['新加坡 eSIM','約 400'], ['台北機場接送（3 人分攤）','約 1,300'], ['旅行平安險','約 700'], ['伴手禮：斑蘭蛋糕、咖椰醬、TWG 茶','約 1,000']]}
 ];
