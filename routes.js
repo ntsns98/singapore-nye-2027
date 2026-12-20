@@ -1,6 +1,8 @@
 // 步行路線：OpenStreetMap 資料，Valhalla 行人路徑規劃（valhalla1.openstreetmap.de）計算後內嵌
 // 格式：[polyline(精度 1e5), 公里, 分鐘, 起點出口, 終點出口]
 const WALK = {
+  "NGS-SF": ["_`{FemzxRtCvAoBjCHDgAzADDkAnB`CjA`A|@|AhADEj@n@VJ", 0.61, 9, "", ""],
+  "SF-CQ": ["qwzF_wyxRjA`A{@dAIC", 0.12, 1, "", "E"],
   "NAP-NWB": ["ed~FagtxRSbAEbAS??x@NfBf@~@vB`GvB|CKv@gA|BAdBFp@z@rAfDlBl@nAd@vC?XYvBHj@NX@dA{BtAg@N?NKN{@IWNGV", 1.36, 18, "2", ""],
   "NOG-BGS": ["{d_GqisxR@]ME[e@k@[aB[}@GkBk@wBNmBCcBc@Y@]RcABYf@a@Dm@C{@NkDOuANaBEiCV_Bi@k@m@SBYVwA\\?RW\\m@EGJg@HARY?a@QsAOg@f@SBUIQ[KCs@^GL", 1.38, 16, "", "A"],
   "HEART-SS": ["}r~FoodyR`@WCEpU}OfCcBvCaBdAdBZSrBjDfCuATZ`C}APAJJRKz@~D_Aj@", 1.32, 16, "", ""],
@@ -54,6 +56,8 @@ const WALK = {
 
 // 地鐵行駛路段：sgraildata（OpenStreetMap）軌道線形切出，polyline 精度 1e5
 const RAIL = {
+  "NE:Clarke Quay>Outram Park": "cwzF}qyxROf@hGrC|QpLh[zWgB{A",
+  "TE:Outram Park>Napier": "icyFohxxR{@Us@jA}FlK{FbN}FxFaD|AsD^}JFi[q@kP|AcMaBwEM}Cf@yBpAqSzPmAhBy@hDAjDb@zBrArC`EvEfApDtAzNs@pG}B~D_FjDeBf@gEZuF[",
   "CC:Botanic Gardens>Serangoon": "_iaGmosxR`@|AiFiF}DsBmYkBuHqAyDiCqDqGgEaMyAsJc@qUf@_v@q@wFaAeCs@y@_FmBsIcAmVd@sNtA_HDsf@oEyE}AgCyCa@}BFwDhFiT`Kqs@bBkPAeE[kCiIaWmA{Mo@yMn@mHjIc[N_@`@V",
   "NS:City Hall>Orchard": "qq{F_qzxRoAs@iIpFyH`M_IjO_DjP_Ghb@SbDp@tHs@hEkB~DeBdA{G~BYv@",
   "TE:Orchard>Napier": "cp}F{tvxRl@vBuDtCqA`BcAdDMzCLlBhA|CfEdFtAbD~ApMBnDc@`DkC`F_FjDeBf@gEZuF[",
