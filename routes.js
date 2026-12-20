@@ -1,6 +1,9 @@
 // 步行路線：OpenStreetMap 資料，Valhalla 行人路徑規劃（valhalla1.openstreetmap.de）計算後內嵌
 // 格式：[polyline(精度 1e5), 公里, 分鐘, 起點出口, 終點出口]
 const WALK = {
+  "GHIBLI-BAYF": ["uvyF{k|xRlHvAMXxAp@]z@uAtBs@[", 0.4, 5, "", "B"],
+  "TA-AL": ["kpyFevyxRYj@\\b@dA`EX\\zChBG`@hAp@_@h@fA}@nA_@", 0.5, 7, "E", ""],
+  "AL-TA": ["qbyFkhyxRoA^gA|@^i@iAq@Fa@{CiBY]eAaE]c@Xk@", 0.5, 6, "", "E"],
   "KS-PM": ["oa_G}qdyRl@a@|DbGGBKQ", 0.23, 3, "", ""],
   "PM-MIURA": ["wz~FikdyRJPNIFLtA}@", 0.09, 1, "", ""],
   "BST-FC": ["ea}Fsd{xRdCtBdBkBfFbEmGhI[Um@x@", 0.65, 9, "", ""],
@@ -60,6 +63,8 @@ const WALK = {
 
 // 地鐵行駛路段：sgraildata（OpenStreetMap）軌道線形切出，polyline 精度 1e5
 const RAIL = {
+  "DT:Bayfront>Telok Ayer": "{nyFib|xRaAOpN|HvF`FjBfDf@tDIdCgAhDuLtR_F`K",
+  "DT:Telok Ayer>Bugis": "glyFs}yxR~EaKvMuTh@eC?eDa@yBgA}BwFoFuOyIeIsDwGeA{_@SoQb@}Dn@}CxAgMbM}M`K",
   "NE:Clarke Quay>Outram Park": "cwzF}qyxROf@hGrC|QpLh[zWgB{A",
   "TE:Outram Park>Napier": "icyFohxxR{@Us@jA}FlK{FbN}FxFaD|AsD^}JFi[q@kP|AcMaBwEM}Cf@yBpAqSzPmAhBy@hDAjDb@zBrArC`EvEfApDtAzNs@pG}B~D_FjDeBf@gEZuF[",
   "CC:Botanic Gardens>Serangoon": "_iaGmosxR`@|AiFiF}DsBmYkBuHqAyDiCqDqGgEaMyAsJc@qUf@_v@q@wFaAeCs@y@_FmBsIcAmVd@sNtA_HDsf@oEyE}AgCyCa@}BFwDhFiT`Kqs@bBkPAeE[kCiIaWmA{Mo@yMn@mHjIc[N_@`@V",
