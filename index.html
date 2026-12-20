@@ -197,7 +197,7 @@ const DAYS = [
     {time:"06:30", name:"樟宜機場 Changi Airport T1", q:"Changi Airport Terminal 1", url:"https://www.changiairport.com", lat:1.3612, lng:103.9900, desc:"酷航 TR873 01:50 桃園起飛，06:30 抵達。",
       go:grab('約 25 分鐘。入境後到 T1 抵達大廳的 Grab 上車處叫車，3 人加行李可叫 6 人座車型。')},
     H("08:00","布魯姆公寓式酒店 Bloom apart-hotel 寄放行李","先寄放行李，走到實龍崗站旁的 NEX 商場吃早餐。", walk('H-SER')),
-    {time:"08:30", name:"(AI)振美珍 Chin Mee Chin（NEX）早餐：椰漿飯、咖椰吐司", q:"Chin Mee Chin Confectionery NEX Serangoon", lat:1.3506, lng:103.8722,
+    {time:"08:30", name:"(AI)振美珍 Chin Mee Chin（NEX）早餐：椰漿飯、咖椰吐司", url:"https://www.chinmeechin.sg", q:"Chin Mee Chin Confectionery NEX Serangoon", lat:1.3506, lng:103.8722,
       desc:"NEX #B2-60/61，每天 8:00–21:30。1925 年加東老字號的分店，咖椰吐司、南洋咖啡，NEX 店還有椰漿飯等限定餐點。", go:{m:'walk', txt:'NEX 商場地下樓層直接連通實龍崗站，約 3 分鐘。'}},
     st('SER',"10:15",'上車',"往濱海灣花園。", mrt('CC','往 Paya Lebar 方向（下一站 Bartley）',10,'海灣舫站 Bayfront',['CC:Serangoon>Promenade','CC:Promenade>Bayfront'],25)),
     st('BAYF',"10:45",'下車',"出站後跟著 Gardens by the Bay 指標走。", walk('BAYF-GHIBLI')),
@@ -210,7 +210,7 @@ const DAYS = [
     {time:"14:30", name:"(AI)蘇丹回教堂 Sultan Mosque", q:"Sultan Mosque Singapore", url:"https://sultanmosque.sg", lat:1.3020, lng:103.8593, desc:"入內穿著要保守，禮拜時間不開放參觀。", go:walk('SUL-HAJI')},
     {time:"15:00", name:"哈芝巷 Haji Lane＆(AI)阿拉伯街 Arab Street", q:"Haji Lane Singapore", lat:1.3004, lng:103.8594, desc:"彩色街屋、壁畫、文創小店、香水店、咖啡廳。", go:walk('HAJI-BST')},
     {time:"16:30", name:"(AI)武吉士街 Bugis Street", q:"Bugis Street Singapore", lat:1.3009, lng:103.8549, desc:"逛平價小物，順便買晚上卡位要吃的零食、飲料。", go:walk('BST-FC')},
-    {time:"17:00", name:"一家人甜品 Yat Ka Yan Dessert（Fortune Centre）", q:"Yat Ka Yan Dessert Fortune Centre 190 Middle Road", lat:1.30038, lng:103.85226,
+    {time:"17:00", name:"一家人甜品 Yat Ka Yan Dessert（Fortune Centre）", url:"https://www.instagram.com/yatkayan/", q:"Yat Ka Yan Dessert Fortune Centre 190 Middle Road", lat:1.30038, lng:103.85226,
       desc:"190 Middle Road, Fortune Centre #02-08，手工港式、南洋甜品，煎蕊（chendol）、芋泥、楊枝甘露類。下午約 12:30–13:30 開門到晚上，週二公休（12/31 是週四）。", go:walk('FC-BUG')},
     st('BUG',"17:40",'上車',"回濱海灣。", mrt('DT','往 Expo 方向',2,'海灣舫站 Bayfront',['DT:Bugis>Bayfront'],4)),
     st('BAYF',"17:50",'下車',"", walk('BAYF-PROM')),
@@ -227,23 +227,23 @@ const DAYS = [
     H("09:15","布魯姆公寓式酒店 Bloom apart-hotel 出發","跨年晚睡，早上慢慢出門。", walk('H-SER')),
     st('SER',"09:25",'上車',"往如切。", mrt('CC','往 Paya Lebar 方向（下一站 Bartley）',4,'巴耶利峇站 Paya Lebar',['CC:Serangoon>Paya Lebar'],8)),
     st('PL',"09:35",'下車',"出站後沿如切路往南走。", walk('PL-BINGO')),
-    {time:"10:00", name:"174BINGO", q:"174BINGO 174 Joo Chiat Road Singapore", map:"https://maps.app.goo.gl/x3XQsv183BDDNBjBA", lat:1.31277, lng:103.89989,
+    {time:"10:00", name:"174BINGO", url:"https://www.instagram.com/174bingo/", q:"174BINGO 174 Joo Chiat Road Singapore", map:"https://maps.app.goo.gl/x3XQsv183BDDNBjBA", lat:1.31277, lng:103.89989,
       desc:"推蘋果派，氣氛很好但通常人很多、要排隊，熱門品項會賣完。週三至週日 8:30 開門（週一、二公休）。元旦有沒有開請先看 IG @174bingo。", go:walk('BINGO-KS')},
     {time:"10:45", name:"(AI)龔勝路彩色排屋 Koon Seng Road", q:"Koon Seng Road Shophouses", lat:1.3112, lng:103.9033, desc:"粉嫩色系的土生華人排屋，拍照必去。", go:walk('KS-PM')},
-    {time:"11:00", name:"新加坡娘惹文化博物館 Peranakan Mansion Museum（Straits Enclave）", q:"Peranakan Mansion Straits Enclave 283A Joo Chiat Road", lat:1.31008, lng:103.9021, cost:38,
+    {time:"11:00", name:"新加坡娘惹文化博物館 Peranakan Mansion Museum（Straits Enclave）", url:"https://www.instagram.com/straits_enclave/", q:"Peranakan Mansion Straits Enclave 283A Joo Chiat Road", lat:1.31008, lng:103.9021, cost:38,
       desc:"283A Joo Chiat Road 二樓，1928 年的土生華人老屋改成的私人博物館，有導覽、娘惹糕和茶，也能穿娘惹服拍照。要先預約（建議提前 48 小時以上），開放時段約 10:00–12:00、18:00–20:00；方案從單純參觀到含導覽茶點的 S$38 都有。要爬一段樓梯。", go:walk('PM-MIURA')},
-    {time:"12:05", name:"MIURA 抹茶", q:"MIURA 316 Joo Chiat Road Singapore", map:"https://maps.app.goo.gl/geBB72RAnxTmVeAd8", lat:1.30935, lng:103.90221,
+    {time:"12:05", name:"MIURA 抹茶", url:"https://www.instagram.com/miura.sg/", q:"MIURA 316 Joo Chiat Road Singapore", map:"https://maps.app.goo.gl/geBB72RAnxTmVeAd8", lat:1.30935, lng:103.90221,
       desc:"藏在服飾店 In Good Company（316 Joo Chiat Rd）裡的日式茶攤。抹茶、烏龍茶冷泡、和菓子。週二至週日 11:00–19:00，以外帶為主，有小露台座位。", go:walk('MIURA-HEART')},
-    {time:"12:35", name:"Heartware Store and Gallery", q:"Heartware Store and Gallery 350B Joo Chiat Road", map:"https://maps.app.goo.gl/geWxUr45DUfHgTWQ7", lat:1.30875, lng:103.90274,
+    {time:"12:35", name:"Heartware Store and Gallery", url:"https://www.instagram.com/heartware.store/", q:"Heartware Store and Gallery 350B Joo Chiat Road", map:"https://maps.app.goo.gl/geWxUr45DUfHgTWQ7", lat:1.30875, lng:103.90274,
       desc:"可愛搞怪的文藝店＋小藝廊，可買記事本、貼紙，也可拍照，免費入場。在 350B Joo Chiat Rd 樓上。平日 10:30–18:00、週末 12:00–20:00，元旦可能照週末時間。", go:walk('HEART-SS')},
-    {time:"13:15", name:"Shake Shack Parkway Parade 午餐", q:"Shake Shack Parkway Parade Singapore", map:"https://maps.app.goo.gl/XQrSG4qyUHWtYnBL6", lat:1.30106, lng:103.90528,
+    {time:"13:15", name:"Shake Shack Parkway Parade 午餐", url:"https://www.shakeshack.com.sg/", q:"Shake Shack Parkway Parade Singapore", map:"https://maps.app.goo.gl/XQrSG4qyUHWtYnBL6", lat:1.30106, lng:103.90528,
       desc:"Parkway Parade 購物中心裡的 Shake Shack，漢堡、薯條、奶昔。", go:walk('SS-CL')},
-    {time:"14:15", name:"東海岸公園 East Coast Park 騎腳踏車", q:"Coastline Leisure 80 Marine Parade Central", lat:1.30231, lng:103.90783,
+    {time:"14:15", name:"東海岸公園 East Coast Park 騎腳踏車", url:"https://www.nparks.gov.sg", q:"Coastline Leisure 80 Marine Parade Central", lat:1.30231, lng:103.90783,
       desc:"(AI)租車建議：Coastline Leisure（80 Marine Parade Central #01-778），約 9:00–20:00，一般腳踏車約 S$10 起／小時。牽車走地下道到東海岸公園 C 區，沿海邊自行車道往東騎到 Marine Cove、東海岸潟湖一帶再折返，騎到傍晚看海，約 16:30 還車。", go:grab('從租車店叫車到東海岸潟湖小販中心約 10 分鐘。')},
     {time:"17:00", name:"(AI)東海岸潟湖小販中心 East Coast Lagoon Food Village 晚餐：沙爹", q:"East Coast Lagoon Food Village", lat:1.30695, lng:103.93494,
       desc:"海邊的熟食中心，沙爹（沙嗲）、炒粿條、辣椒螃蟹，傍晚最熱鬧。熟食中心通常也有甘蔗汁攤。營業時間出發前再確認。", go:grab('叫車回飯店約 20 分鐘。')},
     H("19:00","回 布魯姆公寓式酒店 Bloom apart-hotel",""),
-    {kind:'alt', from:'TS-OD', time:"", name:"備選：Open Door Store", q:"Open Door Store 80 Playfair Road Singapore", map:"https://maps.app.goo.gl/bEVmKcSa1Q7wwkZA8", lat:1.33679, lng:103.88577,
+    {kind:'alt', from:'TS-OD', time:"", name:"備選：Open Door Store", url:"https://www.instagram.com/open.door.store/", q:"Open Door Store 80 Playfair Road Singapore", map:"https://maps.app.goo.gl/bEVmKcSa1Q7wwkZA8", lat:1.33679, lng:103.88577,
       desc:"本地設計師品牌選物店，在大成站 Tai Seng（CC11）A 出口步行約 6 分鐘的 Kapo Factory Building。就在實龍崗往巴耶利峇的環線上（離飯店 2 站），但大約 11:00 才開門，跟早上的行程對不上。哪天有空檔再順路去。"}
   ]},
   {id:"D3", date:"1/2（六）", theme:"國家美術館、松發肉骨茶、植物園、Nowhere Baths 泡湯", color:"#3b6fd8", stops:[
@@ -252,9 +252,9 @@ const DAYS = [
     st('DG',"09:40",'轉乘',"轉南北線（紅）。", mrt('NS','往 Marina South Pier 方向',1,'政府大廈站 City Hall',['NS:Dhoby Ghaut>City Hall'],3)),
     st('CH',"09:45",'下車',"", walk('CH-NGS')),
     {time:"10:00", name:"新加坡國家美術館 National Gallery Singapore", q:"National Gallery Singapore", url:"https://www.nationalgallery.sg", cost:20, lat:1.2903, lng:103.8515, desc:"10:00–19:00，逛約 2 小時。頂樓花園可看濱海灣景色。", go:walk('NGS-SF')},
-    {time:"12:15", name:"松發肉骨茶 Song Fa Bak Kut Teh（新橋路總店）午餐", q:"Song Fa Bak Kut Teh 11 New Bridge Road", lat:1.28902, lng:103.84771,
+    {time:"12:15", name:"松發肉骨茶 Song Fa Bak Kut Teh（新橋路總店）午餐", url:"https://songfa.com.sg", q:"Song Fa Bak Kut Teh 11 New Bridge Road", lat:1.28902, lng:103.84771,
       desc:"11 New Bridge Road，米其林必比登推薦的總店，胡椒味重的潮州式肉骨茶，湯可以續。週六中午常要排隊。從美術館過橋走過去約 9 分鐘。", go:{m:'walk', txt:'走到隔壁的 Clarke Quay Central 商場，約 3 分鐘。'}},
-    {time:"13:00", name:"Mr. Coconut（Clarke Quay Central）椰子奶昔", q:"Mr Coconut Clarke Quay Central", lat:1.2888, lng:103.84653,
+    {time:"13:00", name:"Mr. Coconut（Clarke Quay Central）椰子奶昔", url:"https://mrcoconut.sg", q:"Mr Coconut Clarke Quay Central", lat:1.2888, lng:103.84653,
       desc:"Clarke Quay Central #01-37，每天 11:00–21:00。招牌椰子奶昔外帶邊走邊喝。你指定的 Guoco Tower 分店在丹戎巴葛，不在路線上，已放進備選。", go:{m:'walk', txt:'商場地下就是克拉碼頭站，約 2 分鐘。'}},
     st('CQ',"13:15",'上車',"往植物園。", mrt('NE','往 HarbourFront 方向',2,'歐南園站 Outram Park',['NE:Clarke Quay>Outram Park'],4)),
     st('OP',"13:20",'轉乘',"轉湯申–東海岸線（棕）。", mrt('TE','往 Woodlands North 方向',5,'納比雅站 Napier',['TE:Outram Park>Napier'],10)),
@@ -263,9 +263,9 @@ const DAYS = [
       desc:"UNESCO 世界遺產，免費入園，每天 5:00–24:00。從東陵門往北逛天鵝湖、音樂台、大草坪。", go:walk('BG-NOG')},
     {time:"14:45", name:"(AI)國家胡姬花園 National Orchid Garden", q:"National Orchid Garden Singapore", url:"https://www.nparks.gov.sg/sbg", lat:1.31163, lng:103.81478,
       desc:"植物園裡唯一要買票的區域，8:30–19:00（18:00 最後入場），現場售票。不想付費可以跳過。", go:walk('NOG-NWB')},
-    {time:"16:15", name:"Nowhere Baths 湯屋", must:true, cost:65, q:"Nowhere Baths 14A Dempsey Road Singapore", map:"https://maps.app.goo.gl/LL25fW8DBeoZbLwk6", lat:1.30548, lng:103.80963,
+    {time:"16:15", name:"Nowhere Baths 湯屋", url:"https://www.nowherebaths.com/", must:true, cost:65, q:"Nowhere Baths 14A Dempsey Road Singapore", map:"https://maps.app.goo.gl/LL25fW8DBeoZbLwk6", lat:1.30548, lng:103.80963,
       desc:"登普西山上的現代湯屋，熱池、冷池、桑拿、蒸氣室，一次 2 小時，含毛巾和淋浴；週末適用週末及國定假日票 S$65。不分男女、要穿泳衣（記得帶），須先上官網預約時段。逛完植物園正好泡湯放鬆。週一整天只開放女性，所以排在週六。週末時段搶手，確定後早點預約。", go:walk('NWB-DEMP')},
-    {time:"18:30", name:"(AI)登普西山 Dempsey Hill 晚餐", q:"Dempsey Hill Singapore", lat:1.3041, lng:103.8098, desc:"湯屋附近餐廳、酒吧很多，泡完就近吃。", go:walk('DEMP-NAP')},
+    {time:"18:30", name:"(AI)登普西山 Dempsey Hill 晚餐", url:"https://www.dempseyhill.com", q:"Dempsey Hill Singapore", lat:1.3041, lng:103.8098, desc:"湯屋附近餐廳、酒吧很多，泡完就近吃。", go:walk('DEMP-NAP')},
     st('NAP',"20:00",'上車',"回飯店要轉一次車；累了也可以直接叫 Grab，約 25 分鐘。", mrt('TE','往 Woodlands North 方向',2,'加利谷站 Caldecott',['TE:Napier>Caldecott'],6)),
     st('CAL',"20:10",'轉乘',"轉環線（橘）。", mrt('CC','往 Marymount 方向（下一站 Marymount）',4,'實龍崗站 Serangoon',['CC:Caldecott>Serangoon'],10)),
     st('SER',"20:30",'下車',"走回飯店。", walk('SER-H')),
@@ -332,11 +332,11 @@ const DAYS = [
 /* ---------- 備選清單（候補景點、餐廳） ---------- */
 // 行程裡標成「備選」的點會自動列入；這裡放不在行程裡的候補
 const CANDS = [
-  {name:"(AI)西樂索海灘 Siloso Beach", near:"聖淘沙（1/3、1/4）", q:"Siloso Beach Sentosa", lat:1.25437, lng:103.81333,
+  {name:"(AI)西樂索海灘 Siloso Beach", url:"https://www.sentosa.com.sg", near:"聖淘沙（1/3、1/4）", q:"Siloso Beach Sentosa", lat:1.25437, lng:103.81333,
     desc:"原本排在環球影城（現在是 1/4）之後。沿海灘散步看夕陽（日落約 19:10），海灘一帶有餐廳可吃晚餐。從名勝世界站搭聖淘沙捷運 2 站到海灘站（Beach），再走約 13 分鐘；1/3 的斜坡滑車也在附近。"},
   {name:"(AI)328 加東叻沙 328 Katong Laksa", near:"如切（1/1）", q:"328 Katong Laksa East Coast Road", lat:1.30736, lng:103.90735,
     desc:"原本是 1/1 的午餐，改吃 Shake Shack 後列為備案。加東叻沙名店，在 East Coast Road 上，從 Heartware 走過去約 8 分鐘，附近也有很多娘惹糕點、伴手禮店。"},
-  {name:"Mr. Coconut（Guoco Tower）", near:"丹戎巴葛", q:"Mr Coconut Guoco Tower", lat:1.2765, lng:103.8456,
+  {name:"Mr. Coconut（Guoco Tower）", url:"https://mrcoconut.sg", near:"丹戎巴葛", q:"Mr Coconut Guoco Tower", lat:1.2765, lng:103.8456,
     desc:"你指定的分店，在丹戎巴葛的 Guoco Tower，不在目前的路線上。行程裡改排 1/2 克拉碼頭的分店。"},
   {name:"(AI)海南雞飯：天天海南雞飯 Tian Tian Hainanese Chicken Rice", near:"牛車水（Maxwell）", q:"Tian Tian Hainanese Chicken Rice Maxwell Food Centre", lat:1.2803, lng:103.8448,
     desc:"Maxwell Food Centre 的知名雞飯攤，就在湯申–東海岸線 Maxwell 站（TE18）旁。行程裡目前沒有排海南雞飯；1/2 午餐若想改吃雞飯，可以從國家美術館搭過去再接湯申–東海岸線往植物園。營業時間與公休日出發前確認。"}
@@ -393,7 +393,8 @@ DAYS.forEach(day=>{
 
 const gmap = q => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 function linksHtml(s){
-  return `<div class="links"><a href="${s.map||gmap(s.q)}" target="_blank" rel="noopener">地圖</a>${s.url?`<a href="${s.url}" target="_blank" rel="noopener">官網</a>`:''}</div>`;
+  const site = s.url ? (s.url.includes('instagram.com') ? 'IG' : '官網') : '';
+  return `<div class="links"><a href="${s.map||gmap(s.q)}" target="_blank" rel="noopener">地圖</a>${s.url?`<a href="${s.url}" target="_blank" rel="noopener">${site}</a>`:''}</div>`;
 }
 
 /* ---------- 預算 ---------- */
