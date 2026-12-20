@@ -63,6 +63,9 @@ const WALK = {
 
 // 地鐵行駛路段：sgraildata（OpenStreetMap）軌道線形切出，polyline 精度 1e5
 const RAIL = {
+  "NE:Serangoon>Chinatown": "isfGaz~xROIdJpGxT`IfF\\bWSxVdBzd@tH|JrCbZ~Sl[jVte@zg@v^`Z|B|Ahu@|\\~Ft@jBS`FgB`OkHzDgAvF[dFt@`GzBxTjN_Ao@",
+  "DT:Chinatown>Telok Ayer": "k~yF_`yxR`Uuc@}B`F",
+  "DT:Telok Ayer>Bayfront": "glyFs}yxR~EaKtLuRfAiDHeCg@uDkBgDwFaFqN}H`AN",
   "DT:Bayfront>Telok Ayer": "{nyFib|xRaAOpN|HvF`FjBfDf@tDIdCgAhDuLtR_F`K",
   "DT:Telok Ayer>Bugis": "glyFs}yxR~EaKvMuTh@eC?eDa@yBgA}BwFoFuOyIeIsDwGeA{_@SoQb@}Dn@}CxAgMbM}M`K",
   "NE:Clarke Quay>Outram Park": "cwzF}qyxROf@hGrC|QpLh[zWgB{A",

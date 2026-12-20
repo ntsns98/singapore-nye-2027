@@ -149,7 +149,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="routes.js?v=7"></script>
+<script src="routes.js?v=8"></script>
 <script>
 const RATE = 25.5; // 1 SGD ≈ NT$25.5
 const T = n => Math.round(n).toLocaleString();
@@ -175,6 +175,7 @@ const STN = {
   VC:['怡豐城站','VivoCity','聖淘沙捷運',1.2649,103.8223], RW:['名勝世界站','Resorts World','聖淘沙捷運',1.25554,103.82096],
   CQ:['克拉碼頭站','Clarke Quay','NE5',1.28898,103.84687],
   TA:['直落亞逸站','Telok Ayer','DT18',1.28212,103.84874],
+  CT:['牛車水站','Chinatown','NE4/DT19',1.28502,103.844],
   BGS:['植物園站','Botanic Gardens','CC19/DT9',1.32256,103.81575],
   IMB:['英比奧站','Imbiah','聖淘沙捷運',1.25405,103.81785], BCH:['海灘站','Beach','聖淘沙捷運',1.2512,103.8183]
 };
@@ -194,25 +195,26 @@ const grab = txt => ({m:'grab', txt});
 
 // q = Google 地圖搜尋字串，url = 官網，map = 指定的 Google 地圖連結
 const DAYS = [
-  {id:"D1", date:"12/31（四）", theme:"清晨抵達、吉卜力展、Alani 午餐、哈芝巷一帶、濱海灣跨年", color:"#d1495b", stops:[
+  {id:"D1", date:"12/31（四）", theme:"清晨抵達、Alani 早午餐、吉卜力展、哈芝巷一帶、濱海灣跨年", color:"#d1495b", stops:[
     {time:"06:30", name:"樟宜機場 Changi Airport T1", q:"Changi Airport Terminal 1", url:"https://www.changiairport.com", lat:1.3612, lng:103.9900, desc:"酷航 TR873 01:50 桃園起飛，06:30 抵達。",
       go:grab('約 25 分鐘。入境後到 T1 抵達大廳的 Grab 上車處叫車，3 人加行李可叫 6 人座車型。')},
     H("08:00","布魯姆公寓式酒店 Bloom apart-hotel 寄放行李","先寄放行李，走到實龍崗站旁的 NEX 商場吃早餐。", walk('H-SER')),
     {time:"08:30", name:"(AI)振美珍 Chin Mee Chin（NEX）早餐：椰漿飯、咖椰吐司", url:"https://www.chinmeechin.sg", q:"Chin Mee Chin Confectionery NEX Serangoon", lat:1.3506, lng:103.8722,
-      desc:"NEX #B2-60/61，每天 8:00–21:30。1925 年加東老字號的分店，咖椰吐司、南洋咖啡，NEX 店還有椰漿飯等限定餐點。", go:{m:'walk', txt:'NEX 商場地下樓層直接連通實龍崗站，約 3 分鐘。'}},
-    st('SER',"10:15",'上車',"往濱海灣花園。", mrt('CC','往 Paya Lebar 方向（下一站 Bartley）',10,'海灣舫站 Bayfront',['CC:Serangoon>Promenade','CC:Promenade>Bayfront'],25)),
-    st('BAYF',"10:45",'下車',"出站後跟著 Gardens by the Bay 指標走。", walk('BAYF-GHIBLI')),
-    {time:"11:00", name:"吉卜力工作室物語 The Story of Studio Ghibli", must:true, q:"The Story of Studio Ghibli Gardens by the Bay West Lawn", url:"https://www.gardensbythebay.com.sg", cost:55, lat:1.2838, lng:103.8612,
-      desc:"濱海灣花園西草坪，12 個實景電影世界，建議預約入場時段。", go:walk('GHIBLI-BAYF')},
-    st('BAYF',"12:35",'上車',"往直落亞逸吃午餐。", mrt('DT','往 Expo 方向',2,'直落亞逸站 Telok Ayer',['DT:Bayfront>Telok Ayer'],4)),
-    st('TA',"12:45",'下車',"", walk('TA-AL')),
-    {time:"13:00", name:"Alani（KADA 頂樓）午餐", url:"https://thepotatoheroes.com", q:"Alani 5 Kadayanallur Street Singapore", map:"https://maps.app.goo.gl/gKGMwW5ZtYSNQLeX8", lat:1.28052, lng:103.845203,
-      desc:"5 Kadayanallur St, KADA 4 樓頂樓的希臘／地中海烘焙咖啡廳，酸種麵包、起司派、開心果肉桂捲。營業：週三至週五 10:30–15:00、週六 9:00–16:00、週日 9:00–15:30，週一、二公休；12/31 跨年夜時間可能調整，出發前看 Google 地圖。旁邊就是 Maxwell 熟食中心。", go:walk('AL-TA')},
-    st('TA',"14:05",'上車',"往哈芝巷一帶。", mrt('DT','往 Bukit Panjang 方向',4,'武吉士站 Bugis',['DT:Telok Ayer>Bugis'],8)),
-    st('BUG',"14:15",'下車',"", walk('BUG-ZZ')),
-    {time:"14:20", name:"(AI)Zam Zam 印度煎餅", q:"Zam Zam Restaurant 697 North Bridge Road", lat:1.3023, lng:103.8585, desc:"百年老店，印度煎餅 Murtabak。剛吃過午餐可以點一份分著吃，或外帶當晚上卡位的晚餐。", go:walk('ZZ-SUL')},
-    {time:"14:50", name:"(AI)蘇丹回教堂 Sultan Mosque", q:"Sultan Mosque Singapore", url:"https://sultanmosque.sg", lat:1.3020, lng:103.8593, desc:"入內穿著要保守，禮拜時間不開放參觀。", go:walk('SUL-HAJI')},
-    {time:"15:20", name:"哈芝巷 Haji Lane＆(AI)阿拉伯街 Arab Street", q:"Haji Lane Singapore", lat:1.3004, lng:103.8594, desc:"彩色街屋、壁畫、文創小店、香水店、咖啡廳。", go:walk('HAJI-BST')},
+      desc:"NEX #B2-60/61，每天 8:00–21:30。1925 年加東老字號的分店，咖椰吐司、南洋咖啡，NEX 店還有椰漿飯等限定餐點。10:30 還要吃 Alani，這餐點輕一點。", go:{m:'walk', txt:'NEX 商場地下樓層直接連通實龍崗站，約 3 分鐘。'}},
+    st('SER',"09:50",'上車',"往直落亞逸。", mrt('NE','往 HarbourFront 方向',8,'牛車水站 Chinatown',['NE:Serangoon>Chinatown'],20)),
+    st('CT',"10:10",'轉乘',"轉濱海市區線（藍）。", mrt('DT','往 Bukit Panjang 方向',1,'直落亞逸站 Telok Ayer',['DT:Chinatown>Telok Ayer'],2)),
+    st('TA',"10:20",'下車',"", walk('TA-AL')),
+    {time:"10:30", name:"Alani（KADA 頂樓）早午餐", url:"https://thepotatoheroes.com", q:"Alani 5 Kadayanallur Street Singapore", map:"https://maps.app.goo.gl/gKGMwW5ZtYSNQLeX8", lat:1.28052, lng:103.845203,
+      desc:"5 Kadayanallur St, KADA 4 樓頂樓的希臘／地中海烘焙咖啡廳，酸種麵包、起司派、開心果肉桂捲。營業：週三至週五 10:30–15:00、週六 9:00–16:00、週日 9:00–15:30，週一、二公休。開門就進去，頂樓座位早上比較涼、人也少。旁邊就是 Maxwell 熟食中心。", go:walk('AL-TA')},
+    st('TA',"11:40",'上車',"往濱海灣花園。", mrt('DT','往 Bukit Panjang 方向',2,'海灣舫站 Bayfront',['DT:Telok Ayer>Bayfront'],4)),
+    st('BAYF',"11:45",'下車',"出站後跟著 Gardens by the Bay 指標走。", walk('BAYF-GHIBLI')),
+    {time:"12:00", name:"吉卜力工作室物語 The Story of Studio Ghibli", must:true, q:"The Story of Studio Ghibli Gardens by the Bay West Lawn", url:"https://www.gardensbythebay.com.sg", cost:55, lat:1.2838, lng:103.8612,
+      desc:"濱海灣花園西草坪，12 個實景電影世界，建議預約 12:00 左右的入場時段。", go:walk('GHIBLI-BAYF')},
+    st('BAYF',"13:40",'上車',"往哈芝巷一帶。", mrt('DT','往 Bukit Panjang 方向',2,'武吉士站 Bugis',['DT:Bayfront>Bugis'],4)),
+    st('BUG',"13:50",'下車',"", walk('BUG-ZZ')),
+    {time:"14:00", name:"(AI)Zam Zam 印度煎餅 午餐", q:"Zam Zam Restaurant 697 North Bridge Road", lat:1.3023, lng:103.8585, desc:"百年老店，印度煎餅 Murtabak。當午餐吃，也可以多買一份外帶當晚上卡位的晚餐。", go:walk('ZZ-SUL')},
+    {time:"14:45", name:"(AI)蘇丹回教堂 Sultan Mosque", q:"Sultan Mosque Singapore", url:"https://sultanmosque.sg", lat:1.3020, lng:103.8593, desc:"入內穿著要保守，禮拜時間不開放參觀。", go:walk('SUL-HAJI')},
+    {time:"15:15", name:"哈芝巷 Haji Lane＆(AI)阿拉伯街 Arab Street", q:"Haji Lane Singapore", lat:1.3004, lng:103.8594, desc:"彩色街屋、壁畫、文創小店、香水店、咖啡廳。", go:walk('HAJI-BST')},
     {time:"16:30", name:"(AI)武吉士街 Bugis Street", q:"Bugis Street Singapore", lat:1.3009, lng:103.8549, desc:"逛平價小物，順便買晚上卡位要吃的零食、飲料。", go:walk('BST-FC')},
     {time:"17:00", name:"一家人甜品 Yat Ka Yan Dessert（Fortune Centre）", url:"https://www.instagram.com/yatkayan/", q:"Yat Ka Yan Dessert Fortune Centre 190 Middle Road", lat:1.30038, lng:103.85226,
       desc:"190 Middle Road, Fortune Centre #02-08，手工港式、南洋甜品，煎蕊（chendol）、芋泥、楊枝甘露類。下午約 12:30–13:30 開門到晚上，週二公休（12/31 是週四）。", go:walk('FC-BUG')},
@@ -416,7 +418,7 @@ const BUDGET = [
   {name:'當地交通（S$98）', twd:Math.round(98*RATE), note:'估算', items:[
     ['地鐵、聖淘沙捷運，每天約 S$8 × 6 天', S(48)], ['機場來回 Grab 6 人座（3 人分攤）', S(25)], ['1/1 東海岸公園租腳踏車約 1.5 小時', S(15)], ['1/1 Grab 到潟湖、回飯店（3 人分攤）', S(10)]]},
   {name:'餐飲 6 天（S$280）', twd:Math.round(280*RATE), note:'熟食中心為主，估算', items:[
-    ['12/31 振美珍早餐、Alani 午餐、Zam Zam、一家人甜品、晚餐', S(55)], ['1/1 BINGO、MIURA、Shake Shack、潟湖沙爹', S(40)],
+    ['12/31 振美珍早餐、Alani 早午餐、Zam Zam、一家人甜品、晚餐', S(55)], ['1/1 BINGO、MIURA、Shake Shack、潟湖沙爹', S(40)],
     ['1/2 松發肉骨茶、Mr. Coconut、登普西晚餐', S(55)], ['1/3 午餐、Ya Kun 下午茶、高島屋晚餐', S(50)],
     ['1/4 園區午餐、晚餐', S(55)], ['1/5 Ya Kun 早餐、機場', S(25)]]},
   {name:'雜支：eSIM、接送、旅平險、伴手禮（粗估）', twd:3400, note:'粗估', items:[
