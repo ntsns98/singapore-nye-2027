@@ -113,7 +113,7 @@ const HOTEL = {name:"布魯姆公寓式酒店 Bloom apart-hotel（住宿）", q:
 const DAYS = [
   {id:"D1", date:"12/31（四）", theme:"清晨抵達、吉卜力展、濱海灣跨年", color:"#d1495b", stops:[
     {time:"06:30", name:"樟宜機場 T1", q:"Changi Airport Terminal 1", url:"https://www.changiairport.com", lat:1.3612, lng:103.9900, desc:"酷航 TR873 01:50 桃園起飛，06:30 抵達。"},
-    {time:"08:00", name:"布魯姆公寓式酒店 寄放行李", q:HOTEL.q, lat:1.3540, lng:103.8786, desc:"機場搭綠線到丹那美拉、巴耶利峇轉環線到實龍崗站，約 50 分鐘，出站步行約 10 分鐘；3 人叫 Grab 約 25 分鐘。先寄放行李，附近吃早餐。"},
+    {time:"08:00", name:"布魯姆公寓式酒店 寄放行李", q:HOTEL.q, lat:1.3540, lng:103.8786, desc:"入境後在 T1 抵達大廳的 Grab 上車處叫車，約 25 分鐘到飯店。3 人加行李可叫 6 人座車型。先寄放行李，附近吃早餐。"},
     {time:"11:00", name:"吉卜力工作室物語 The Story of Studio Ghibli", must:true, q:"The Story of Studio Ghibli Gardens by the Bay West Lawn", url:"https://www.gardensbythebay.com.sg", cost:55, lat:1.2838, lng:103.8612, desc:"濱海灣花園西草坪，12 個實景電影世界，建議預約入場時段。實龍崗站搭環線直達海灣舫站，約 25 分鐘。"},
     {time:"13:30", name:"濱海灣金沙 午餐", q:"The Shoppes at Marina Bay Sands", url:"https://www.marinabaysands.com/shopping.html", lat:1.2838, lng:103.8591, desc:"從吉卜力展走過去約 10 分鐘。"},
     {time:"14:30", name:"回飯店 入住、補眠", q:HOTEL.q, lat:1.3540, lng:103.8786, desc:"14:00 起可入住。紅眼班機加上晚上要站很久，先睡一下。海灣舫站搭環線直達實龍崗站。"},
@@ -154,8 +154,8 @@ const DAYS = [
     {time:"20:00", name:"回 布魯姆公寓式酒店", q:HOTEL.q, lat:1.3540, lng:103.8786, desc:"叫 Grab 約 20 分鐘最方便。今晚記得整理行李。"}
   ]},
   {id:"D6", date:"1/5（二）", theme:"星耀樟宜瀑布、返程", color:"#8c959b", stops:[
-    {time:"08:00", name:"布魯姆公寓式酒店 退房", q:HOTEL.q, lat:1.3540, lng:103.8786, desc:"叫 Grab 約 25 分鐘最省事；地鐵要轉兩次車，約 50 分鐘。"},
-    {time:"08:45", name:"樟宜機場 T1 報到、托運", q:"Changi Airport Terminal 1", url:"https://www.changiairport.com", lat:1.3612, lng:103.9900, desc:"先辦好報到和托運行李，再去星耀樟宜，比較安心。"},
+    {time:"08:00", name:"布魯姆公寓式酒店 退房", q:HOTEL.q, lat:1.3540, lng:103.8786, desc:"前一晚先確認行李，08:00 叫 Grab 到樟宜 T1（酷航在第一航廈），約 25 分鐘；3 人加行李可叫 6 人座車型。"},
+    {time:"08:30", name:"樟宜機場 T1 報到、托運", q:"Changi Airport Terminal 1", url:"https://www.changiairport.com", lat:1.3612, lng:103.9900, desc:"先辦好報到和托運行李，再去星耀樟宜，比較安心。"},
     {time:"10:00", name:"星耀樟宜 雨漩渦瀑布", must:true, q:"Jewel Changi Airport Rain Vortex", url:"https://www.jewelchangiairport.com", lat:1.3602, lng:103.9894, desc:"雨漩渦 10:00 開始。星耀樟宜在出境管制外面，看完要回 T1 出關。"},
     {time:"10:45", name:"樟宜機場 T1 出關", q:"Changi Airport Terminal 1", url:"https://www.changiairport.com", lat:1.3612, lng:103.9900, desc:"酷航 TR872 12:20 起飛，17:00 抵達桃園。最晚 11:00 前出關。"}
   ]}
@@ -179,7 +179,7 @@ const BUDGET = [
     ['1/2 環球影城（假日價）', S(86)], ['1/3 天際線斜坡滑車（2 趟）', S(30)],
     ['1/3 哈利波特：魔法幻境（起價）', S(59)]]},
   {name:'當地交通（S$88）', twd:Math.round(88*RATE), note:'估算', items:[
-    ['地鐵、聖淘沙捷運，每天約 S$8 × 6 天', S(48)], ['機場來回、東海岸回程 Grab（3 人分攤）', S(40)]]},
+    ['地鐵、聖淘沙捷運，每天約 S$8 × 6 天', S(48)], ['機場來回 Grab、東海岸回程 Grab（3 人分攤）', S(40)]]},
   {name:'餐飲 6 天（S$250）', twd:Math.round(250*RATE), note:'熟食中心為主，估算', items:[
     ['12/31 早餐、金沙午餐、晚餐', S(45)], ['1/1 Zam Zam、武吉士晚餐', S(35)],
     ['1/2 園區午餐、聖淘沙晚餐', S(55)], ['1/3 名勝世界午餐、New Bahru 晚餐', S(50)],
