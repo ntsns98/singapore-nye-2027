@@ -136,7 +136,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="routes.js?v=1"></script>
+<script src="routes.js?v=2"></script>
 <script>
 const RATE = 25.5; // 1 SGD ≈ NT$25.5
 const T = n => Math.round(n).toLocaleString();
@@ -178,7 +178,7 @@ const grab = txt => ({m:'grab', txt});
 
 // q = Google 地圖搜尋字串，url = 官網，map = 指定的 Google 地圖連結
 const DAYS = [
-  {id:"D1", date:"12/31（四）", theme:"清晨抵達、吉卜力展、濱海灣跨年", color:"#d1495b", stops:[
+  {id:"D1", date:"12/31（四）", theme:"清晨抵達、吉卜力展、哈芝巷一帶、濱海灣跨年", color:"#d1495b", stops:[
     {time:"06:30", name:"樟宜機場 T1", q:"Changi Airport Terminal 1", url:"https://www.changiairport.com", lat:1.3612, lng:103.9900, desc:"酷航 TR873 01:50 桃園起飛，06:30 抵達。",
       go:grab('約 25 分鐘。入境後到 T1 抵達大廳的 Grab 上車處叫車，3 人加行李可叫 6 人座車型。')},
     H("08:00","布魯姆公寓式酒店 寄放行李","先寄放行李，(AI)附近吃早餐，10:00 左右出發。", walk('H-SER')),
@@ -186,9 +186,17 @@ const DAYS = [
     st('BAYF',"10:45",'下車',"出站後跟著 Gardens by the Bay 指標走。", walk('BAYF-GHIBLI')),
     {time:"11:00", name:"吉卜力工作室物語 The Story of Studio Ghibli", must:true, q:"The Story of Studio Ghibli Gardens by the Bay West Lawn", url:"https://www.gardensbythebay.com.sg", cost:55, lat:1.2838, lng:103.8612,
       desc:"濱海灣花園西草坪，12 個實景電影世界，建議預約入場時段。", go:walk('GHIBLI-MBS')},
-    {time:"13:30", name:"濱海灣金沙 午餐", q:"The Shoppes at Marina Bay Sands", url:"https://www.marinabaysands.com/shopping.html", lat:1.2838, lng:103.8591, desc:"金沙購物中心美食街或餐廳。", go:walk('MBS-PROM')},
-    {time:"14:30", name:"濱海灣岸邊走廊 卡位跨年", must:true, q:"濱海灣岸邊走廊 Singapore", map:"https://maps.app.goo.gl/mNZSDa5txZkVcuzZ8", lat:1.2815, lng:103.8573,
-      desc:"午餐後直接過來卡位，3 人輪流去金沙購物中心上廁所、買吃的。帶水、零食、行動電源、輕便雨衣、坐墊。22:30 起分段放煙火到跨年後。19:00 起可看 Crowd@MarinaBay 即時人潮。", go:walk('PROM-MB')},
+    {time:"12:45", name:"濱海灣金沙 午餐", q:"The Shoppes at Marina Bay Sands", url:"https://www.marinabaysands.com/shopping.html", lat:1.2838, lng:103.8591, desc:"金沙購物中心美食街或餐廳。", go:walk('MBS-BAYF')},
+    st('BAYF',"13:45",'上車',"往哈芝巷一帶。", mrt('DT','往 Bukit Panjang 方向',2,'武吉士站 Bugis',['DT:Bayfront>Bugis'],4)),
+    st('BUG',"13:55",'下車',"", walk('BUG-ZZ')),
+    {time:"14:00", name:"(AI)Zam Zam 印度煎餅", q:"Zam Zam Restaurant 697 North Bridge Road", lat:1.3023, lng:103.8585, desc:"百年老店，印度煎餅 Murtabak。剛吃過午餐可以點一份分著吃，或外帶當晚上卡位的晚餐。", go:walk('ZZ-SUL')},
+    {time:"14:30", name:"(AI)蘇丹回教堂", q:"Sultan Mosque Singapore", url:"https://sultanmosque.sg", lat:1.3020, lng:103.8593, desc:"入內穿著要保守，禮拜時間不開放參觀。", go:walk('SUL-HAJI')},
+    {time:"15:00", name:"哈芝巷 Haji Lane＆(AI)阿拉伯街", q:"Haji Lane Singapore", lat:1.3004, lng:103.8594, desc:"彩色街屋、壁畫、文創小店、香水店、咖啡廳。", go:walk('HAJI-BST')},
+    {time:"16:30", name:"(AI)武吉士街", q:"Bugis Street Singapore", lat:1.3009, lng:103.8549, desc:"逛平價小物，順便買晚上卡位要吃的零食、飲料。", go:walk('BST-BUG')},
+    st('BUG',"17:20",'上車',"回濱海灣。", mrt('DT','往 Expo 方向',2,'海灣舫站 Bayfront',['DT:Bugis>Bayfront'],4)),
+    st('BAYF',"17:30",'下車',"", walk('BAYF-PROM')),
+    {time:"17:40", name:"濱海灣岸邊走廊 卡位跨年", must:true, q:"濱海灣岸邊走廊 Singapore", map:"https://maps.app.goo.gl/mNZSDa5txZkVcuzZ8", lat:1.2815, lng:103.8573,
+      desc:"傍晚回來卡位。跨年夜人潮越晚越多，想要前排位置就縮短哈芝巷的時間、早點回來。3 人輪流去金沙購物中心上廁所、買吃的。帶水、零食、行動電源、輕便雨衣、坐墊。22:30 起分段放煙火到跨年後。19:00 起可看 Crowd@MarinaBay 即時人潮。", go:walk('PROM-MB')},
     st('MB',"00:30",'上車',"散場後往南走到濱海灣站，不用轉車直達實龍崗。海灣舫站（Bayfront）雖然最近，但跨年夜通常最擠，還可能過站不停。",
       mrt('CC','往 Bayfront 方向（下一站 Bayfront）',11,'實龍崗站 Serangoon',['CC:Marina Bay>Promenade','CC:Promenade>Serangoon'],30)),
     {kind:'alt', from:'PROM-DT', time:"00:35", name:"(AI)備案：市中心站 Downtown（DT17）上車", q:"Downtown MRT Station Singapore", lat:STN.DT[3], lng:STN.DT[4],
@@ -245,9 +253,8 @@ const DAYS = [
     st('VC',"09:45",'上車',"", sx('往 Beach 方向',3,'海灘站 Beach',8)),
     st('BCH',"09:55",'下車',"", walk('BEACH-LUGE')),
     {time:"10:00", name:"天際線斜坡滑車 Skyline Luge", q:"Skyline Luge Sentosa", url:"https://www.skylineluge.com", cost:30, lat:1.25505, lng:103.81734, desc:"週日 10:00 開門，一早去人最少。下午 3 點前是離峰價。", go:walk('LUGE-IMB')},
-    st('IMB',"11:45",'上車',"", sx('往 VivoCity 方向',1,'名勝世界站 Resorts World',3)),
-    st('RW',"11:50",'下車',"", walk('RWSST-RWSL')),
-    {time:"12:00", name:"(AI)名勝世界 午餐", q:"Resorts World Sentosa", url:"https://www.rwsentosa.com", lat:1.2565, lng:103.8210, desc:"名勝世界裡的餐廳或美食街。", go:walk('RWSL-HP')},
+    st('IMB',"12:40",'上車',"", sx('往 VivoCity 方向',1,'名勝世界站 Resorts World',3)),
+    st('RW',"12:45",'下車',"", {m:'walk', k:'RWSST-HP'}),
     {time:"13:00", name:"哈利波特：魔法幻境", must:true, q:"Harry Potter Visions of Magic WEAVE Resorts World Sentosa", url:"https://www.rwsentosa.com/en/events/harry-potter-visions-of-magic", cost:59, lat:1.2563, lng:103.8203,
       desc:"WEAVE B1，約 60–90 分鐘。先上官網確認營運並預約時段。", go:walk('HP-RWSST')},
     st('RW',"15:00",'上車',"", sx('往 VivoCity 方向',1,'怡豐城站 VivoCity',3)),
@@ -266,22 +273,16 @@ const DAYS = [
     st('SER',"21:05",'下車',"", walk('SER-H')),
     H("21:15","回 布魯姆公寓式酒店","")
   ]},
-  {id:"D5", date:"1/4（一）", theme:"國家美術館、哈芝巷一帶", color:"#8a5cc2", stops:[
+  {id:"D5", date:"1/4（一）", theme:"國家美術館（下午空檔）", color:"#8a5cc2", stops:[
     H("09:15","布魯姆公寓式酒店 出發","", walk('H-SER')),
     st('SER',"09:25",'上車',"", mrt('NE','往 HarbourFront 方向',6,'多美歌站 Dhoby Ghaut',['NE:Serangoon>Dhoby Ghaut'],15)),
     st('DG',"09:40",'轉乘',"轉南北線（紅）。", mrt('NS','往 Marina South Pier 方向',1,'政府大廈站 City Hall',['NS:Dhoby Ghaut>City Hall'],3)),
     st('CH',"09:45",'下車',"", walk('CH-NGS')),
-    {time:"10:00", name:"新加坡國家美術館 National Gallery Singapore", q:"National Gallery Singapore", url:"https://www.nationalgallery.sg", cost:20, lat:1.2903, lng:103.8515, desc:"10:00–19:00，一般逛約 3 小時。頂樓花園可看濱海灣景色。", go:walk('NGS-CH')},
-    st('CH',"12:45",'上車',"", mrt('EW','往 Pasir Ris 方向',1,'武吉士站 Bugis',['EW:City Hall>Bugis'],3)),
-    st('BUG',"12:50",'下車',"", walk('BUG-ZZ')),
-    {time:"13:00", name:"(AI)Zam Zam 印度煎餅 午餐", q:"Zam Zam Restaurant 697 North Bridge Road", lat:1.3023, lng:103.8585, desc:"百年老店，印度煎餅 Murtabak。", go:walk('ZZ-SUL')},
-    {time:"14:00", name:"(AI)蘇丹回教堂", q:"Sultan Mosque Singapore", url:"https://sultanmosque.sg", lat:1.3020, lng:103.8593, desc:"入內穿著要保守，禮拜時間不開放參觀。", go:walk('SUL-HAJI')},
-    {time:"14:45", name:"哈芝巷 Haji Lane＆(AI)阿拉伯街", q:"Haji Lane Singapore", lat:1.3004, lng:103.8594, desc:"彩色街屋、壁畫、文創小店、香水店、咖啡廳。", go:walk('HAJI-BST')},
-    {time:"17:30", name:"(AI)武吉士街＆晚餐", q:"Bugis Street Singapore", lat:1.3009, lng:103.8549, desc:"逛平價小物，附近吃晚餐。", go:walk('BST-BUG')},
-    st('BUG',"19:30",'上車',"搭濱海市區線（藍）。", mrt('DT','往 Bukit Panjang 方向',2,'小印度站 Little India',['DT:Bugis>Little India'],4)),
-    st('LI',"19:40",'轉乘',"轉東北線（紫）。", mrt('NE','往 Punggol 方向',5,'實龍崗站 Serangoon',['NE:Little India>Serangoon'],12)),
-    st('SER',"20:00",'下車',"", walk('SER-H')),
-    H("20:15","回 布魯姆公寓式酒店","今晚記得整理行李。")
+    {time:"10:00", name:"新加坡國家美術館 National Gallery Singapore", q:"National Gallery Singapore", url:"https://www.nationalgallery.sg", cost:20, lat:1.2903, lng:103.8515, desc:"10:00–19:00，一般逛約 3 小時。頂樓花園可看濱海灣景色。下午目前是空檔，可以從「備選」清單挑。", go:walk('NGS-CH')},
+    st('CH',"",'上車',"", mrt('NS','往 Jurong East 方向',1,'多美歌站 Dhoby Ghaut',['NS:City Hall>Dhoby Ghaut'],3)),
+    st('DG',"",'轉乘',"轉東北線（紫）。", mrt('NE','往 Punggol 方向',6,'實龍崗站 Serangoon',['NE:Dhoby Ghaut>Serangoon'],15)),
+    st('SER',"",'下車',"", walk('SER-H')),
+    H("","回 布魯姆公寓式酒店","今晚記得整理行李。")
   ]},
   {id:"D6", date:"1/5（二）", theme:"星耀樟宜瀑布、返程", color:"#8c959b", stops:[
     H("08:00","布魯姆公寓式酒店 退房","前一晚先確認行李。", grab('約 25 分鐘到樟宜 T1（酷航在第一航廈），3 人加行李可叫 6 人座車型。')),
@@ -373,9 +374,9 @@ const BUDGET = [
   {name:'當地交通（S$73）', twd:Math.round(73*RATE), note:'估算', items:[
     ['地鐵、聖淘沙捷運，每天約 S$8 × 6 天', S(48)], ['機場來回 Grab 6 人座（3 人分攤）', S(25)]]},
   {name:'餐飲 6 天（S$260）', twd:Math.round(260*RATE), note:'熟食中心為主，估算', items:[
-    ['12/31 早餐、金沙午餐、晚餐', S(45)], ['1/1 BINGO、MIURA、加東叻沙、登普西晚餐', S(50)],
-    ['1/2 園區午餐、晚餐', S(55)], ['1/3 名勝世界午餐、高島屋晚餐', S(50)],
-    ['1/4 Zam Zam、武吉士晚餐', S(35)], ['1/5 早餐、機場', S(25)]]},
+    ['12/31 早餐、金沙午餐、Zam Zam、晚餐', S(45)], ['1/1 BINGO、MIURA、加東叻沙、登普西晚餐', S(50)],
+    ['1/2 園區午餐、晚餐', S(55)], ['1/3 午餐、高島屋晚餐', S(50)],
+    ['1/4 午餐、晚餐', S(35)], ['1/5 早餐、機場', S(25)]]},
   {name:'雜支：eSIM、接送、旅平險（粗估）', twd:2400, note:'粗估', items:[
     ['新加坡 eSIM','約 400'], ['台北機場接送（3 人分攤）','約 1,300'], ['旅行平安險','約 700']]}
 ];

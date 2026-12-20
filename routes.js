@@ -1,6 +1,9 @@
 // 步行路線：OpenStreetMap 資料，Valhalla 行人路徑規劃（valhalla1.openstreetmap.de）計算後內嵌
 // 格式：[polyline(精度 1e5), 公里, 分鐘, 起點出口, 終點出口]
 const WALK = {
+  "BAYF-PROM": ["weyFez{xRaCfEPH", 0.14, 2, "E", ""],
+  "MBS-BAYF": ["ivyFu}{xRjBgAPYg@]j@eBbAj@x@bAEDj@ZQd@}A{@", 0.39, 5, "", "D"],
+  "RWSST-HP": ["kftFaptxRAJqAVSb@A`@U`@", 0.12, 1, "", ""],
   "BAYF-GHIBLI": ["cpyFab|xRyC{AtA@fC{Hk@i@HkAyAW", 0.47, 6, "B", ""],
   "BEACH-LUGE": ["gksFu`txRFgCKKASgBFqB`ATZCXKNb@ZERi@RwDqBgAc@i@GMt@KF?NQ`@Ep@Ol@c@^G^uAHBNILY?MJDP", 0.81, 11, "", ""],
   "BEACH-SIL": ["gksFu`txRFgCKKASSACVa@l@AnFMDEh@_@b@GXAj@H^El@JF[Vo@Do@\\eAvAEEWZ_@RwF|EFF]j@fAdAOf@SHg@BINGJN^", 1.01, 13, "", ""],
@@ -46,6 +49,9 @@ const WALK = {
 
 // 地鐵行駛路段：sgraildata（OpenStreetMap）軌道線形切出，polyline 精度 1e5
 const RAIL = {
+  "DT:Bayfront>Bugis": "{nyFib|xRaAOeIsDsFcA_a@UoQb@}Dn@_C`AeNzM}M`K",
+  "DT:Bugis>Bayfront": "i_}Fsk{xR|MaKdN{M~BaA|Do@nQc@~`@TrFbAdIrD`AN",
+  "NS:City Hall>Dhoby Ghaut": "qq{F_qzxRoAs@aJjGyOpX_BpDo@vC",
   "CC:Caldecott>Serangoon": "ogdG}fxxR~AbAmVd@sNtA_HDih@_FaEcBuBaDWaCHuChFiT`Kqs@bBkPAeE[kCiIaWmA{Mo@yMn@mHjIc[N_@`@V",
   "CC:Marina Bay>Promenade": "y`xFec{xRE[ap@}]kF}BeIaCeFa@wQn@{OEcFxD",
   "CC:Promenade>Bayfront": "qu{F}d|xRbFyDzODvQo@tGn@`OpFdBT",
