@@ -58,12 +58,25 @@
   .stop .t{font-size:12px;color:var(--muted)}
   .stop .n{font-size:14px;font-weight:600;line-height:1.3}
   .stop .d{font-size:12px;color:var(--muted);line-height:1.4;margin-top:2px}
+  /* 地鐵站：小一號 */
+  .stop.st{padding:4px 8px}
+  .stop.st .num{width:18px;height:18px;font-size:10px;margin:2px 0 0 2px;border:2px solid #fff;box-shadow:0 0 0 1px #c9d1d4}
+  .stop.st .n{font-size:13px}
+  .stop.alt{border:1px dashed #c9d1d4;margin:4px 0}
+  .alttag{display:inline-block;margin-left:4px;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:999px;background:#eef1f2;color:#5b6a70;vertical-align:1px}
+  /* 點與點之間的交通方式 */
+  .leg{display:grid;grid-template-columns:26px 1fr;gap:8px;padding:0 8px;font-size:11.5px;color:#4a585d;line-height:1.4}
+  .leg .rail{justify-self:center;width:0;border-left:3px solid;margin:0 0 0 1px;min-height:22px}
+  .leg .rail.walk{border-left-style:dotted}
+  .leg .txt{padding:3px 0}
+  .leg .mode{display:inline-block;font-size:10.5px;font-weight:700;color:#fff;border-radius:4px;padding:0 5px;margin-right:5px}
   .links{margin-top:4px;display:flex;gap:10px;font-size:12px}
   .links a{color:var(--link);text-decoration:none}
   .links a:hover{text-decoration:underline}
   .cost{display:inline-block;margin-left:6px;font-size:11px;font-weight:600;padding:1px 6px;border-radius:999px;background:#fff4e0;color:#9a5b00;vertical-align:1px}
   .must{display:inline-block;margin-left:4px;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:999px;background:#fde8ea;color:#b2283a;vertical-align:1px}
-  .note{font-size:11px;color:var(--muted);padding:10px 16px 16px;border-top:1px solid var(--line)}
+  .note{font-size:11px;color:var(--muted);padding:10px 16px 16px;border-top:1px solid var(--line);line-height:1.5}
+  .note .k{display:inline-block;width:18px;height:0;vertical-align:middle;margin:0 3px 0 0}
 
   #mapwrap{position:relative}
   #map{height:100%;width:100%;background:#dfe7ea}
@@ -75,11 +88,13 @@
   .mrtctl .lgwrap{margin-top:4px}
   @media (max-width:800px){.mrtctl{font-size:11px;padding:4px 6px}.mrtctl .lgwrap{display:none!important}}
   .pin{border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .pin.alt{border:2px dashed #fff;opacity:.85}
   .maplibregl-popup-content{padding:10px 12px;font-family:inherit;border-radius:8px}
   .pop-day{font-size:11px;font-weight:700}
   .pop-name{font-size:14px;font-weight:700;margin:2px 0}
   .pop-time{font-size:12px;color:var(--muted)}
   .pop-desc{font-size:12px;margin-top:4px;line-height:1.45}
+  .pop-leg{font-size:12px;margin-top:6px;padding-top:6px;border-top:1px solid var(--line);line-height:1.45}
   @media (max-width:800px){
     .app{grid-template-columns:1fr;grid-template-rows:45vh 55vh}
     aside{order:2;border-right:none;border-top:1px solid var(--line)}
@@ -97,70 +112,223 @@
     </header>
     <div class="tabs" id="tabs"></div>
     <div class="list" id="list"></div>
-    <div class="note">地圖上的連線只表示行程順序，不是實際交通路線。點景點可在地圖上定位；「地圖」連到 Google 地圖導航，「官網」連到官方網站。地鐵資料來自 OpenStreetMap（sgraildata），放大可看站名，點車站可看中文站名。</div>
+    <div class="note">
+      地圖線條：<span class="k" style="border-top:4px solid #2e8b57"></span>步行路線　<span class="k" style="border-top:6px solid #fa9e0d"></span>搭地鐵（線路顏色）　<span class="k" style="border-top:3px dashed #8c959b"></span>Grab　<span class="k" style="border-top:3px dashed #2e8b57;opacity:.6"></span>備選<br>
+      「M」是地鐵上下車站，「S」是聖淘沙捷運站。步行路線與時間用 OpenStreetMap 規劃，實際以現場為準；站數依路線編號推算，搭車時以月台顯示的方向與終點站為準。地鐵資料來自 OpenStreetMap（sgraildata）。點景點可在地圖上定位；「地圖」連到 Google 地圖導航，「官網」連到官方網站。
+    </div>
   </aside>
   <div id="mapwrap"><div id="map"></div><div id="maperr">底圖載入失敗，請確認網路連線後重新整理。</div></div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="routes.js?v=1"></script>
 <script>
 const RATE = 25.5; // 1 SGD ≈ NT$25.5
 const T = n => Math.round(n).toLocaleString();
 const S = sgd => `S$${sgd} ≈ NT$${T(sgd*RATE)}`;
 const HOTEL = {name:"布魯姆公寓式酒店 Bloom apart-hotel（住宿）", q:"Bloom Apartment Hotel, 752 Upper Serangoon Road, Singapore 534623", lat:1.3540, lng:103.8786};
 
-// q = Google 地圖搜尋字串，url = 官網（沒有就只放地圖）
+/* ---------- 地鐵線、車站 ---------- */
+const LINE = {
+  NS:{zh:'南北線（紅）',c:'#d42e12'}, EW:{zh:'東西線（綠）',c:'#009645'}, NE:{zh:'東北線（紫）',c:'#9900aa'},
+  CC:{zh:'環線（橘）',c:'#fa9e0d'}, DT:{zh:'濱海市區線（藍）',c:'#005ec4'}, TE:{zh:'湯申–東海岸線（棕）',c:'#9d5b25'},
+  SX:{zh:'聖淘沙捷運',c:'#0aa2c0'}
+};
+// [中文站名, 英文站名, 站碼, lat, lng]（座標：sgraildata）
+const STN = {
+  SER:['實龍崗站','Serangoon','NE12/CC13',1.34981,103.87377], BAYF:['海灣舫站','Bayfront','CC34/DT16',1.28253,103.85973],
+  MB:['濱海灣站','Marina Bay','NS27/CC33/TE20',1.27517,103.85475], DT:['市中心站','Downtown','DT17',1.27919,103.85335],
+  PL:['巴耶利峇站','Paya Lebar','EW8/CC9',1.31805,103.89232], MP:['馬林百列站','Marine Parade','TE26',1.30261,103.90498],
+  NAP:['納比雅站','Napier','TE12',1.30709,103.81901], CAL:['加利谷站','Caldecott','CC17/TE9',1.33768,103.83999],
+  HBF:['港灣站','HarbourFront','NE1/CC29',1.26539,103.8224], OP:['歐南園站','Outram Park','EW16/NE3/TE17',1.28069,103.84024],
+  GW:['大世界站','Great World','TE15',1.29462,103.83348], OR:['烏節站','Orchard','NS22/TE14',1.30322,103.83198],
+  DG:['多美歌站','Dhoby Ghaut','NS24/NE6/CC1',1.29879,103.84502], CH:['政府大廈站','City Hall','NS25/EW13',1.29321,103.85183],
+  BUG:['武吉士站','Bugis','EW12/DT14',1.30053,103.85609], LI:['小印度站','Little India','NE7/DT12',1.30657,103.8493],
+  VC:['怡豐城站','VivoCity','聖淘沙捷運',1.2649,103.8223], RW:['名勝世界站','Resorts World','聖淘沙捷運',1.25554,103.82096],
+  IMB:['英比奧站','Imbiah','聖淘沙捷運',1.25405,103.81785], BCH:['海灘站','Beach','聖淘沙捷運',1.2512,103.8183]
+};
+const SENTOSA = ['VC','RW','IMB','BCH'];
+// 車站停靠點：role = 上車／下車／轉乘
+function st(k, time, role, desc, go){
+  const s=STN[k], sx=SENTOSA.includes(k);
+  return {kind:'st', sx, time, role, name:`${s[0]} ${s[1]}（${s[2]}）${role}`,
+    q: sx ? `${s[1]} Station Sentosa Express` : `${s[1]} MRT Station Singapore`, lat:s[3], lng:s[4], desc, go};
+}
+const H = (time, name, desc, go) => ({time, name, q:HOTEL.q, lat:HOTEL.lat, lng:HOTEL.lng, desc, go});
+// go = 從這一站到下一站的方式
+const walk = k => ({m:'walk', k});
+const mrt = (line, dir, n, to, segs, min) => ({m:'mrt', line, dir, n, to, segs, min});
+const sx = (dir, n, to, min) => ({m:'sx', line:'SX', dir, n, to, min});
+const grab = txt => ({m:'grab', txt});
+
+// q = Google 地圖搜尋字串，url = 官網，map = 指定的 Google 地圖連結
 const DAYS = [
   {id:"D1", date:"12/31（四）", theme:"清晨抵達、吉卜力展、濱海灣跨年", color:"#d1495b", stops:[
-    {time:"06:30", name:"樟宜機場 T1", q:"Changi Airport Terminal 1", url:"https://www.changiairport.com", lat:1.3612, lng:103.9900, desc:"酷航 TR873 01:50 桃園起飛，06:30 抵達。"},
-    {time:"08:00", name:"布魯姆公寓式酒店 寄放行李", q:HOTEL.q, lat:1.3540, lng:103.8786, desc:"入境後在 T1 抵達大廳的 Grab 上車處叫車，約 25 分鐘到飯店。3 人加行李可叫 6 人座車型。先寄放行李，附近吃早餐。"},
-    {time:"11:00", name:"吉卜力工作室物語 The Story of Studio Ghibli", must:true, q:"The Story of Studio Ghibli Gardens by the Bay West Lawn", url:"https://www.gardensbythebay.com.sg", cost:55, lat:1.2838, lng:103.8612, desc:"濱海灣花園西草坪，12 個實景電影世界，建議預約入場時段。實龍崗站搭環線直達海灣舫站，約 25 分鐘。"},
-    {time:"13:30", name:"濱海灣金沙 午餐", q:"The Shoppes at Marina Bay Sands", url:"https://www.marinabaysands.com/shopping.html", lat:1.2838, lng:103.8591, desc:"從吉卜力展走過去約 10 分鐘。"},
-    {time:"14:30", name:"濱海灣岸邊走廊 卡位跨年", must:true, q:"濱海灣岸邊走廊 Singapore", map:"https://maps.app.goo.gl/mNZSDa5txZkVcuzZ8", lat:1.2815, lng:103.8573, desc:"午餐後直接過來卡位，3 人輪流去金沙購物中心上廁所、買吃的。帶水、零食、行動電源、輕便雨衣、坐墊。22:30 起分段放煙火到跨年後。19:00 起可看 Crowd@MarinaBay 即時人潮。"},
-    {time:"00:30", name:"濱海灣地鐵站 Marina Bay MRT（上車點）", q:"Marina Bay MRT Station Singapore", lat:1.2765, lng:103.8546, desc:"從跨年地點往南步行約 10 分鐘。搭環線（橘線）直達實龍崗站，不用轉車，約 30 分鐘。海灣舫站（Bayfront）雖然最近，但跨年夜通常最擠，還可能過站不停。"},
-    {time:"00:35", name:"備案：市中心地鐵站 Downtown MRT", q:"Downtown MRT Station Singapore", lat:1.2794, lng:103.8527, desc:"濱海灣站排太久時改走這裡，步行約 8 分鐘。搭藍線到寶門廊站（Promenade）轉環線到實龍崗站。"},
-    {time:"01:15", name:"回 布魯姆公寓式酒店 入住", q:HOTEL.q, lat:1.3540, lng:103.8786, desc:"實龍崗站出站步行約 10 分鐘。行李早上已寄放，回來再辦入住。"}
+    {time:"06:30", name:"樟宜機場 T1", q:"Changi Airport Terminal 1", url:"https://www.changiairport.com", lat:1.3612, lng:103.9900, desc:"酷航 TR873 01:50 桃園起飛，06:30 抵達。",
+      go:grab('約 25 分鐘。入境後到 T1 抵達大廳的 Grab 上車處叫車，3 人加行李可叫 6 人座車型。')},
+    H("08:00","布魯姆公寓式酒店 寄放行李","先寄放行李，附近吃早餐，10:00 左右出發。", walk('H-SER')),
+    st('SER',"10:15",'上車',"往濱海灣花園。", mrt('CC','往 Paya Lebar 方向（下一站 Bartley）',10,'海灣舫站 Bayfront',['CC:Serangoon>Promenade','CC:Promenade>Bayfront'],25)),
+    st('BAYF',"10:45",'下車',"出站後跟著 Gardens by the Bay 指標走。", walk('BAYF-GHIBLI')),
+    {time:"11:00", name:"吉卜力工作室物語 The Story of Studio Ghibli", must:true, q:"The Story of Studio Ghibli Gardens by the Bay West Lawn", url:"https://www.gardensbythebay.com.sg", cost:55, lat:1.2838, lng:103.8612,
+      desc:"濱海灣花園西草坪，12 個實景電影世界，建議預約入場時段。", go:walk('GHIBLI-MBS')},
+    {time:"13:30", name:"濱海灣金沙 午餐", q:"The Shoppes at Marina Bay Sands", url:"https://www.marinabaysands.com/shopping.html", lat:1.2838, lng:103.8591, desc:"金沙購物中心美食街或餐廳。", go:walk('MBS-PROM')},
+    {time:"14:30", name:"濱海灣岸邊走廊 卡位跨年", must:true, q:"濱海灣岸邊走廊 Singapore", map:"https://maps.app.goo.gl/mNZSDa5txZkVcuzZ8", lat:1.2815, lng:103.8573,
+      desc:"午餐後直接過來卡位，3 人輪流去金沙購物中心上廁所、買吃的。帶水、零食、行動電源、輕便雨衣、坐墊。22:30 起分段放煙火到跨年後。19:00 起可看 Crowd@MarinaBay 即時人潮。", go:walk('PROM-MB')},
+    st('MB',"00:30",'上車',"散場後往南走到濱海灣站，不用轉車直達實龍崗。海灣舫站（Bayfront）雖然最近，但跨年夜通常最擠，還可能過站不停。",
+      mrt('CC','往 Bayfront 方向（下一站 Bayfront）',11,'實龍崗站 Serangoon',['CC:Marina Bay>Promenade','CC:Promenade>Serangoon'],30)),
+    {kind:'alt', from:'PROM-DT', time:"00:35", name:"備案：市中心站 Downtown（DT17）上車", q:"Downtown MRT Station Singapore", lat:STN.DT[3], lng:STN.DT[4],
+      desc:"濱海灣站排太久時改走這裡（從跨年地點走約 13 分鐘，C 出口進站）。搭濱海市區線（藍）往 Bukit Panjang 方向 2 站到寶門廊站 Promenade，轉環線（橘）往 Nicoll Highway 方向坐 9 站到實龍崗。"},
+    st('SER',"01:05",'下車',"走回飯店。", walk('SER-H')),
+    H("01:15","回 布魯姆公寓式酒店 入住","行李早上已寄放，回來再辦入住。")
   ]},
-  {id:"D2", date:"1/1（五，元旦）", theme:"國家美術館、哈芝巷一帶", color:"#2e8b57", stops:[
-    {time:"09:30", name:"布魯姆公寓式酒店 出發", q:HOTEL.q, lat:1.3540, lng:103.8786, desc:"跨年晚睡，早上慢慢出門。實龍崗站搭東北線到多美歌，轉紅線 1 站到政府大廈站，約 25 分鐘。"},
-    {time:"10:00", name:"新加坡國家美術館 National Gallery Singapore", q:"National Gallery Singapore", url:"https://www.nationalgallery.sg", cost:20, lat:1.2903, lng:103.8515, desc:"10:00–19:00，一般逛約 3 小時。頂樓花園可看濱海灣景色。"},
-    {time:"13:00", name:"Zam Zam 印度煎餅 午餐", q:"Zam Zam Restaurant 697 North Bridge Road", lat:1.3026, lng:103.8577, desc:"政府大廈站搭綠線 1 站到武吉士，或步行約 20 分鐘。百年老店。"},
-    {time:"14:00", name:"蘇丹回教堂", q:"Sultan Mosque Singapore", url:"https://sultanmosque.sg", lat:1.3022, lng:103.8590, desc:"入內穿著要保守，禮拜時間不開放參觀。"},
-    {time:"14:45", name:"哈芝巷＆阿拉伯街 Haji Lane", q:"Haji Lane Singapore", lat:1.3008, lng:103.8586, desc:"彩色街屋、壁畫、文創小店、香水店、咖啡廳。"},
-    {time:"17:30", name:"武吉士街＆晚餐", q:"Bugis Street Singapore", lat:1.3009, lng:103.8549, desc:"逛平價小物，附近吃晚餐。"},
-    {time:"20:00", name:"回 布魯姆公寓式酒店", q:HOTEL.q, lat:1.3540, lng:103.8786, desc:"武吉士站搭藍線到小印度，轉東北線回實龍崗站。"}
+  {id:"D2", date:"1/1（五，元旦）", theme:"如切小店、植物園、Nowhere Baths 泡湯", color:"#2e8b57", stops:[
+    H("09:15","布魯姆公寓式酒店 出發","跨年晚睡，早上慢慢出門。", walk('H-SER')),
+    st('SER',"09:25",'上車',"往如切。", mrt('CC','往 Paya Lebar 方向（下一站 Bartley）',4,'巴耶利峇站 Paya Lebar',['CC:Serangoon>Paya Lebar'],8)),
+    st('PL',"09:35",'下車',"出站後沿如切路往南走。", walk('PL-BINGO')),
+    {time:"10:00", name:"174BINGO", q:"174BINGO 174 Joo Chiat Road Singapore", map:"https://maps.app.goo.gl/x3XQsv183BDDNBjBA", lat:1.31277, lng:103.89989,
+      desc:"推蘋果派，氣氛很好但通常人很多、要排隊，熱門品項會賣完。週三至週日 8:30 開門（週一、二公休）。元旦有沒有開請先看 IG @174bingo。", go:walk('BINGO-KS')},
+    {time:"11:00", name:"龔勝路彩色排屋 Koon Seng Road", q:"Koon Seng Road Shophouses", lat:1.3112, lng:103.9033, desc:"粉嫩色系的土生華人排屋，拍照必去。", go:walk('KS-MIURA')},
+    {time:"11:20", name:"MIURA 抹茶", q:"MIURA 316 Joo Chiat Road Singapore", map:"https://maps.app.goo.gl/geBB72RAnxTmVeAd8", lat:1.30935, lng:103.90221,
+      desc:"藏在服飾店 In Good Company（316 Joo Chiat Rd）裡的日式茶攤。抹茶、烏龍茶冷泡、和菓子。週二至週日 11:00–19:00，以外帶為主，有小露台座位。", go:walk('MIURA-HEART')},
+    {time:"11:50", name:"Heartware Store and Gallery", q:"Heartware Store and Gallery 350B Joo Chiat Road", map:"https://maps.app.goo.gl/geWxUr45DUfHgTWQ7", lat:1.30875, lng:103.90274,
+      desc:"可愛搞怪的文藝店＋小藝廊，可買記事本、貼紙，也可拍照，免費入場。在 350B Joo Chiat Rd 樓上。平日 10:30–18:00、週末 12:00–20:00，元旦可能照週末時間。", go:walk('HEART-LAKSA')},
+    {time:"12:30", name:"328 加東叻沙 午餐", q:"328 Katong Laksa East Coast Road", lat:1.30736, lng:103.90735, desc:"加東叻沙名店，附近也有很多娘惹糕點、伴手禮店。", go:walk('LAKSA-MP')},
+    st('MP',"13:15",'上車',"往植物園。", mrt('TE','往 Woodlands North 方向',13,'納比雅站 Napier',['TE:Marine Parade>Napier'],30)),
+    st('NAP',"13:45",'下車',"出站就在植物園東陵門（Tanglin Gate）附近。", walk('NAP-BG')),
+    {time:"14:00", name:"新加坡植物園（東陵門入園）", q:"Singapore Botanic Gardens Tanglin Gate", url:"https://www.nparks.gov.sg/sbg", lat:1.30595, lng:103.81565,
+      desc:"UNESCO 世界遺產，免費入園，每天 5:00–24:00。從東陵門往北逛天鵝湖、音樂台、大草坪。", go:walk('BG-NOG')},
+    {time:"15:00", name:"國家胡姬花園 National Orchid Garden", q:"National Orchid Garden Singapore", url:"https://www.nparks.gov.sg/sbg", lat:1.31163, lng:103.81478,
+      desc:"植物園裡唯一要買票的區域，8:30–19:00（18:00 最後入場），現場售票。不想付費可以跳過。", go:walk('NOG-NWB')},
+    {time:"16:30", name:"Nowhere Baths 湯屋", must:true, cost:55, q:"Nowhere Baths 14A Dempsey Road Singapore", map:"https://maps.app.goo.gl/LL25fW8DBeoZbLwk6", lat:1.30548, lng:103.80963,
+      desc:"登普西山上的現代湯屋，熱池、冷池、桑拿、蒸氣室，一次 2 小時，含毛巾和淋浴。不分男女、要穿泳衣（記得帶），須先上官網預約時段。走了一整天正好泡湯放鬆。週一只開放女性。", go:walk('NWB-DEMP')},
+    {time:"18:45", name:"登普西山 Dempsey Hill 晚餐", q:"Dempsey Hill Singapore", lat:1.3041, lng:103.8098, desc:"湯屋附近餐廳、酒吧很多，泡完就近吃。", go:walk('DEMP-NAP')},
+    st('NAP',"20:15",'上車',"回飯店要轉一次車；累了也可以直接叫 Grab，約 25 分鐘。", mrt('TE','往 Woodlands North 方向',2,'加利谷站 Caldecott',['TE:Napier>Caldecott'],6)),
+    st('CAL',"20:25",'轉乘',"轉環線（橘）。", mrt('CC','往 Marymount 方向（下一站 Marymount）',4,'實龍崗站 Serangoon',['CC:Caldecott>Serangoon'],10)),
+    st('SER',"20:45",'下車',"走回飯店。", walk('SER-H')),
+    H("21:00","回 布魯姆公寓式酒店",""),
+    {kind:'alt', from:'TS-OD', time:"", name:"備選：Open Door Store", q:"Open Door Store 80 Playfair Road Singapore", map:"https://maps.app.goo.gl/bEVmKcSa1Q7wwkZA8", lat:1.33679, lng:103.88577,
+      desc:"本地設計師品牌選物店，在大成站 Tai Seng（CC11）A 出口步行約 6 分鐘的 Kapo Factory Building。就在實龍崗往巴耶利峇的環線上（離飯店 2 站），但大約 11:00 才開門，跟早上的行程對不上。哪天有空檔再順路去。"}
   ]},
   {id:"D3", date:"1/2（六）", theme:"環球影城、聖淘沙", color:"#3b6fd8", stops:[
-    {time:"08:30", name:"布魯姆公寓式酒店 出發", q:HOTEL.q, lat:1.3540, lng:103.8786, desc:"實龍崗站搭東北線直達港灣站，約 25 分鐘，再從怡豐城 3 樓搭聖淘沙捷運。"},
-    {time:"09:30", name:"新加坡環球影城", q:"Universal Studios Singapore", url:"https://www.rwsentosa.com/en/play/universal-studios-singapore", cost:86, lat:1.2540, lng:103.8238, desc:"週六人多，開園就入場，熱門設施先玩，建議加購快速通關。玩到傍晚。"},
-    {time:"18:00", name:"西樂索海灘 看夕陽", q:"Siloso Beach Sentosa", lat:1.2525, lng:103.8120, desc:"搭聖淘沙島內接駁到海灘，散步、看夕陽。"},
-    {time:"19:00", name:"聖淘沙 晚餐", q:"Resorts World Sentosa", url:"https://www.rwsentosa.com", lat:1.2565, lng:103.8210, desc:"名勝世界或海灘餐廳吃晚餐。"},
-    {time:"21:00", name:"回 布魯姆公寓式酒店", q:HOTEL.q, lat:1.3540, lng:103.8786, desc:"聖淘沙捷運回怡豐城，港灣站搭東北線直達實龍崗站。"}
+    H("08:30","布魯姆公寓式酒店 出發","", walk('H-SER')),
+    st('SER',"08:40",'上車',"往聖淘沙。", mrt('NE','往 HarbourFront 方向',10,'港灣站 HarbourFront',['NE:Serangoon>HarbourFront'],25)),
+    st('HBF',"09:05",'下車',"出站後走進怡豐城，搭手扶梯上 3 樓的聖淘沙捷運站。", walk('HBF-VSTA')),
+    st('VC',"09:15",'上車',"入島車資 S$4，刷卡進站。", sx('往 Beach 方向',1,'名勝世界站 Resorts World',3)),
+    st('RW',"09:20",'下車',"", walk('RWSST-USS')),
+    {time:"09:30", name:"新加坡環球影城", q:"Universal Studios Singapore", url:"https://www.rwsentosa.com/en/play/universal-studios-singapore", cost:86, lat:1.2542, lng:103.82267,
+      desc:"週六人多，開園就入場，熱門設施先玩，建議加購快速通關。玩到傍晚。", go:walk('USS-RWSST')},
+    st('RW',"17:30",'上車',"", sx('往 Beach 方向',2,'海灘站 Beach',4)),
+    st('BCH',"17:40",'下車',"", walk('BEACH-SIL')),
+    {time:"18:00", name:"西樂索海灘 看夕陽＆晚餐", q:"Siloso Beach Sentosa", lat:1.25437, lng:103.81333, desc:"沿海灘散步看夕陽（日落約 19:10），晚餐在西樂索海灘一帶的餐廳吃。", go:walk('SIL-BEACH')},
+    st('BCH',"21:00",'上車',"", sx('往 VivoCity 方向',3,'怡豐城站 VivoCity',8)),
+    st('VC',"21:10",'下車',"", walk('VSTA-HBF')),
+    st('HBF',"21:20",'上車',"", mrt('NE','往 Punggol 方向',10,'實龍崗站 Serangoon',['NE:HarbourFront>Serangoon'],25)),
+    st('SER',"21:45",'下車',"", walk('SER-H')),
+    H("22:00","回 布魯姆公寓式酒店","")
   ]},
-  {id:"D4", date:"1/3（日）", theme:"天際線斜坡滑車、哈利波特、New Bahru", color:"#e08a1e", stops:[
-    {time:"09:00", name:"布魯姆公寓式酒店 出發", q:HOTEL.q, lat:1.3540, lng:103.8786, desc:"東北線直達港灣站，轉聖淘沙捷運到海灘站（Beach）。"},
-    {time:"10:00", name:"天際線斜坡滑車 Skyline Luge", q:"Skyline Luge Sentosa", url:"https://www.skylineluge.com", cost:30, lat:1.2531, lng:103.8137, desc:"週日 10:00 開門，一早去人最少。下午 3 點前是離峰價。"},
-    {time:"12:00", name:"名勝世界 午餐", q:"Resorts World Sentosa", url:"https://www.rwsentosa.com", lat:1.2565, lng:103.8210, desc:"聖淘沙捷運回名勝世界站。"},
-    {time:"13:00", name:"哈利波特：魔法幻境", must:true, q:"Harry Potter Visions of Magic WEAVE Resorts World Sentosa", url:"https://www.rwsentosa.com/en/events/harry-potter-visions-of-magic", cost:59, lat:1.2563, lng:103.8203, desc:"WEAVE B1，約 60–90 分鐘。先上官網確認營運並預約時段。"},
-    {time:"16:00", name:"New Bahru", q:"New Bahru 46 Kim Yam Road Singapore", url:"https://www.newbahru.com", lat:1.2937, lng:103.8389, desc:"舊南僑中學改建的文創聚落，在地品牌小店、咖啡、餐廳，10:00–22:00。港灣站搭東北線到歐南園轉湯申–東海岸線到大世界站，步行約 10 分鐘；或叫 Grab。晚餐也在這裡吃。"},
-    {time:"20:30", name:"回 布魯姆公寓式酒店", q:HOTEL.q, lat:1.3540, lng:103.8786, desc:"大世界站搭湯申–東海岸線到歐南園，轉東北線直達實龍崗站；或叫 Grab 約 20 分鐘。"}
+  {id:"D4", date:"1/3（日）", theme:"斜坡滑車、哈利波特、New Bahru、烏節路", color:"#e08a1e", stops:[
+    H("09:00","布魯姆公寓式酒店 出發","", walk('H-SER')),
+    st('SER',"09:10",'上車',"", mrt('NE','往 HarbourFront 方向',10,'港灣站 HarbourFront',['NE:Serangoon>HarbourFront'],25)),
+    st('HBF',"09:35",'下車',"走進怡豐城上 3 樓。", walk('HBF-VSTA')),
+    st('VC',"09:45",'上車',"", sx('往 Beach 方向',3,'海灘站 Beach',8)),
+    st('BCH',"09:55",'下車',"", walk('BEACH-LUGE')),
+    {time:"10:00", name:"天際線斜坡滑車 Skyline Luge", q:"Skyline Luge Sentosa", url:"https://www.skylineluge.com", cost:30, lat:1.25505, lng:103.81734, desc:"週日 10:00 開門，一早去人最少。下午 3 點前是離峰價。", go:walk('LUGE-IMB')},
+    st('IMB',"11:45",'上車',"", sx('往 VivoCity 方向',1,'名勝世界站 Resorts World',3)),
+    st('RW',"11:50",'下車',"", walk('RWSST-RWSL')),
+    {time:"12:00", name:"名勝世界 午餐", q:"Resorts World Sentosa", url:"https://www.rwsentosa.com", lat:1.2565, lng:103.8210, desc:"名勝世界裡的餐廳或美食街。", go:walk('RWSL-HP')},
+    {time:"13:00", name:"哈利波特：魔法幻境", must:true, q:"Harry Potter Visions of Magic WEAVE Resorts World Sentosa", url:"https://www.rwsentosa.com/en/events/harry-potter-visions-of-magic", cost:59, lat:1.2563, lng:103.8203,
+      desc:"WEAVE B1，約 60–90 分鐘。先上官網確認營運並預約時段。", go:walk('HP-RWSST')},
+    st('RW',"15:00",'上車',"", sx('往 VivoCity 方向',1,'怡豐城站 VivoCity',3)),
+    st('VC',"15:05",'下車',"", walk('VSTA-HBF')),
+    st('HBF',"15:15",'上車',"", mrt('NE','往 Punggol 方向',1,'歐南園站 Outram Park',['NE:HarbourFront>Outram Park'],3)),
+    st('OP',"15:20",'轉乘',"轉湯申–東海岸線（棕）。", mrt('TE','往 Woodlands North 方向',2,'大世界站 Great World',['TE:Outram Park>Great World'],5)),
+    st('GW',"15:30",'下車',"", walk('GW-NB')),
+    {time:"16:00", name:"New Bahru", q:"New Bahru 46 Kim Yam Road Singapore", url:"https://www.newbahru.com", lat:1.2925, lng:103.8386,
+      desc:"舊南僑中學改建的文創聚落，在地品牌小店、咖啡、餐廳，10:00–22:00。逛到傍晚再去烏節路。", go:walk('NB-GW')},
+    st('GW',"17:30",'上車',"", mrt('TE','往 Woodlands North 方向',1,'烏節站 Orchard',['TE:Great World>Orchard'],3)),
+    st('OR',"17:40",'下車',"", walk('OR-EM')),
+    {time:"17:50", name:"The Editor's Market（高島屋 B1）", q:"The Editor's Market Takashimaya Ngee Ann City", map:"https://maps.app.goo.gl/WrikmUPaLM2Wq6JZ8", lat:1.30302, lng:103.83433,
+      desc:"小紅書推薦的本地女裝品牌旗艦店，在高島屋購物中心 B1，店裡還有咖啡廳 Found。高島屋 10:00–21:30，晚餐可在 B2 美食街吃。",
+      go:{m:'walk', k:'EM-DG', note:'沿烏節路往東散步到多美歌站，經過 313@somerset、Plaza Singapura，聖誕燈飾通常到元旦後才撤。'}},
+    st('DG',"20:45",'上車',"", mrt('NE','往 Punggol 方向',6,'實龍崗站 Serangoon',['NE:Dhoby Ghaut>Serangoon'],15)),
+    st('SER',"21:05",'下車',"", walk('SER-H')),
+    H("21:15","回 布魯姆公寓式酒店","")
   ]},
-  {id:"D5", date:"1/4（一）", theme:"如切路、東海岸", color:"#8a5cc2", stops:[
-    {time:"09:30", name:"布魯姆公寓式酒店 出發", q:HOTEL.q, lat:1.3540, lng:103.8786, desc:"實龍崗站搭環線到巴耶利峇站，約 10 分鐘。"},
-    {time:"10:00", name:"如切路 Joo Chiat Road", q:"Joo Chiat Road Singapore", lat:1.3135, lng:103.9010, desc:"土生華人（娘惹）老街，從芽籠士乃一路往南逛，糕點店、咖啡廳、老店多。"},
-    {time:"10:45", name:"龔勝路彩色排屋 Koon Seng Road", q:"Koon Seng Road Shophouses", lat:1.3122, lng:103.9018, desc:"粉嫩色系的土生華人排屋，拍照必去。"},
-    {time:"12:00", name:"328 加東叻沙 午餐", q:"328 Katong Laksa East Coast Road", lat:1.3050, lng:103.9047, desc:"加東叻沙名店，附近也有很多娘惹糕點、伴手禮店。"},
-    {time:"14:00", name:"東海岸公園 East Coast Park", q:"East Coast Park Singapore", url:"https://www.nparks.gov.sg", lat:1.3010, lng:103.9125, desc:"走地下道到海邊，可租腳踏車沿海騎，傍晚看海。"},
-    {time:"18:00", name:"東海岸潟湖小販中心 晚餐", q:"East Coast Lagoon Food Village", lat:1.3066, lng:103.9350, desc:"海邊的熟食中心，沙嗲、辣椒螃蟹、炒粿條。"},
-    {time:"20:00", name:"回 布魯姆公寓式酒店", q:HOTEL.q, lat:1.3540, lng:103.8786, desc:"叫 Grab 約 20 分鐘最方便。今晚記得整理行李。"}
+  {id:"D5", date:"1/4（一）", theme:"國家美術館、哈芝巷一帶", color:"#8a5cc2", stops:[
+    H("09:15","布魯姆公寓式酒店 出發","", walk('H-SER')),
+    st('SER',"09:25",'上車',"", mrt('NE','往 HarbourFront 方向',6,'多美歌站 Dhoby Ghaut',['NE:Serangoon>Dhoby Ghaut'],15)),
+    st('DG',"09:40",'轉乘',"轉南北線（紅）。", mrt('NS','往 Marina South Pier 方向',1,'政府大廈站 City Hall',['NS:Dhoby Ghaut>City Hall'],3)),
+    st('CH',"09:45",'下車',"", walk('CH-NGS')),
+    {time:"10:00", name:"新加坡國家美術館 National Gallery Singapore", q:"National Gallery Singapore", url:"https://www.nationalgallery.sg", cost:20, lat:1.2903, lng:103.8515, desc:"10:00–19:00，一般逛約 3 小時。頂樓花園可看濱海灣景色。", go:walk('NGS-CH')},
+    st('CH',"12:45",'上車',"", mrt('EW','往 Pasir Ris 方向',1,'武吉士站 Bugis',['EW:City Hall>Bugis'],3)),
+    st('BUG',"12:50",'下車',"", walk('BUG-ZZ')),
+    {time:"13:00", name:"Zam Zam 印度煎餅 午餐", q:"Zam Zam Restaurant 697 North Bridge Road", lat:1.3023, lng:103.8585, desc:"百年老店，印度煎餅 Murtabak。", go:walk('ZZ-SUL')},
+    {time:"14:00", name:"蘇丹回教堂", q:"Sultan Mosque Singapore", url:"https://sultanmosque.sg", lat:1.3020, lng:103.8593, desc:"入內穿著要保守，禮拜時間不開放參觀。", go:walk('SUL-HAJI')},
+    {time:"14:45", name:"哈芝巷＆阿拉伯街 Haji Lane", q:"Haji Lane Singapore", lat:1.3004, lng:103.8594, desc:"彩色街屋、壁畫、文創小店、香水店、咖啡廳。", go:walk('HAJI-BST')},
+    {time:"17:30", name:"武吉士街＆晚餐", q:"Bugis Street Singapore", lat:1.3009, lng:103.8549, desc:"逛平價小物，附近吃晚餐。", go:walk('BST-BUG')},
+    st('BUG',"19:30",'上車',"搭濱海市區線（藍）。", mrt('DT','往 Bukit Panjang 方向',2,'小印度站 Little India',['DT:Bugis>Little India'],4)),
+    st('LI',"19:40",'轉乘',"轉東北線（紫）。", mrt('NE','往 Punggol 方向',5,'實龍崗站 Serangoon',['NE:Little India>Serangoon'],12)),
+    st('SER',"20:00",'下車',"", walk('SER-H')),
+    H("20:15","回 布魯姆公寓式酒店","今晚記得整理行李。")
   ]},
   {id:"D6", date:"1/5（二）", theme:"星耀樟宜瀑布、返程", color:"#8c959b", stops:[
-    {time:"08:00", name:"布魯姆公寓式酒店 退房", q:HOTEL.q, lat:1.3540, lng:103.8786, desc:"前一晚先確認行李，08:00 叫 Grab 到樟宜 T1（酷航在第一航廈），約 25 分鐘；3 人加行李可叫 6 人座車型。"},
-    {time:"08:30", name:"樟宜機場 T1 報到、托運", q:"Changi Airport Terminal 1", url:"https://www.changiairport.com", lat:1.3612, lng:103.9900, desc:"先辦好報到和托運行李，再去星耀樟宜，比較安心。"},
-    {time:"10:00", name:"星耀樟宜 雨漩渦瀑布", must:true, q:"Jewel Changi Airport Rain Vortex", url:"https://www.jewelchangiairport.com", lat:1.3602, lng:103.9894, desc:"雨漩渦 10:00 開始。星耀樟宜在出境管制外面，看完要回 T1 出關。"},
+    H("08:00","布魯姆公寓式酒店 退房","前一晚先確認行李。", grab('約 25 分鐘到樟宜 T1（酷航在第一航廈），3 人加行李可叫 6 人座車型。')),
+    {time:"08:30", name:"樟宜機場 T1 報到、托運", q:"Changi Airport Terminal 1", url:"https://www.changiairport.com", lat:1.3612, lng:103.9900, desc:"先辦好報到和托運行李，再去星耀樟宜，比較安心。",
+      go:{m:'walk', txt:'從 T1 出境大廳走連通道到星耀樟宜，約 5–10 分鐘。'}},
+    {time:"10:00", name:"星耀樟宜 雨漩渦瀑布", must:true, q:"Jewel Changi Airport Rain Vortex", url:"https://www.jewelchangiairport.com", lat:1.3602, lng:103.9894, desc:"雨漩渦 10:00 開始。星耀樟宜在出境管制外面，看完要回 T1 出關。",
+      go:{m:'walk', txt:'走回 T1 出境大廳，約 5–10 分鐘。'}},
     {time:"10:45", name:"樟宜機場 T1 出關", q:"Changi Airport Terminal 1", url:"https://www.changiairport.com", lat:1.3612, lng:103.9900, desc:"酷航 TR872 12:20 起飛，17:00 抵達桃園。最晚 11:00 前出關。"}
   ]}
 ];
+
+/* ---------- 路線：解碼、分段 ---------- */
+function decode(str){ // polyline，精度 1e5
+  let i=0,lat=0,lng=0; const out=[];
+  while(i<str.length){
+    let b,s=0,r=0; do{b=str.charCodeAt(i++)-63;r|=(b&31)<<s;s+=5}while(b>=32); lat+=(r&1)?~(r>>1):(r>>1);
+    s=0;r=0; do{b=str.charCodeAt(i++)-63;r|=(b&31)<<s;s+=5}while(b>=32); lng+=(r&1)?~(r>>1):(r>>1);
+    out.push([lng/1e5,lat/1e5]);
+  }
+  return out;
+}
+const exitName = x => /^\d+$/.test(x) ? `${x} 號出口` : `${x} 出口`;
+function legHtml(go, day){
+  if(!go) return '';
+  if(go.m==='walk'){
+    let t;
+    if(go.k){ const w=WALK[go.k]; t=`約 ${w[2]} 分鐘（${w[1]} 公里）`;
+      if(w[3]) t+=`，從 ${exitName(w[3])}出站`; if(w[4]) t+=`，從 ${exitName(w[4])}進站`; }
+    else t=go.txt;
+    if(go.note) t+=`。${go.note}`;
+    return `<span class="mode" style="background:${day.color}">步行</span>${t}`;
+  }
+  if(go.m==='mrt'||go.m==='sx'){
+    const L=LINE[go.line];
+    return `<span class="mode" style="background:${L.c}">${go.m==='sx'?'捷運':'地鐵'}</span>${L.zh} ${go.dir}，坐 ${go.n} 站到${go.to}${go.min?`，約 ${go.min} 分鐘`:''}`;
+  }
+  if(go.m==='grab') return `<span class="mode" style="background:#6b7a80">Grab</span>${go.txt}`;
+  return '';
+}
+// 每天的路線圖徵；同時決定車站圖釘顏色
+DAYS.forEach(day=>{
+  const seq = day.stops.filter(s=>s.kind!=='alt');
+  const feats = [];
+  seq.forEach((s,i)=>{
+    const nx = seq[i+1], go = s.go; if(!nx||!go) return;
+    const a=[s.lng,s.lat], b=[nx.lng,nx.lat];
+    if(go.m==='walk') feats.push({type:'Feature',properties:{mode:'walk'},geometry:{type:'LineString',coordinates:go.k?decode(WALK[go.k][0]):[a,b]}});
+    else if(go.m==='mrt') feats.push({type:'Feature',properties:{mode:'rail',color:LINE[go.line].c},geometry:{type:'LineString',coordinates:[].concat(...go.segs.map(k=>decode(RAIL[k])))}});
+    else if(go.m==='sx') feats.push({type:'Feature',properties:{mode:'rail',color:LINE.SX.c},geometry:{type:'LineString',coordinates:[a,b]}});
+    else if(go.m==='grab') feats.push({type:'Feature',properties:{mode:'grab'},geometry:{type:'LineString',coordinates:[a,b]}});
+    // 車站圖釘：上車／轉乘用要搭的線色，下車用剛搭的線色
+    if(s.kind==='st' && (go.m==='mrt'||go.m==='sx')) s.pin = LINE[go.line].c;
+    if(nx.kind==='st' && !nx.pin && (go.m==='mrt'||go.m==='sx')) nx.pin = LINE[go.line].c;
+  });
+  day.stops.filter(s=>s.kind==='alt').forEach(s=>{
+    feats.push({type:'Feature',properties:{mode:'alt'},geometry:{type:'LineString',coordinates:decode(WALK[s.from][0])}});
+  });
+  day.fc = {type:'FeatureCollection',features:feats};
+});
 
 const gmap = q => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 function linksHtml(s){
@@ -175,16 +343,16 @@ const BUDGET = [
   {name:'住宿 5 晚（布魯姆公寓式酒店 ÷ 3 人）', twd:11466, note:'已訂', items:[
     ['布魯姆公寓式酒店，12/31 – 1/5 共 5 晚',''], ['住宿總價','34,397'], ['每晚約','6,879'],
     ['3 人分攤，每人','11,466']]},
-  {name:'門票 5 項（S$250）', twd:Math.round(250*RATE), note:'非居民成人票，依日期與時段可能浮動', items:[
-    ['12/31 吉卜力工作室物語（尖峰價）', S(55)], ['1/1 國家美術館', S(20)],
+  {name:'門票 6 項（S$305）', twd:Math.round(305*RATE), note:'非居民成人票，依日期與時段可能浮動；國家胡姬花園門票另計（可跳過）', items:[
+    ['12/31 吉卜力工作室物語（尖峰價）', S(55)], ['1/1 Nowhere Baths 湯屋 2 小時', S(55)],
     ['1/2 環球影城（假日價）', S(86)], ['1/3 天際線斜坡滑車（2 趟）', S(30)],
-    ['1/3 哈利波特：魔法幻境（起價）', S(59)]]},
-  {name:'當地交通（S$88）', twd:Math.round(88*RATE), note:'估算', items:[
-    ['地鐵、聖淘沙捷運，每天約 S$8 × 6 天', S(48)], ['機場來回 Grab、東海岸回程 Grab（3 人分攤）', S(40)]]},
-  {name:'餐飲 6 天（S$250）', twd:Math.round(250*RATE), note:'熟食中心為主，估算', items:[
-    ['12/31 早餐、金沙午餐、晚餐', S(45)], ['1/1 Zam Zam、武吉士晚餐', S(35)],
-    ['1/2 園區午餐、聖淘沙晚餐', S(55)], ['1/3 名勝世界午餐、New Bahru 晚餐', S(50)],
-    ['1/4 加東叻沙、潟湖小販中心', S(40)], ['1/5 早餐、機場', S(25)]]},
+    ['1/3 哈利波特：魔法幻境（起價）', S(59)], ['1/4 國家美術館', S(20)]]},
+  {name:'當地交通（S$73）', twd:Math.round(73*RATE), note:'估算', items:[
+    ['地鐵、聖淘沙捷運，每天約 S$8 × 6 天', S(48)], ['機場來回 Grab 6 人座（3 人分攤）', S(25)]]},
+  {name:'餐飲 6 天（S$260）', twd:Math.round(260*RATE), note:'熟食中心為主，估算', items:[
+    ['12/31 早餐、金沙午餐、晚餐', S(45)], ['1/1 BINGO、MIURA、加東叻沙、登普西晚餐', S(50)],
+    ['1/2 園區午餐、聖淘沙晚餐', S(55)], ['1/3 名勝世界午餐、高島屋晚餐', S(50)],
+    ['1/4 Zam Zam、武吉士晚餐', S(35)], ['1/5 早餐、機場', S(25)]]},
   {name:'雜支：eSIM、接送、旅平險（粗估）', twd:2400, note:'粗估', items:[
     ['新加坡 eSIM','約 400'], ['台北機場接送（3 人分攤）','約 1,300'], ['旅行平安險','約 700']]}
 ];
@@ -221,32 +389,40 @@ const map = new maplibregl.Map({
 map.addControl(new maplibregl.NavigationControl({showCompass:false}), 'top-right');
 map.on('error', ()=>{ if(!map.isStyleLoaded()) document.getElementById('maperr').style.display='flex'; });
 
-function pinEl(color,label,size){
+function pinEl(color,label,size,cls){
   size = size||26;
   const el = document.createElement('div');
-  el.className='pin'; el.style.cssText=`background:${color};width:${size}px;height:${size}px`;
+  el.className='pin'+(cls?' '+cls:''); el.style.cssText=`background:${color};width:${size}px;height:${size}px;font-size:${size<22?10:12}px`;
   el.textContent=label; return el;
 }
 function popupHtml(day,s){
   return `<div class="pop-day" style="color:${day.color}">${day.id} · ${day.date}</div>
-    <div class="pop-name">${s.name}${s.must?'<span class="must">必去</span>':''}</div>
-    <div class="pop-time">${s.time}${s.cost?' · 門票 '+S(s.cost):''}</div>
-    <div class="pop-desc">${s.desc}</div>${linksHtml(s)}`;
+    <div class="pop-name">${s.name}${s.must?'<span class="must">必去</span>':''}${s.kind==='alt'?'<span class="alttag">備選</span>':''}</div>
+    <div class="pop-time">${s.time||''}${s.cost?' · 門票 '+S(s.cost):''}</div>
+    ${s.desc?`<div class="pop-desc">${s.desc}</div>`:''}${s.go?`<div class="pop-leg">下一段：${legHtml(s.go,day)}</div>`:''}${linksHtml(s)}`;
 }
 
 new maplibregl.Marker({element:pinEl('#1f2a2e','宿',30)})
   .setLngLat([HOTEL.lng,HOTEL.lat])
   .setPopup(new maplibregl.Popup({offset:16}).setHTML(`<div class="pop-name">${HOTEL.name}</div>
-    <div class="pop-desc">752 Upper Serangoon Road, 534623 · 實龍崗站（東北線 NE12／環線 CC13）步行約 10 分鐘<br>12/31–1/5 共 5 晚 NT$34,397</div>${linksHtml(HOTEL)}`))
+    <div class="pop-desc">752 Upper Serangoon Road, 534623 · 實龍崗站（東北線 NE12／環線 CC13）步行約 8 分鐘<br>12/31–1/5 共 5 晚 NT$34,397</div>${linksHtml(HOTEL)}`))
   .addTo(map);
 
-const markerIndex = {}, dayMarkers = {};
+// 編號只給景點；飯店用「宿」圖釘，不重複畫
+const isHotel = s => s.q===HOTEL.q;
+const markerIndex = {}, dayMarkers = {}, labels = {};
 DAYS.forEach(day=>{
-  dayMarkers[day.id] = day.stops.map((s,i)=>{
-    const m = new maplibregl.Marker({element:pinEl(day.color,i+1)})
-      .setLngLat([s.lng,s.lat])
-      .setPopup(new maplibregl.Popup({offset:14}).setHTML(popupHtml(day,s)));
-    markerIndex[`${day.id}-${i}`]=m; return m;
+  let n=0; dayMarkers[day.id]=[];
+  day.stops.forEach((s,i)=>{
+    let el, label;
+    if(s.kind==='st'){ label = s.sx?'S':'M'; el = pinEl(s.pin||'#555', label, 18); }
+    else if(s.kind==='alt'){ label='備'; el = pinEl(day.color, label, 22, 'alt'); }
+    else if(isHotel(s)){ labels[`${day.id}-${i}`]='宿'; return; }
+    else { n++; label = String(n); el = pinEl(day.color, label); }
+    labels[`${day.id}-${i}`] = label;
+    const m = new maplibregl.Marker({element:el}).setLngLat([s.lng,s.lat])
+      .setPopup(new maplibregl.Popup({offset:12}).setHTML(popupHtml(day,s)));
+    markerIndex[`${day.id}-${i}`]=m; dayMarkers[day.id].push(m);
   });
 });
 
@@ -274,17 +450,18 @@ class MrtControl{
   onRemove(){}
 }
 map.addControl(new MrtControl(),'top-left');
+const FIRST_ROUTE_LAYER = 'route-D1-rail';
 async function addMRT(){
   try{
     const r = await fetch(MRT_URL); if(!r.ok) throw new Error(r.status);
     const j = await r.json();
     const lines = {type:'FeatureCollection',features:j.features.filter(f=>/LineString/.test(f.geometry.type))};
     const stations = {type:'FeatureCollection',features:j.features.filter(f=>f.geometry.type==='Point'&&f.properties.stop_type==='station')};
-    const before = map.getLayer('route-D1') ? 'route-D1' : undefined;
-    map.addSource('mrt-lines',{type:'geojson',data:lines,attribution:'Rail data © OpenStreetMap contributors via sgraildata'});
+    const before = map.getLayer(FIRST_ROUTE_LAYER) ? FIRST_ROUTE_LAYER : undefined;
+    map.addSource('mrt-lines',{type:'geojson',data:lines,attribution:'Rail data © OpenStreetMap contributors via sgraildata · Walking routes: Valhalla / OSM'});
     map.addSource('mrt-stations',{type:'geojson',data:stations});
     map.addLayer({id:'mrt-lines',type:'line',source:'mrt-lines',layout:{'line-join':'round','line-cap':'round'},
-      paint:{'line-color':mrtColor,'line-width':['interpolate',['linear'],['zoom'],10,1.5,14,4],'line-opacity':.75}},before);
+      paint:{'line-color':mrtColor,'line-width':['interpolate',['linear'],['zoom'],10,1.2,14,3],'line-opacity':.45}},before);
     map.addLayer({id:'mrt-stations',type:'circle',source:'mrt-stations',minzoom:11,
       paint:{'circle-radius':['interpolate',['linear'],['zoom'],11,2.5,15,6],'circle-color':'#fff','circle-stroke-color':'#333','circle-stroke-width':1.3}},before);
     map.addLayer({id:'mrt-labels',type:'symbol',source:'mrt-stations',minzoom:13,
@@ -305,12 +482,19 @@ async function addMRT(){
 }
 
 let current='ALL';
+const routeLayers = id => ['rail','walk','grab','alt'].map(t=>`route-${id}-${t}`);
 map.on('load', ()=>{
   DAYS.forEach(day=>{
-    map.addSource('route-'+day.id,{type:'geojson',data:{type:'Feature',geometry:{type:'LineString',coordinates:day.stops.map(s=>[s.lng,s.lat])}}});
-    map.addLayer({id:'route-'+day.id,type:'line',source:'route-'+day.id,
-      layout:{'line-join':'round','line-cap':'round'},
-      paint:{'line-color':day.color,'line-width':4,'line-opacity':.85,'line-dasharray':[2,1.5]}});
+    const src='route-'+day.id;
+    map.addSource(src,{type:'geojson',data:day.fc});
+    map.addLayer({id:src+'-rail',type:'line',source:src,filter:['==',['get','mode'],'rail'],layout:{'line-join':'round','line-cap':'round'},
+      paint:{'line-color':['get','color'],'line-width':6,'line-opacity':.9}});
+    map.addLayer({id:src+'-walk',type:'line',source:src,filter:['==',['get','mode'],'walk'],layout:{'line-join':'round','line-cap':'round'},
+      paint:{'line-color':day.color,'line-width':4,'line-opacity':.95}});
+    map.addLayer({id:src+'-grab',type:'line',source:src,filter:['==',['get','mode'],'grab'],layout:{'line-join':'round'},
+      paint:{'line-color':'#8c959b','line-width':3,'line-dasharray':[2,2]}});
+    map.addLayer({id:src+'-alt',type:'line',source:src,filter:['==',['get','mode'],'alt'],layout:{'line-join':'round'},
+      paint:{'line-color':day.color,'line-width':3,'line-opacity':.6,'line-dasharray':[1.5,1.5]}});
   });
   applyVisibility();
   addMRT();
@@ -318,7 +502,7 @@ map.on('load', ()=>{
 function applyVisibility(){
   DAYS.forEach(day=>{
     const on = current==='ALL'||current===day.id;
-    if(map.getLayer('route-'+day.id)) map.setLayoutProperty('route-'+day.id,'visibility',on?'visible':'none');
+    routeLayers(day.id).forEach(id=>{ if(map.getLayer(id)) map.setLayoutProperty(id,'visibility',on?'visible':'none'); });
     dayMarkers[day.id].forEach(m=>{ if(on) m.addTo(map); else m.remove(); });
   });
 }
@@ -338,6 +522,12 @@ function renderTabs(){
     tabsEl.appendChild(b);
   });
 }
+function legRow(go, day){
+  const row=document.createElement('div'); row.className='leg';
+  const c = (go.m==='mrt'||go.m==='sx') ? LINE[go.line].c : go.m==='grab' ? '#8c959b' : day.color;
+  row.innerHTML=`<div class="rail${go.m==='walk'?' walk':''}" style="border-color:${c}"></div><div class="txt">${legHtml(go,day)}</div>`;
+  return row;
+}
 function renderList(){
   listEl.innerHTML='';
   DAYS.filter(d=>current==='ALL'||d.id===current).forEach(day=>{
@@ -345,20 +535,28 @@ function renderList(){
     const tk=dayTicket(day);
     wrap.innerHTML=`<h2><span class="bar" style="background:${day.color}"></span>${day.id} ${day.date}</h2>
       <div class="theme">${day.theme}</div>${tk?`<div class="daytotal">當日門票每人 ${S(tk)}</div>`:''}`;
+    const seqLast = day.stops.filter(s=>s.kind!=='alt').slice(-1)[0];
     day.stops.forEach((s,i)=>{
-      const row=document.createElement('div'); row.className='stop';
-      row.innerHTML=`<div class="num" style="background:${day.color}">${i+1}</div>
-        <div><div class="t">${s.time}</div>
-        <div class="n">${s.name}${s.must?'<span class="must">必去</span>':''}${s.cost?`<span class="cost">${S(s.cost)}</span>`:''}</div>
-        <div class="d">${s.desc}</div>${linksHtml(s)}</div>`;
+      const key=`${day.id}-${i}`, row=document.createElement('div');
+      row.className='stop'+(s.kind==='st'?' st':'')+(s.kind==='alt'?' alt':'');
+      const bg = s.kind==='st' ? (s.pin||'#555') : isHotel(s) ? '#1f2a2e' : day.color;
+      const num = labels[key];
+      row.innerHTML=`<div class="num" style="background:${bg}">${num}</div>
+        <div>${s.time?`<div class="t">${s.time}</div>`:''}
+        <div class="n">${s.name}${s.must?'<span class="must">必去</span>':''}${s.kind==='alt'?'<span class="alttag">備選</span>':''}${s.cost?`<span class="cost">${S(s.cost)}</span>`:''}</div>
+        ${s.desc?`<div class="d">${s.desc}</div>`:''}${s.kind==='st'?'':linksHtml(s)}</div>`;
       row.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>e.stopPropagation()));
       row.onclick=()=>{
-        const m=markerIndex[`${day.id}-${i}`];
+        const m=markerIndex[key];
         document.querySelectorAll('.maplibregl-popup').forEach(p=>p.remove());
-        map.flyTo({center:m.getLngLat(),zoom:15,duration:800});
-        setTimeout(()=>{ if(!m.getPopup().isOpen()) m.togglePopup(); },850);
+        map.flyTo({center:[s.lng,s.lat],zoom:16,duration:800});
+        setTimeout(()=>{
+          if(m){ if(!m.getPopup().isOpen()) m.togglePopup(); }
+          else new maplibregl.Popup({offset:16}).setLngLat([s.lng,s.lat]).setHTML(popupHtml(day,s)).addTo(map);
+        },850);
       };
       wrap.appendChild(row);
+      if(s.go && s!==seqLast && s.kind!=='alt') wrap.appendChild(legRow(s.go, day));
     });
     listEl.appendChild(wrap);
   });
