@@ -42,7 +42,16 @@
   .bfoot{color:var(--muted);margin-top:4px;font-size:11px}
 
   /* 日期按鈕固定在上方 */
-  .tabs{position:sticky;top:0;z-index:5;background:var(--panel);display:flex;flex-wrap:wrap;gap:5px;padding:8px 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sticky{position:sticky;top:0;z-index:5;background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .tabs{display:flex;flex-wrap:wrap;gap:5px;padding:4px 16px 8px}
+  .search{position:relative;padding:8px 16px 2px}
+  .search input{width:100%;border:1px solid var(--line);border-radius:999px;padding:6px 30px 6px 30px;font:inherit;font-size:13px;outline:none;background:#f7f8f8}
+  .search input:focus{border-color:#9aa5aa;background:#fff}
+  .search .ico{position:absolute;left:27px;top:15px;width:14px;height:14px;color:var(--muted);pointer-events:none}
+  .search .clr{position:absolute;right:24px;top:12px;border:0;background:none;font-size:15px;line-height:1;color:var(--muted);cursor:pointer;display:none;padding:2px 4px}
+  .hit{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px;margin-top:3px;color:#fff}
+  .nohit{font-size:13px;color:var(--muted);padding:8px 12px;line-height:1.6}
+  mark{background:#fff1a8;color:inherit;padding:0}
   .tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 9px;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:5px;color:var(--ink)}
   .tab .dot{width:8px;height:8px;border-radius:50%}
   .tab.active{border-color:var(--ink);background:var(--ink);color:#fff}
@@ -125,7 +134,11 @@
       <div class="sub">2026/12/31（四）– 2027/1/5（二）· 酷航 · 住布魯姆公寓式酒店（實龍崗）</div>
       <details class="budget" id="budget"></details>
     </header>
-    <div class="tabs" id="tabs"></div>
+    <div class="sticky">
+      <div class="search"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="7" cy="7" r="4.8"/><path d="M10.6 10.6 14 14"/></svg>
+        <input id="q" type="search" placeholder="搜尋景點、餐廳，確認有沒有排入…" autocomplete="off"><button class="clr" id="qclr" type="button" aria-label="清除">✕</button></div>
+      <div class="tabs" id="tabs"></div>
+    </div>
     <div class="list" id="list"></div>
     <div class="note">
       地圖線條：<span class="k" style="border-top:4px solid #2e8b57"></span>步行路線　<span class="k" style="border-top:6px solid #fa9e0d"></span>搭地鐵（線路顏色）　<span class="k" style="border-top:3px dashed #8c959b"></span>Grab　<span class="k" style="border-top:3px dashed #2e8b57;opacity:.6"></span>備選<br>
@@ -568,7 +581,7 @@ const tabsEl=document.getElementById('tabs'), listEl=document.getElementById('li
 const dayTicket = day => day.stops.filter(s=>s.cost).reduce((a,s)=>a+s.cost,0);
 
 function renderTabs(){
-  const items=[{id:'ALL',label:'全部',color:'#1f2a2e'}].concat(DAYS.map(d=>({id:d.id,label:`${d.id} ${d.date.split('（')[0]}`,color:d.color})));
+  const items=[{id:'ALL',label:'全部',color:'#1f2a2e'}].concat(DAYS.map(d=>({id:d.id,label:`${d.id} ${d.date.split('（')[0]} (${(d.date.match(/（(.)/)||[])[1]||''})`,color:d.color})));
   tabsEl.innerHTML='';
   items.forEach(it=>{
     const b=document.createElement('button');
@@ -627,8 +640,46 @@ function renderCands(){
   });
   listEl.appendChild(wrap);
 }
+/* ---------- 搜尋 ---------- */
+let query='';
+const qEl=document.getElementById('q'), qClr=document.getElementById('qclr');
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const markHit=(t,q)=>{ const i=t.toLowerCase().indexOf(q); return i<0?esc(t):esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length)); };
+qEl.addEventListener('input',()=>{ query=qEl.value.trim(); qClr.style.display=query?'block':'none'; renderList(); });
+qClr.onclick=()=>{ qEl.value=''; query=''; qClr.style.display='none'; renderList(); qEl.focus(); };
+function renderSearch(){
+  const q=query.toLowerCase(), hits=[];
+  const match=s=>[s.name,s.q,s.desc].some(t=>t&&t.toLowerCase().includes(q));
+  DAYS.forEach(d=>d.stops.forEach((s,i)=>{ if(s.kind==='st'||isHotel(s)) return; if(match(s)) hits.push({s,day:d,key:`${d.id}-${i}`}); }));
+  CANDS.forEach((c,i)=>{ if(match(c)) hits.push({s:c,cand:i}); });
+  const wrap=document.createElement('div'); wrap.className='day';
+  const inPlan=hits.filter(h=>h.day&&h.s.kind!=='alt').length;
+  wrap.innerHTML=`<h2><span class="bar" style="background:#1f2a2e"></span>搜尋「${esc(query)}」</h2>
+    <div class="candhead">${hits.length?`行程中 ${inPlan} 筆${hits.length-inPlan?`、備選 ${hits.length-inPlan} 筆`:''}。點一下可在地圖上定位。`:''}</div>`;
+  if(!hits.length) wrap.insertAdjacentHTML('beforeend',`<div class="nohit">沒有排入行程，也不在備選清單裡。<br>可以換個關鍵字試試，例如英文名稱或部分名字。</div>`);
+  hits.forEach(h=>{
+    const s=h.s, row=document.createElement('div'); row.className='stop';
+    const alt = !h.day || s.kind==='alt';
+    const tag = h.day ? `<span class="hit" style="background:${alt?'#7a8a90':h.day.color}">${h.day.id} ${h.day.date.split('（')[0]} (${h.day.date.match(/（(.)/)[1]})${s.time?' '+s.time:''}${alt?' · 備選':''}</span>`
+                      : `<span class="hit" style="background:#7a8a90">備選清單 · ${esc(s.near)}</span>`;
+    const inDesc = !(s.name.toLowerCase().includes(q)||(s.q||'').toLowerCase().includes(q));
+    row.innerHTML=`<div class="num" style="background:${alt?'#7a8a90':h.day.color}">${h.day?labels[h.key]:'備'}</div>
+      <div><div class="n">${markHit(s.name,q)}${s.must?'<span class="must">必去</span>':''}</div>${tag}
+      ${inDesc&&s.desc?`<div class="d">${markHit(s.desc,q)}</div>`:''}</div>`;
+    row.onclick=()=>{
+      if(h.day){ if(current!=='ALL'&&current!==h.day.id){ current='ALL'; applyVisibility(); renderTabs(); } focusStop(h.day,s,h.key); return; }
+      const m=candMarkers[h.cand]; m.addTo(map);
+      document.querySelectorAll('.maplibregl-popup').forEach(p=>p.remove());
+      map.flyTo({center:[s.lng,s.lat],zoom:16,duration:800});
+      setTimeout(()=>{ if(!m.getPopup().isOpen()) m.togglePopup(); },850);
+    };
+    wrap.appendChild(row);
+  });
+  listEl.appendChild(wrap);
+}
 function renderList(){
   listEl.innerHTML='';
+  if(query){ renderSearch(); return; }
   if(altView){ renderCands(); return; }
   DAYS.filter(d=>current==='ALL'||d.id===current).forEach(day=>{
     const wrap=document.createElement('div'); wrap.className='day';
