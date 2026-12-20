@@ -526,7 +526,7 @@ const BUDGET = [
     ['1/2 松發肉骨茶、Mr. Coconut、超市買菜自己煮', S(40)], ['1/3 天天雞飯、Ya Kun 下午茶、Taliwang 椰漿飯晚餐', S(50)],
     ['1/4 園區午餐、超市熟食', S(40)], ['1/5 Ya Kun 早餐、機場', S(25)]]},
   {name:'雜支：eSIM、旅平險、伴手禮（粗估）', twd:2100, note:'粗估；往返桃園機場的停車與機捷費用另計', items:[
-    ['新加坡 eSIM','約 400'], ['往返桃園機場：開車到 A16 橫山站轉乘停車場（青峰段平面停車場），再搭機場捷運','另計'], ['旅行平安險','約 700'], ['伴手禮：斑蘭蛋糕、咖椰醬、TWG 茶','約 1,000']]}
+    ['新加坡 eSIM','約 400'], ['往返桃園機場：自駕＋機捷','另計'], ['旅行平安險','約 700'], ['伴手禮：斑蘭蛋糕、咖椰醬、TWG 茶','約 1,000']]}
 ];
 (function(){
   const tot = BUDGET.reduce((a,b)=>a+b.twd,0);
@@ -832,6 +832,19 @@ function renderSearch(){
   });
   listEl.appendChild(wrap);
 }
+/* 台灣段：只列在清單，不畫在地圖上 */
+function taiwanLeg(){
+  const wrap=document.createElement('div'); wrap.className='day';
+  const tt='<a href="https://www.tymetro.com.tw/tymetro-new/tw/_pages/travel-guide/timetable-search.php" target="_blank" rel="noopener">桃園捷運 乘車指南 票價與時刻表查詢</a>';
+  const opt=(n,name,desc)=>`<div class="stop" style="cursor:default"><div class="num" style="background:#7a8a8f">${n}</div>
+    <div><div class="n">${name}</div><div class="d">${desc}</div></div></div>`;
+  wrap.innerHTML=`<h2><span class="bar" style="background:#7a8a8f"></span>台灣段 12/30（三）晚上</h2>
+    <div class="theme">前往桃園機場第一航廈，搭 12/31 01:50 的 TR873（不畫在地圖上）</div>
+    ${opt('A','自駕＋機捷','開車到 A16 橫山站轉乘停車場（青峰段平面停車場），再搭機場捷運到 A12 機場第一航廈站。<br>末班車：A16 橫山站 → A12 機場第一航廈站 00:11～00:23')}
+    ${opt('B','從台北車站搭機捷','末班車：A1 台北車站 → A12 機場第一航廈站 23:38～00:27')}
+    <div class="stop" style="cursor:default"><div></div><div class="d">班機前 3 小時到機場最保險，不要搭末班車。時刻以官網為準：${tt}</div></div>`;
+  return wrap;
+}
 function renderList(){
   listEl.innerHTML='';
   if(query){ renderSearch(); return; }
@@ -844,6 +857,7 @@ function renderList(){
     });
     listEl.appendChild(seg);
   }
+  if(!brief && (current==='ALL'||current==='D1')) listEl.appendChild(taiwanLeg());
   DAYS.filter(d=>current==='ALL'||d.id===current).forEach(day=>{
     const wrap=document.createElement('div'); wrap.className='day';
     const tk=dayTicket(day);
