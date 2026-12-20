@@ -49,6 +49,9 @@
   .briefbtn{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 9px;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:4px;color:var(--ink)}
   .briefbtn svg{width:14px;height:14px}
   .briefbtn.on{border-color:var(--ink);background:var(--ink);color:#fff}
+  .briefbtn + .briefbtn{margin-left:0}
+  .cand .near{display:inline-block;font-size:11px;color:#5b6a70;background:#eef1f2;border-radius:999px;padding:1px 7px;margin-top:3px}
+  .candhead{font-size:12px;color:var(--muted);margin:4px 0 6px 12px;line-height:1.5}
   /* 摘要模式 */
   .stop.brief{grid-template-columns:22px 52px 1fr;gap:6px;padding:4px 8px;align-items:center}
   .stop.brief .num{width:20px;height:20px;font-size:11px;margin:0}
@@ -293,6 +296,15 @@ const DAYS = [
   ]}
 ];
 
+/* ---------- 備選清單（候補景點、餐廳） ---------- */
+// 行程裡標成「備選」的點會自動列入；這裡放不在行程裡的候補
+const CANDS = [
+  {name:"東海岸公園 East Coast Park", near:"近如切（1/1）", q:"East Coast Park Singapore", url:"https://www.nparks.gov.sg", lat:1.30497, lng:103.92708,
+    desc:"原本排在 1/4，行程對調後排不下先拿掉。海邊步道，可租腳踏車沿海騎、傍晚看海。從加東一帶走地下道過去，或叫 Grab 約 10 分鐘。"},
+  {name:"東海岸潟湖小販中心 East Coast Lagoon Food Village", near:"近如切（1/1）", q:"East Coast Lagoon Food Village", lat:1.30695, lng:103.93494,
+    desc:"原本排在 1/4 的晚餐。海邊的熟食中心，沙嗲、辣椒螃蟹、炒粿條，傍晚最熱鬧。從如切叫 Grab 約 10 分鐘。"}
+];
+
 /* ---------- 路線：解碼、分段 ---------- */
 function decode(str){ // polyline，精度 1e5
   let i=0,lat=0,lng=0; const out=[];
@@ -511,6 +523,15 @@ async function addMRT(){
 
 let current='ALL';
 let brief=false; // 摘要模式：只列景點與餐廳
+let altView=false; // 備選清單
+// 備選清單＝行程中標成備選的點（交通備案除外）＋ CANDS
+function candidates(){
+  const fromDays=[];
+  DAYS.forEach(d=>d.stops.forEach((s,i)=>{ if(s.kind==='alt' && !s.from.startsWith('PROM')) fromDays.push({...s, near:`${d.date.split('（')[0]} 行程備選`, day:d, key:`${d.id}-${i}`}); }));
+  return fromDays.concat(CANDS);
+}
+const candMarkers = CANDS.map(c=>new maplibregl.Marker({element:pinEl('#7a8a90','備',22,'alt')}).setLngLat([c.lng,c.lat])
+  .setPopup(new maplibregl.Popup({offset:12}).setHTML(`<div class="pop-day" style="color:#5b6a70">備選 · ${c.near}</div><div class="pop-name">${c.name}</div><div class="pop-desc">${c.desc}</div>${linksHtml(c)}`)));
 const routeLayers = id => ['rail','walk','grab','alt'].map(t=>`route-${id}-${t}`);
 map.on('load', ()=>{
   DAYS.forEach(day=>{
@@ -525,7 +546,7 @@ map.on('load', ()=>{
     map.addLayer({id:src+'-alt',type:'line',source:src,filter:['==',['get','mode'],'alt'],layout:{'line-join':'round'},
       paint:{'line-color':day.color,'line-width':3,'line-opacity':.6,'line-dasharray':[1.5,1.5]}});
   });
-  applyVisibility();
+  if(altView) show(); else applyVisibility();
   addMRT();
 });
 function applyVisibility(){
@@ -545,17 +566,23 @@ function renderTabs(){
   tabsEl.innerHTML='';
   items.forEach(it=>{
     const b=document.createElement('button');
-    b.className='tab'+(current===it.id?' active':'');
     b.innerHTML=`<span class="dot" style="background:${it.color}"></span>${it.label}`;
-    b.onclick=()=>{current=it.id; show();};
+    b.className='tab'+(current===it.id&&!altView?' active':'');
+    b.onclick=()=>{current=it.id; altView=false; show();};
     tabsEl.appendChild(b);
   });
   const bb=document.createElement('button');
   bb.className='briefbtn'+(brief?' on':''); bb.type='button';
   bb.title=brief?'切回詳細行程':'只看景點與餐廳摘要'; bb.setAttribute('aria-pressed',brief);
   bb.innerHTML=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 3.5h1M5.5 3.5H14M2 8h1M5.5 8H14M2 12.5h1M5.5 12.5H14"/></svg>摘要`;
-  bb.onclick=()=>{brief=!brief; renderTabs(); renderList();};
+  bb.onclick=()=>{brief=!brief; if(brief&&altView){altView=false; show(); return;} renderTabs(); renderList();};
   tabsEl.appendChild(bb);
+  const ab=document.createElement('button');
+  ab.className='briefbtn'+(altView?' on':''); ab.type='button';
+  ab.title=altView?'切回行程':'看候補景點與餐廳'; ab.setAttribute('aria-pressed',altView);
+  ab.innerHTML=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/></svg>備選`;
+  ab.onclick=()=>{altView=!altView; if(altView) brief=false; show();};
+  tabsEl.appendChild(ab);
 }
 function legRow(go, day){
   const row=document.createElement('div'); row.className='leg';
@@ -572,8 +599,31 @@ function focusStop(day,s,key){
     else new maplibregl.Popup({offset:16}).setLngLat([s.lng,s.lat]).setHTML(popupHtml(day,s)).addTo(map);
   },850);
 }
+function renderCands(){
+  const wrap=document.createElement('div'); wrap.className='day';
+  const list=candidates();
+  wrap.innerHTML=`<h2><span class="bar" style="background:#7a8a90"></span>備選清單（${list.length}）</h2>
+    <div class="candhead">候補的景點、店家和餐廳，行程有空檔時可以順路去。點一下可在地圖上定位。</div>`;
+  list.forEach(c=>{
+    const row=document.createElement('div'); row.className='stop cand';
+    row.innerHTML=`<div class="num" style="background:#7a8a90">備</div>
+      <div><div class="n">${c.name.replace(/^備選：/,'')}</div><div class="near">${c.near}</div>
+      <div class="d">${c.desc}</div>${linksHtml(c)}</div>`;
+    row.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>e.stopPropagation()));
+    row.onclick=()=>{
+      if(c.day){ focusStop(c.day,c,c.key); return; }
+      const m=candMarkers[CANDS.indexOf(c)];
+      document.querySelectorAll('.maplibregl-popup').forEach(p=>p.remove());
+      map.flyTo({center:[c.lng,c.lat],zoom:16,duration:800});
+      setTimeout(()=>{ if(!m.getPopup().isOpen()) m.togglePopup(); },850);
+    };
+    wrap.appendChild(row);
+  });
+  listEl.appendChild(wrap);
+}
 function renderList(){
   listEl.innerHTML='';
+  if(altView){ renderCands(); return; }
   DAYS.filter(d=>current==='ALL'||d.id===current).forEach(day=>{
     const wrap=document.createElement('div'); wrap.className='day';
     const tk=dayTicket(day);
@@ -606,6 +656,20 @@ function renderList(){
   });
 }
 function show(){
+  if(altView){
+    // 只顯示備選點：行程路線與景點先收起來
+    DAYS.forEach(day=>{
+      routeLayers(day.id).forEach(id=>{ if(map.getLayer(id)) map.setLayoutProperty(id,'visibility','none'); });
+      dayMarkers[day.id].forEach(m=>m.remove());
+    });
+    const list=candidates(), b=new maplibregl.LngLatBounds();
+    list.forEach(c=>{ b.extend([c.lng,c.lat]); if(c.day) markerIndex[c.key].addTo(map); });
+    candMarkers.forEach(m=>m.addTo(map));
+    b.extend([HOTEL.lng,HOTEL.lat]);
+    map.fitBounds(b,{padding:60,duration:600,maxZoom:14});
+    renderTabs(); renderList(); return;
+  }
+  candMarkers.forEach(m=>m.remove());
   applyVisibility();
   const b=new maplibregl.LngLatBounds();
   DAYS.filter(d=>current==='ALL'||d.id===current).forEach(d=>d.stops.forEach(s=>b.extend([s.lng,s.lat])));
