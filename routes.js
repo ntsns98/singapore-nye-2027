@@ -1,6 +1,9 @@
 // 步行路線：OpenStreetMap 資料，Valhalla 行人路徑規劃（valhalla1.openstreetmap.de）計算後內嵌
 // 格式：[polyline(精度 1e5), 公里, 分鐘, 起點出口, 終點出口]
 const WALK = {
+  "HEART-SS": ["}r~FoodyR`@WCEpU}OfCcBvCaBdAdBZSrBjDfCuATZ`C}APAJJRKz@~D_Aj@", 1.32, 16, "", ""],
+  "SS-CL": ["ia}Fa}dyR~@k@{@_EEBYOS@hAk@OkAmAsD@u@SYu@J_@Vg@_AOHy@qAoAv@t@jA", 0.7, 9, "", ""],
+  "CL-MP": ["ak}FsoeyRu@kAnAw@x@pANIf@~@cAp@~@~AeEfCpAnBPMPZ", 0.57, 7, "", "1"],
   "BAYF-PROM": ["weyFez{xRaCfEPH", 0.14, 2, "E", ""],
   "MBS-BAYF": ["ivyFu}{xRjBgAPYg@]j@eBbAj@x@bAEDj@ZQd@}A{@", 0.39, 5, "", "D"],
   "RWSST-HP": ["kftFaptxRAJqAVSb@A`@U`@", 0.12, 1, "", ""],
