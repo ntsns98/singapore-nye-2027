@@ -141,7 +141,7 @@
     </div>
     <div class="list" id="list"></div>
     <div class="note">
-      地圖線條：<span class="k" style="border-top:4px solid #2e8b57"></span>步行路線　<span class="k" style="border-top:6px solid #fa9e0d"></span>搭地鐵（線路顏色）　<span class="k" style="border-top:3px dashed #8c959b"></span>Grab　<span class="k" style="border-top:3px dashed #2e8b57;opacity:.6"></span>備選<br>
+      地圖線條：<span class="k" style="border-top:4px solid #2e8b57"></span>步行路線　<span class="k" style="border-top:6px solid #fa9e0d"></span>搭地鐵（線路顏色）　<span class="k" style="border-top:5px solid #e0559a"></span>騎車　<span class="k" style="border-top:3px dashed #8c959b"></span>Grab　<span class="k" style="border-top:3px dashed #2e8b57;opacity:.6"></span>備選<br>
       「M」是地鐵上下車站，「S」是聖淘沙捷運站。步行路線與時間用 OpenStreetMap 規劃，實際以現場為準；站數依路線編號推算，搭車時以月台顯示的方向與終點站為準。地鐵資料來自 OpenStreetMap（sgraildata）。點景點可在地圖上定位；「地圖」連到 Google 地圖導航，「官網」連到官方網站。
     </div>
   </aside>
@@ -149,7 +149,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="routes.js?v=8"></script>
+<script src="routes.js?v=9"></script>
 <script>
 const RATE = 25.5; // 1 SGD ≈ NT$25.5
 const T = n => Math.round(n).toLocaleString();
@@ -229,7 +229,7 @@ const DAYS = [
     st('SER',"01:05",'下車',"走回飯店。", walk('SER-H')),
     H("01:15","回 布魯姆公寓式酒店 Bloom apart-hotel 入住","行李早上已寄放，回來再辦入住。")
   ]},
-  {id:"D2", date:"1/1（五，元旦）", theme:"如切小店、娘惹博物館、東海岸騎車、潟湖沙爹", color:"#2e8b57", stops:[
+  {id:"D2", date:"1/1（五，元旦）", theme:"如切小店、娘惹博物館、東海岸騎 Anywheel、潟湖沙爹", color:"#2e8b57", stops:[
     H("09:15","布魯姆公寓式酒店 Bloom apart-hotel 出發","跨年晚睡，早上慢慢出門。", walk('H-SER')),
     st('SER',"09:25",'上車',"往如切。", mrt('CC','往 Paya Lebar 方向（下一站 Bartley）',4,'巴耶利峇站 Paya Lebar',['CC:Serangoon>Paya Lebar'],8)),
     st('PL',"09:35",'下車',"出站後沿如切路往南走。", walk('PL-BINGO')),
@@ -243,9 +243,11 @@ const DAYS = [
     {time:"12:35", name:"Heartware Store and Gallery", url:"https://www.instagram.com/heartware.store/", q:"Heartware Store and Gallery 350B Joo Chiat Road", map:"https://maps.app.goo.gl/geWxUr45DUfHgTWQ7", lat:1.30875, lng:103.90274,
       desc:"可愛搞怪的文藝店＋小藝廊，可買記事本、貼紙，也可拍照，免費入場。在 350B Joo Chiat Rd 樓上。平日 10:30–18:00、週末 12:00–20:00，元旦可能照週末時間。", go:walk('HEART-SS')},
     {time:"13:15", name:"Shake Shack Parkway Parade 午餐", url:"https://www.shakeshack.com.sg/", q:"Shake Shack Parkway Parade Singapore", map:"https://maps.app.goo.gl/XQrSG4qyUHWtYnBL6", lat:1.30106, lng:103.90528,
-      desc:"Parkway Parade 購物中心裡的 Shake Shack，漢堡、薯條、奶昔。", go:walk('SS-CL')},
-    {time:"14:15", name:"東海岸公園 East Coast Park 騎腳踏車", url:"https://www.nparks.gov.sg", q:"Coastline Leisure 80 Marine Parade Central", lat:1.30231, lng:103.90783,
-      desc:"(AI)租車建議：Coastline Leisure（80 Marine Parade Central #01-778），約 9:00–20:00，一般腳踏車約 S$10 起／小時。牽車走地下道到東海岸公園 C 區，沿海邊自行車道往東騎到 Marine Cove、東海岸潟湖一帶再折返，騎到傍晚看海，約 16:30 還車。", go:grab('從租車店叫車到東海岸潟湖小販中心約 10 分鐘。')},
+      desc:"Parkway Parade 購物中心裡的 Shake Shack，漢堡、薯條、奶昔。吃完在附近用 Anywheel App 找最近的停車格借車（停車格位置以 App 地圖為準）。",
+      go:{m:'bike', k:'SS-MC', note:'從 Parkway Parade 經地下道進東海岸公園，到 Marine Cove 一帶。'}},
+    {time:"14:30", name:"東海岸公園 East Coast Park 騎 Anywheel 共享單車", url:"https://www.nparks.gov.sg", q:"Marine Cove East Coast Park", lat:1.3018, lng:103.91282,
+      desc:"沿海邊自行車道往東騎，邊騎邊停下來看海、拍照，慢慢騎到東海岸潟湖。Anywheel 每 30 分鐘 S$1 起；騎完一定要停進 App 上標「P」的停車格、鎖車並掃停車格的 QR code，在 App 確認行程結束，不然會被罰款。3 人各自用自己的帳號借一台。",
+      go:{m:'bike', k:'MC-LAG', note:'在東海岸潟湖附近的停車格還車。'}},
     {time:"17:00", name:"(AI)東海岸潟湖小販中心 East Coast Lagoon Food Village 晚餐：沙爹", q:"East Coast Lagoon Food Village", lat:1.30695, lng:103.93494,
       desc:"海邊的熟食中心，沙爹（沙嗲）、炒粿條、辣椒螃蟹，傍晚最熱鬧。熟食中心通常也有甘蔗汁攤。營業時間出發前再確認。", go:grab('叫車回飯店約 20 分鐘。')},
     H("19:00","回 布魯姆公寓式酒店 Bloom apart-hotel",""),
@@ -374,6 +376,7 @@ function legHtml(go, day){
     return `<span class="mode" style="background:${L.c}">${go.m==='sx'?'捷運':'地鐵'}</span>${L.zh} ${go.dir}，坐 ${go.n} 站到${go.to}${go.min?`，約 ${go.min} 分鐘`:''}`;
   }
   if(go.m==='grab') return `<span class="mode" style="background:#6b7a80">Grab</span>${go.txt}`;
+  if(go.m==='bike'){ const w=WALK[go.k]; return `<span class="mode" style="background:#e0559a">騎車</span>約 ${w[2]} 分鐘（${w[1]} 公里，用騎的最短時間，沿途可慢慢騎）${go.note?'。'+go.note:''}`; }
   return '';
 }
 // 每天的路線圖徵；同時決定車站圖釘顏色
@@ -387,6 +390,7 @@ DAYS.forEach(day=>{
     else if(go.m==='mrt') feats.push({type:'Feature',properties:{mode:'rail',color:LINE[go.line].c},geometry:{type:'LineString',coordinates:[].concat(...go.segs.map(k=>decode(RAIL[k])))}});
     else if(go.m==='sx') feats.push({type:'Feature',properties:{mode:'rail',color:LINE.SX.c},geometry:{type:'LineString',coordinates:[a,b]}});
     else if(go.m==='grab') feats.push({type:'Feature',properties:{mode:'grab'},geometry:{type:'LineString',coordinates:[a,b]}});
+    else if(go.m==='bike') feats.push({type:'Feature',properties:{mode:'bike'},geometry:{type:'LineString',coordinates:decode(WALK[go.k][0])}});
     // 車站圖釘：上車／轉乘用要搭的線色，下車用剛搭的線色
     if(s.kind==='st' && (go.m==='mrt'||go.m==='sx')) s.pin = LINE[go.line].c;
     if(nx.kind==='st' && !nx.pin && (go.m==='mrt'||go.m==='sx')) nx.pin = LINE[go.line].c;
@@ -415,8 +419,8 @@ const BUDGET = [
     ['12/31 吉卜力工作室物語（尖峰價）', S(55)], ['1/1 娘惹文化博物館（含導覽茶點方案）', S(38)], ['1/2 國家美術館', S(20)],
     ['1/2 Nowhere Baths 湯屋 2 小時（週末票）', S(65)], ['1/3 天際線斜坡滑車（2 趟）', S(30)],
     ['1/3 哈利波特：魔法幻境（起價）', S(59)], ['1/4 環球影城（平日價）', S(83)]]},
-  {name:'當地交通（S$98）', twd:Math.round(98*RATE), note:'估算', items:[
-    ['地鐵、聖淘沙捷運，每天約 S$8 × 6 天', S(48)], ['機場來回 Grab 6 人座（3 人分攤）', S(25)], ['1/1 東海岸公園租腳踏車約 1.5 小時', S(15)], ['1/1 Grab 到潟湖、回飯店（3 人分攤）', S(10)]]},
+  {name:'當地交通（S$84）', twd:Math.round(84*RATE), note:'估算', items:[
+    ['地鐵、聖淘沙捷運，每天約 S$8 × 6 天', S(48)], ['機場來回 Grab 6 人座（3 人分攤）', S(25)], ['1/1 Anywheel 共享單車約 2.5 小時（每 30 分鐘 S$1 起）', S(5)], ['1/1 潟湖回飯店 Grab（3 人分攤）', S(6)]]},
   {name:'餐飲 6 天（S$280）', twd:Math.round(280*RATE), note:'熟食中心為主，估算', items:[
     ['12/31 振美珍早餐、Alani 早午餐、Zam Zam、一家人甜品、晚餐', S(55)], ['1/1 BINGO、MIURA、Shake Shack、潟湖沙爹', S(40)],
     ['1/2 松發肉骨茶、Mr. Coconut、登普西晚餐', S(55)], ['1/3 午餐、Ya Kun 下午茶、高島屋晚餐', S(50)],
@@ -576,7 +580,7 @@ function candidates(){
 }
 const candMarkers = CANDS.map(c=>new maplibregl.Marker({element:pinEl('#7a8a90','備',22,'alt')}).setLngLat([c.lng,c.lat])
   .setPopup(new maplibregl.Popup({offset:12}).setHTML(`<div class="pop-day" style="color:#5b6a70">備選 · ${c.near}</div><div class="pop-name">${c.name}</div><div class="pop-desc">${c.desc}</div>${linksHtml(c)}`)));
-const routeLayers = id => ['rail','walk','grab','alt'].map(t=>`route-${id}-${t}`);
+const routeLayers = id => ['rail','walk','bike','grab','alt'].map(t=>`route-${id}-${t}`);
 map.on('load', ()=>{
   DAYS.forEach(day=>{
     const src='route-'+day.id;
@@ -585,6 +589,8 @@ map.on('load', ()=>{
       paint:{'line-color':['get','color'],'line-width':6,'line-opacity':.9}});
     map.addLayer({id:src+'-walk',type:'line',source:src,filter:['==',['get','mode'],'walk'],layout:{'line-join':'round','line-cap':'round'},
       paint:{'line-color':day.color,'line-width':4,'line-opacity':.95}});
+    map.addLayer({id:src+'-bike',type:'line',source:src,filter:['==',['get','mode'],'bike'],layout:{'line-join':'round','line-cap':'round'},
+      paint:{'line-color':'#e0559a','line-width':5,'line-opacity':.9}});
     map.addLayer({id:src+'-grab',type:'line',source:src,filter:['==',['get','mode'],'grab'],layout:{'line-join':'round'},
       paint:{'line-color':'#8c959b','line-width':3,'line-dasharray':[2,2]}});
     map.addLayer({id:src+'-alt',type:'line',source:src,filter:['==',['get','mode'],'alt'],layout:{'line-join':'round'},
@@ -630,7 +636,7 @@ function renderTabs(){
 }
 function legRow(go, day){
   const row=document.createElement('div'); row.className='leg';
-  const c = (go.m==='mrt'||go.m==='sx') ? LINE[go.line].c : go.m==='grab' ? '#8c959b' : day.color;
+  const c = (go.m==='mrt'||go.m==='sx') ? LINE[go.line].c : go.m==='grab' ? '#8c959b' : go.m==='bike' ? '#e0559a' : day.color;
   row.innerHTML=`<div class="rail${go.m==='walk'?' walk':''}" style="border-color:${c}"></div><div class="txt">${legHtml(go,day)}</div>`;
   return row;
 }
