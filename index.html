@@ -198,14 +198,12 @@ const DAYS = [
   {id:"D1", date:"12/31（四）", theme:"清晨抵達、Alani 早午餐、吉卜力展、哈芝巷一帶、濱海灣跨年", color:"#d1495b", stops:[
     {time:"06:30", name:"樟宜機場 Changi Airport T1", q:"Changi Airport Terminal 1", url:"https://www.changiairport.com", lat:1.3612, lng:103.9900, desc:"酷航 TR873 01:50 桃園起飛，06:30 抵達。",
       go:grab('約 25 分鐘。入境後到 T1 抵達大廳的 Grab 上車處叫車，3 人加行李可叫 6 人座車型。')},
-    H("08:00","布魯姆公寓式酒店 Bloom apart-hotel 寄放行李","先寄放行李，走到實龍崗站旁的 NEX 商場吃早餐。", walk('H-SER')),
-    {time:"08:30", name:"(AI)振美珍 Chin Mee Chin（NEX）早餐：椰漿飯、咖椰吐司", url:"https://www.chinmeechin.sg", q:"Chin Mee Chin Confectionery NEX Serangoon", lat:1.3506, lng:103.8722,
-      desc:"NEX #B2-60/61，每天 8:00–21:30。1925 年加東老字號的分店，咖椰吐司、南洋咖啡，NEX 店還有椰漿飯等限定餐點。10:30 還要吃 Alani，這餐點輕一點。", go:{m:'walk', txt:'NEX 商場地下樓層直接連通實龍崗站，約 3 分鐘。'}},
+    H("08:00","布魯姆公寓式酒店 Bloom apart-hotel 寄放行李","先寄放行李，稍作休息，09:40 出門。早餐直接在 10:30 的 Alani 吃。", walk('H-SER')),
     st('SER',"09:50",'上車',"往直落亞逸。", mrt('NE','往 HarbourFront 方向',8,'牛車水站 Chinatown',['NE:Serangoon>Chinatown'],20)),
     st('CT',"10:10",'轉乘',"轉濱海市區線（藍）。", mrt('DT','往 Bukit Panjang 方向',1,'直落亞逸站 Telok Ayer',['DT:Chinatown>Telok Ayer'],2)),
     st('TA',"10:20",'下車',"", walk('TA-AL')),
     {time:"10:30", name:"Alani（KADA 頂樓）早午餐", url:"https://thepotatoheroes.com", q:"Alani 5 Kadayanallur Street Singapore", map:"https://maps.app.goo.gl/gKGMwW5ZtYSNQLeX8", lat:1.28052, lng:103.845203,
-      desc:"5 Kadayanallur St, KADA 4 樓頂樓的希臘／地中海烘焙咖啡廳，酸種麵包、起司派、開心果肉桂捲。營業：週三至週五 10:30–15:00、週六 9:00–16:00、週日 9:00–15:30，週一、二公休。開門就進去，頂樓座位早上比較涼、人也少。旁邊就是 Maxwell 熟食中心。", go:walk('AL-TA')},
+      desc:"今天的第一餐。5 Kadayanallur St, KADA 4 樓頂樓的希臘／地中海烘焙咖啡廳，酸種麵包、起司派、開心果肉桂捲。營業：週三至週五 10:30–15:00、週六 9:00–16:00、週日 9:00–15:30，週一、二公休。開門就進去，頂樓座位早上比較涼、人也少。旁邊就是 Maxwell 熟食中心。", go:walk('AL-TA')},
     st('TA',"11:40",'上車',"往濱海灣花園。", mrt('DT','往 Bukit Panjang 方向',2,'海灣舫站 Bayfront',['DT:Telok Ayer>Bayfront'],4)),
     st('BAYF',"11:45",'下車',"出站後跟著 Gardens by the Bay 指標走。", walk('BAYF-GHIBLI')),
     {time:"12:00", name:"吉卜力工作室物語 The Story of Studio Ghibli", must:true, q:"The Story of Studio Ghibli Gardens by the Bay West Lawn", url:"https://www.gardensbythebay.com.sg", cost:55, lat:1.2838, lng:103.8612,
@@ -232,7 +230,7 @@ const DAYS = [
   {id:"D2", date:"1/1（五，元旦）", theme:"如切小店、娘惹博物館、東海岸騎 Anywheel、潟湖沙爹", color:"#2e8b57", stops:[
     H("09:15","布魯姆公寓式酒店 Bloom apart-hotel 出發","跨年晚睡，早上慢慢出門。", walk('H-SER')),
     st('SER',"09:25",'上車',"往如切。", mrt('CC','往 Paya Lebar 方向（下一站 Bartley）',4,'巴耶利峇站 Paya Lebar',['CC:Serangoon>Paya Lebar'],8)),
-    st('PL',"09:35",'下車',"出站後沿如切路往南走。", walk('PL-BINGO')),
+    st('PL',"09:35",'下車',"出站後沿如切路往南走。", {m:'walk', k:'PL-BINGO', bikeOk:'約 1.2 公里，可在巴耶利峇站附近借車，騎到 174BINGO 附近的停車格還車（停車格以 App 為準）。'}),
     {time:"10:00", name:"174BINGO", url:"https://www.instagram.com/174bingo/", q:"174BINGO 174 Joo Chiat Road Singapore", map:"https://maps.app.goo.gl/x3XQsv183BDDNBjBA", lat:1.31277, lng:103.89989,
       desc:"推蘋果派，氣氛很好但通常人很多、要排隊，熱門品項會賣完。週三至週日 8:30 開門（週一、二公休）。元旦有沒有開請先看 IG @174bingo。", go:walk('BINGO-KS')},
     {time:"10:45", name:"(AI)龔勝路彩色排屋 Koon Seng Road", q:"Koon Seng Road Shophouses", lat:1.3112, lng:103.9033, desc:"粉嫩色系的土生華人排屋，拍照必去。", go:walk('KS-PM')},
@@ -241,7 +239,7 @@ const DAYS = [
     {time:"12:05", name:"MIURA 抹茶", url:"https://www.instagram.com/miura.sg/", q:"MIURA 316 Joo Chiat Road Singapore", map:"https://maps.app.goo.gl/geBB72RAnxTmVeAd8", lat:1.30935, lng:103.90221,
       desc:"藏在服飾店 In Good Company（316 Joo Chiat Rd）裡的日式茶攤。抹茶、烏龍茶冷泡、和菓子。週二至週日 11:00–19:00，以外帶為主，有小露台座位。", go:walk('MIURA-HEART')},
     {time:"12:35", name:"Heartware Store and Gallery", url:"https://www.instagram.com/heartware.store/", q:"Heartware Store and Gallery 350B Joo Chiat Road", map:"https://maps.app.goo.gl/geWxUr45DUfHgTWQ7", lat:1.30875, lng:103.90274,
-      desc:"可愛搞怪的文藝店＋小藝廊，可買記事本、貼紙，也可拍照，免費入場。在 350B Joo Chiat Rd 樓上。平日 10:30–18:00、週末 12:00–20:00，元旦可能照週末時間。", go:walk('HEART-SS')},
+      desc:"可愛搞怪的文藝店＋小藝廊，可買記事本、貼紙，也可拍照，免費入場。在 350B Joo Chiat Rd 樓上。平日 10:30–18:00、週末 12:00–20:00，元旦可能照週末時間。", go:{m:'walk', k:'HEART-SS', bikeOk:'約 1.3 公里，可以從這裡就借車，騎到 Parkway Parade 附近的停車格還車；吃完 Shake Shack 再借一次騎東海岸。'}},
     {time:"13:15", name:"Shake Shack Parkway Parade 午餐", url:"https://www.shakeshack.com.sg/", q:"Shake Shack Parkway Parade Singapore", map:"https://maps.app.goo.gl/XQrSG4qyUHWtYnBL6", lat:1.30106, lng:103.90528,
       desc:"Parkway Parade 購物中心裡的 Shake Shack，漢堡、薯條、奶昔。吃完在附近用 Anywheel App 找最近的停車格借車（停車格位置以 App 地圖為準）。",
       go:{m:'bike', k:'SS-MC', note:'從 Parkway Parade 經地下道進東海岸公園，到 Marine Cove 一帶。'}},
@@ -279,7 +277,7 @@ const DAYS = [
     st('SER',"20:30",'下車',"走回飯店。", walk('SER-H')),
     H("20:45","回 布魯姆公寓式酒店 Bloom apart-hotel","")
   ]},
-  {id:"D4", date:"1/3（日）", theme:"斜坡滑車、哈利波特、New Bahru、Ya Kun、烏節路", color:"#e08a1e", stops:[
+  {id:"D4", date:"1/3（日）", theme:"斜坡滑車、哈利波特、New Bahru、Ya Kun、烏節路、Taliwang 椰漿飯", color:"#e08a1e", stops:[
     H("09:00","布魯姆公寓式酒店 Bloom apart-hotel 出發","", walk('H-SER')),
     st('SER',"09:10",'上車',"", mrt('NE','往 HarbourFront 方向',10,'港灣站 HarbourFront',['NE:Serangoon>HarbourFront'],25)),
     st('HBF',"09:35",'下車',"走進怡豐城上 3 樓。", walk('HBF-VSTA')),
@@ -302,11 +300,13 @@ const DAYS = [
     {time:"17:45", name:"亞坤咖椰吐司 Ya Kun Kaya Toast（ION Orchard）下午茶", q:"Ya Kun Kaya Toast ION Orchard", url:"https://ionorchard.com/en/dine/ya-kun-kaya-toast.html", lat:1.3040, lng:103.8318,
       desc:"ION Orchard #B4-49，每天 07:30–22:00。逛 New Bahru 後來份咖椰吐司配咖啡，再去高島屋。(AI)可以在這裡買罐裝咖椰醬當伴手禮：咖椰醬算膏狀物，超過 100ml 不能帶上飛機，要放托運行李（1/5 早上就要托運）。", go:walk('OR-EM')},
     {time:"18:20", name:"The Editor's Market（高島屋 B1）", q:"The Editor's Market Takashimaya Ngee Ann City", map:"https://maps.app.goo.gl/WrikmUPaLM2Wq6JZ8", lat:1.30302, lng:103.83433,
-      desc:"小紅書推薦的本地女裝品牌旗艦店，在高島屋購物中心 B1，店裡還有咖啡廳 Found。高島屋 10:00–21:30。(AI)晚餐可在 B2 美食街吃。",
-      go:{m:'walk', k:'EM-DG', note:'沿烏節路往東散步到多美歌站，經過 313@somerset、Plaza Singapura，聖誕燈飾通常到元旦後才撤。'}},
-    st('DG',"20:45",'上車',"", mrt('NE','往 Punggol 方向',6,'實龍崗站 Serangoon',['NE:Dhoby Ghaut>Serangoon'],15)),
-    st('SER',"21:05",'下車',"", walk('SER-H')),
-    H("21:15","回 布魯姆公寓式酒店 Bloom apart-hotel","")
+      desc:"小紅書推薦的本地女裝品牌旗艦店，在高島屋購物中心 B1，店裡還有咖啡廳 Found。高島屋 10:00–21:30。",
+      go:{m:'walk', k:'EM-DG', note:'沿烏節路往東散步，經過 313@somerset，走到多美歌站旁的 Plaza Singapura，聖誕燈飾通常到元旦後才撤。'}},
+    {time:"19:30", name:"Nasi Lemak Ayam Taliwang（Plaza Singapura）晚餐：椰漿飯", url:"https://www.taliwang.sg", q:"Nasi Lemak Ayam Taliwang Plaza Singapura", lat:1.30081, lng:103.84507,
+      desc:"68 Orchard Road, Plaza Singapura 6 樓 Kopitiam 美食廣場（#06-15/16/17）。2021 年起入選米其林指南的印尼風椰漿飯，招牌是 Taliwang 烤雞腿配三種辣椒醬。營業約 9:00–21:30，晚餐別太晚到。", go:{m:'walk', txt:'Plaza Singapura 地下直通多美歌站，約 3 分鐘。'}},
+    st('DG',"20:30",'上車',"", mrt('NE','往 Punggol 方向',6,'實龍崗站 Serangoon',['NE:Dhoby Ghaut>Serangoon'],15)),
+    st('SER',"20:50",'下車',"", walk('SER-H')),
+    H("21:05","回 布魯姆公寓式酒店 Bloom apart-hotel","")
   ]},
   {id:"D5", date:"1/4（一）", theme:"環球影城、聖淘沙", color:"#8a5cc2", stops:[
     H("08:30","布魯姆公寓式酒店 Bloom apart-hotel 出發","", walk('H-SER')),
@@ -342,6 +342,8 @@ const DAYS = [
 const CANDS = [
   {name:"(AI)西樂索海灘 Siloso Beach", url:"https://www.sentosa.com.sg", near:"聖淘沙（1/3、1/4）", q:"Siloso Beach Sentosa", lat:1.25437, lng:103.81333,
     desc:"原本排在環球影城（現在是 1/4）之後。沿海灘散步看夕陽（日落約 19:10），海灘一帶有餐廳可吃晚餐。從名勝世界站搭聖淘沙捷運 2 站到海灘站（Beach），再走約 13 分鐘；1/3 的斜坡滑車也在附近。"},
+  {name:"(AI)振美珍 Chin Mee Chin（NEX）：椰漿飯、咖椰吐司", near:"實龍崗站 NEX（飯店旁）", url:"https://www.chinmeechin.sg", q:"Chin Mee Chin Confectionery NEX Serangoon", lat:1.3506, lng:103.8722,
+    desc:"NEX #B2-60/61，每天 8:00–21:30。1925 年加東老字號的分店，咖椰吐司、南洋咖啡，NEX 店還有椰漿飯等限定餐點。就在飯店旁的實龍崗站，哪天早上或晚上都能順路去。"},
   {name:"(AI)328 加東叻沙 328 Katong Laksa", near:"如切（1/1）", q:"328 Katong Laksa East Coast Road", lat:1.30736, lng:103.90735,
     desc:"原本是 1/1 的午餐，改吃 Shake Shack 後列為備案。加東叻沙名店，在 East Coast Road 上，從 Heartware 走過去約 8 分鐘，附近也有很多娘惹糕點、伴手禮店。"},
   {name:"Mr. Coconut（Guoco Tower）", url:"https://mrcoconut.sg", near:"丹戎巴葛", q:"Mr Coconut Guoco Tower", lat:1.2765, lng:103.8456,
@@ -369,6 +371,7 @@ function legHtml(go, day){
       if(w[3]) t+=`，從 ${exitName(w[3])}出站`; if(w[4]) t+=`，從 ${exitName(w[4])}進站`; }
     else t=go.txt;
     if(go.note) t+=`。${go.note}`;
+    if(go.bikeOk) t+=`<br><span class="mode" style="background:#e0559a">可騎 Anywheel</span>${go.bikeOk}`;
     return `<span class="mode" style="background:${day.color}">步行</span>${t}`;
   }
   if(go.m==='mrt'||go.m==='sx'){
@@ -421,9 +424,9 @@ const BUDGET = [
     ['1/3 哈利波特：魔法幻境（起價）', S(59)], ['1/4 環球影城（平日價）', S(83)]]},
   {name:'當地交通（S$84）', twd:Math.round(84*RATE), note:'估算', items:[
     ['地鐵、聖淘沙捷運，每天約 S$8 × 6 天', S(48)], ['機場來回 Grab 6 人座（3 人分攤）', S(25)], ['1/1 Anywheel 共享單車約 2.5 小時（每 30 分鐘 S$1 起）', S(5)], ['1/1 潟湖回飯店 Grab（3 人分攤）', S(6)]]},
-  {name:'餐飲 6 天（S$280）', twd:Math.round(280*RATE), note:'熟食中心為主，估算', items:[
-    ['12/31 振美珍早餐、Alani 早午餐、Zam Zam、一家人甜品、晚餐', S(55)], ['1/1 BINGO、MIURA、Shake Shack、潟湖沙爹', S(40)],
-    ['1/2 松發肉骨茶、Mr. Coconut、登普西晚餐', S(55)], ['1/3 午餐、Ya Kun 下午茶、高島屋晚餐', S(50)],
+  {name:'餐飲 6 天（S$275）', twd:Math.round(275*RATE), note:'熟食中心為主，估算', items:[
+    ['12/31 Alani 早午餐、Zam Zam、一家人甜品、晚餐', S(50)], ['1/1 BINGO、MIURA、Shake Shack、潟湖沙爹', S(40)],
+    ['1/2 松發肉骨茶、Mr. Coconut、登普西晚餐', S(55)], ['1/3 午餐、Ya Kun 下午茶、Taliwang 椰漿飯晚餐', S(50)],
     ['1/4 園區午餐、晚餐', S(55)], ['1/5 Ya Kun 早餐、機場', S(25)]]},
   {name:'雜支：eSIM、接送、旅平險、伴手禮（粗估）', twd:3400, note:'粗估', items:[
     ['新加坡 eSIM','約 400'], ['台北機場接送（3 人分攤）','約 1,300'], ['旅行平安險','約 700'], ['伴手禮：斑蘭蛋糕、咖椰醬、TWG 茶','約 1,000']]}
