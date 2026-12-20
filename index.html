@@ -136,7 +136,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="routes.js?v=3"></script>
+<script src="routes.js?v=4"></script>
 <script>
 const RATE = 25.5; // 1 SGD ≈ NT$25.5
 const T = n => Math.round(n).toLocaleString();
@@ -160,6 +160,7 @@ const STN = {
   DG:['多美歌站','Dhoby Ghaut','NS24/NE6/CC1',1.29879,103.84502], CH:['政府大廈站','City Hall','NS25/EW13',1.29321,103.85183],
   BUG:['武吉士站','Bugis','EW12/DT14',1.30053,103.85609], LI:['小印度站','Little India','NE7/DT12',1.30657,103.8493],
   VC:['怡豐城站','VivoCity','聖淘沙捷運',1.2649,103.8223], RW:['名勝世界站','Resorts World','聖淘沙捷運',1.25554,103.82096],
+  BGS:['植物園站','Botanic Gardens','CC19/DT9',1.32256,103.81575],
   IMB:['英比奧站','Imbiah','聖淘沙捷運',1.25405,103.81785], BCH:['海灘站','Beach','聖淘沙捷運',1.2512,103.8183]
 };
 const SENTOSA = ['VC','RW','IMB','BCH'];
@@ -204,7 +205,7 @@ const DAYS = [
     st('SER',"01:05",'下車',"走回飯店。", walk('SER-H')),
     H("01:15","回 布魯姆公寓式酒店 入住","行李早上已寄放，回來再辦入住。")
   ]},
-  {id:"D2", date:"1/1（五，元旦）", theme:"如切小店、東海岸騎車、植物園、Nowhere Baths 泡湯", color:"#2e8b57", stops:[
+  {id:"D2", date:"1/1（五，元旦）", theme:"如切小店、東海岸騎車、Nowhere Baths 泡湯", color:"#2e8b57", stops:[
     H("09:15","布魯姆公寓式酒店 出發","跨年晚睡，早上慢慢出門。", walk('H-SER')),
     st('SER',"09:25",'上車',"往如切。", mrt('CC','往 Paya Lebar 方向（下一站 Bartley）',4,'巴耶利峇站 Paya Lebar',['CC:Serangoon>Paya Lebar'],8)),
     st('PL',"09:35",'下車',"出站後沿如切路往南走。", walk('PL-BINGO')),
@@ -220,18 +221,14 @@ const DAYS = [
     {time:"13:30", name:"東海岸公園 騎腳踏車", q:"Coastline Leisure 80 Marine Parade Central", lat:1.30231, lng:103.90783,
       desc:"(AI)租車建議：Coastline Leisure（80 Marine Parade Central #01-778），約 9:00–20:00，一般腳踏車約 S$10 起／小時。牽車走地下道到東海岸公園 C 區，沿海邊自行車道往東騎到 Marine Cove、東海岸潟湖一帶再折返，來回約 1.5 小時，還車後走到馬林百列站。", go:walk('CL-MP')},
     st('MP',"15:15",'上車',"往植物園。", mrt('TE','往 Woodlands North 方向',13,'納比雅站 Napier',['TE:Marine Parade>Napier'],30)),
-    st('NAP',"15:45",'下車',"出站就在植物園東陵門（Tanglin Gate）附近。", walk('NAP-BG')),
-    {time:"16:00", name:"新加坡植物園（東陵門入園）", q:"Singapore Botanic Gardens Tanglin Gate", url:"https://www.nparks.gov.sg/sbg", lat:1.30595, lng:103.81565,
-      desc:"UNESCO 世界遺產，免費入園，每天 5:00–24:00。從東陵門往北逛天鵝湖、音樂台、大草坪。", go:walk('BG-NOG')},
-    {time:"16:45", name:"(AI)國家胡姬花園 National Orchid Garden", q:"National Orchid Garden Singapore", url:"https://www.nparks.gov.sg/sbg", lat:1.31163, lng:103.81478,
-      desc:"植物園裡唯一要買票的區域，8:30–19:00（18:00 最後入場），現場售票。不想付費可以跳過。", go:walk('NOG-NWB')},
-    {time:"17:45", name:"Nowhere Baths 湯屋", must:true, cost:55, q:"Nowhere Baths 14A Dempsey Road Singapore", map:"https://maps.app.goo.gl/LL25fW8DBeoZbLwk6", lat:1.30548, lng:103.80963,
-      desc:"登普西山上的現代湯屋，熱池、冷池、桑拿、蒸氣室，一次 2 小時，含毛巾和淋浴。不分男女、要穿泳衣（記得帶），須先上官網預約時段。走了一整天正好泡湯放鬆。週一只開放女性。", go:walk('NWB-DEMP')},
-    {time:"20:00", name:"(AI)登普西山 Dempsey Hill 晚餐", q:"Dempsey Hill Singapore", lat:1.3041, lng:103.8098, desc:"湯屋附近餐廳、酒吧很多，泡完就近吃。", go:walk('DEMP-NAP')},
-    st('NAP',"21:15",'上車',"回飯店要轉一次車；累了也可以直接叫 Grab，約 25 分鐘。", mrt('TE','往 Woodlands North 方向',2,'加利谷站 Caldecott',['TE:Napier>Caldecott'],6)),
-    st('CAL',"21:25",'轉乘',"轉環線（橘）。", mrt('CC','往 Marymount 方向（下一站 Marymount）',4,'實龍崗站 Serangoon',['CC:Caldecott>Serangoon'],10)),
-    st('SER',"21:45",'下車',"走回飯店。", walk('SER-H')),
-    H("22:00","回 布魯姆公寓式酒店",""),
+    st('NAP',"15:45",'下車',"往湯屋。", walk('NAP-NWB')),
+    {time:"16:15", name:"Nowhere Baths 湯屋", must:true, cost:55, q:"Nowhere Baths 14A Dempsey Road Singapore", map:"https://maps.app.goo.gl/LL25fW8DBeoZbLwk6", lat:1.30548, lng:103.80963,
+      desc:"登普西山上的現代湯屋，熱池、冷池、桑拿、蒸氣室，一次 2 小時，含毛巾和淋浴。不分男女、要穿泳衣（記得帶），須先上官網預約時段。騎完腳踏車正好泡湯放鬆。週一只開放女性，所以排在 1/1。", go:walk('NWB-DEMP')},
+    {time:"18:30", name:"(AI)登普西山 Dempsey Hill 晚餐", q:"Dempsey Hill Singapore", lat:1.3041, lng:103.8098, desc:"湯屋附近餐廳、酒吧很多，泡完就近吃。", go:walk('DEMP-NAP')},
+    st('NAP',"20:00",'上車',"回飯店要轉一次車；累了也可以直接叫 Grab，約 25 分鐘。", mrt('TE','往 Woodlands North 方向',2,'加利谷站 Caldecott',['TE:Napier>Caldecott'],6)),
+    st('CAL',"20:10",'轉乘',"轉環線（橘）。", mrt('CC','往 Marymount 方向（下一站 Marymount）',4,'實龍崗站 Serangoon',['CC:Caldecott>Serangoon'],10)),
+    st('SER',"20:30",'下車',"走回飯店。", walk('SER-H')),
+    H("20:45","回 布魯姆公寓式酒店",""),
     {kind:'alt', from:'TS-OD', time:"", name:"備選：Open Door Store", q:"Open Door Store 80 Playfair Road Singapore", map:"https://maps.app.goo.gl/bEVmKcSa1Q7wwkZA8", lat:1.33679, lng:103.88577,
       desc:"本地設計師品牌選物店，在大成站 Tai Seng（CC11）A 出口步行約 6 分鐘的 Kapo Factory Building。就在實龍崗往巴耶利峇的環線上（離飯店 2 站），但大約 11:00 才開門，跟早上的行程對不上。哪天有空檔再順路去。"}
   ]},
@@ -276,16 +273,22 @@ const DAYS = [
     st('SER',"21:05",'下車',"", walk('SER-H')),
     H("21:15","回 布魯姆公寓式酒店","")
   ]},
-  {id:"D5", date:"1/4（一）", theme:"國家美術館（下午空檔）", color:"#8a5cc2", stops:[
+  {id:"D5", date:"1/4（一）", theme:"國家美術館、新加坡植物園", color:"#8a5cc2", stops:[
     H("09:15","布魯姆公寓式酒店 出發","", walk('H-SER')),
     st('SER',"09:25",'上車',"", mrt('NE','往 HarbourFront 方向',6,'多美歌站 Dhoby Ghaut',['NE:Serangoon>Dhoby Ghaut'],15)),
     st('DG',"09:40",'轉乘',"轉南北線（紅）。", mrt('NS','往 Marina South Pier 方向',1,'政府大廈站 City Hall',['NS:Dhoby Ghaut>City Hall'],3)),
     st('CH',"09:45",'下車',"", walk('CH-NGS')),
-    {time:"10:00", name:"新加坡國家美術館 National Gallery Singapore", q:"National Gallery Singapore", url:"https://www.nationalgallery.sg", cost:20, lat:1.2903, lng:103.8515, desc:"10:00–19:00，一般逛約 3 小時。頂樓花園可看濱海灣景色。下午目前是空檔，可以從「備選」清單挑。", go:walk('NGS-CH')},
-    st('CH',"",'上車',"", mrt('NS','往 Jurong East 方向',1,'多美歌站 Dhoby Ghaut',['NS:City Hall>Dhoby Ghaut'],3)),
-    st('DG',"",'轉乘',"轉東北線（紫）。", mrt('NE','往 Punggol 方向',6,'實龍崗站 Serangoon',['NE:Dhoby Ghaut>Serangoon'],15)),
-    st('SER',"",'下車',"", walk('SER-H')),
-    H("","回 布魯姆公寓式酒店","今晚記得整理行李。")
+    {time:"10:00", name:"新加坡國家美術館 National Gallery Singapore", q:"National Gallery Singapore", url:"https://www.nationalgallery.sg", cost:20, lat:1.2903, lng:103.8515, desc:"10:00–19:00，一般逛約 3 小時。頂樓花園可看濱海灣景色。", go:walk('NGS-CH')},
+    st('CH',"13:00",'上車',"往植物園。", mrt('NS','往 Jurong East 方向',3,'烏節站 Orchard',['NS:City Hall>Orchard'],7)),
+    st('OR',"13:10",'轉乘',"轉湯申–東海岸線（棕）。", mrt('TE','往 Woodlands North 方向',2,'納比雅站 Napier',['TE:Orchard>Napier'],4)),
+    st('NAP',"13:20",'下車',"出站就在植物園東陵門（Tanglin Gate）附近。", walk('NAP-BG')),
+    {time:"13:30", name:"新加坡植物園（東陵門入園）", q:"Singapore Botanic Gardens Tanglin Gate", url:"https://www.nparks.gov.sg/sbg", lat:1.30595, lng:103.81565,
+      desc:"UNESCO 世界遺產，免費入園，每天 5:00–24:00。從東陵門往北逛天鵝湖、音樂台、大草坪。", go:walk('BG-NOG')},
+    {time:"15:00", name:"(AI)國家胡姬花園 National Orchid Garden", q:"National Orchid Garden Singapore", url:"https://www.nparks.gov.sg/sbg", lat:1.31163, lng:103.81478,
+      desc:"植物園裡唯一要買票的區域，8:30–19:00（18:00 最後入場），現場售票。不想付費可以跳過。", go:walk('NOG-BGS')},
+    st('BGS',"16:30",'上車',"從植物園北邊的武吉知馬門出去就是植物園站，直接搭環線回飯店。", mrt('CC','往 Caldecott 方向（下一站 Caldecott）',5,'實龍崗站 Serangoon',['CC:Botanic Gardens>Serangoon'],15)),
+    st('SER',"16:50",'下車',"", walk('SER-H')),
+    H("17:05","回 布魯姆公寓式酒店","晚上空檔，晚餐在飯店附近吃。今晚記得整理行李。")
   ]},
   {id:"D6", date:"1/5（二）", theme:"星耀樟宜瀑布、返程", color:"#8c959b", stops:[
     H("08:00","布魯姆公寓式酒店 退房","前一晚先確認行李。", grab('約 25 分鐘到樟宜 T1（酷航在第一航廈），3 人加行李可叫 6 人座車型。')),
