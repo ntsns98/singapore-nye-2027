@@ -193,7 +193,7 @@
   <div class="ck">
     <label><input type="checkbox"><span>eSIM 或網卡</span></label>
     <label><input type="checkbox"><span>Grab（叫車）</span></label>
-    <label><input type="checkbox"><span>Anywheel（1/1 騎車）：3 人各自註冊、綁卡，每人最少儲值 S$10</span></label>
+    <label><input type="checkbox"><span>1/1 Jigger & Pony、Nutmeg & Clove：熱門時段先訂位（蒂納指定）</span></label>
     <label><input type="checkbox"><span>Google 地圖：把這份行程網頁加到書籤</span></label>
   </div>
 
@@ -232,7 +232,7 @@
 </div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="routes.js?v=11"></script>
+<script src="routes.js?v=12"></script>
 <script>
 const RATE = 25.5; // 1 SGD ≈ NT$25.5
 const T = n => Math.round(n).toLocaleString();
@@ -311,28 +311,30 @@ const DAYS = [
     st('SER',"01:05",'下車',"走回飯店。", walk('SER-H')),
     H("01:15","回 布魯姆公寓式酒店 Bloom apart-hotel 入住","行李早上已寄放，回來再辦入住。")
   ]},
-  {id:"D2", date:"1/1（五，元旦）", theme:"如切小店、娘惹博物館、東海岸騎 Anywheel、潟湖沙爹", color:"#2e8b57", stops:[
-    H("09:15","布魯姆公寓式酒店 Bloom apart-hotel 出發","跨年晚睡，早上慢慢出門。", walk('H-SER')),
-    st('SER',"09:25",'上車',"往如切。", mrt('CC','往 Paya Lebar 方向（下一站 Bartley）',4,'巴耶利峇站 Paya Lebar',['CC:Serangoon>Paya Lebar'],8)),
-    st('PL',"09:35",'下車',"出站後沿如切路往南走。", {m:'walk', k:'PL-BINGO', bikeOk:'約 1.2 公里，可在巴耶利峇站附近借車，騎到 174BINGO 附近的停車格還車（停車格以 App 為準）。'}),
-    {time:"10:00", name:"174BINGO", url:"https://www.instagram.com/174bingo/", q:"174BINGO 174 Joo Chiat Road Singapore", map:"https://maps.app.goo.gl/x3XQsv183BDDNBjBA", lat:1.31277, lng:103.89989,
-      desc:"推蘋果派，氣氛很好但通常人很多、要排隊，熱門品項會賣完。週三至週日 8:30 開門（週一、二公休）。元旦有沒有開請先看 IG @174bingo。", go:walk('BINGO-KS')},
-    {time:"10:45", name:"(AI)龔勝路彩色排屋 Koon Seng Road", q:"Koon Seng Road Shophouses", lat:1.3112, lng:103.9033, desc:"粉嫩色系的土生華人排屋，拍照必去。", go:walk('KS-PM')},
-    {time:"11:00", name:"新加坡娘惹文化博物館 Peranakan Mansion Museum（Straits Enclave）", url:"https://www.instagram.com/straits_enclave/", q:"Peranakan Mansion Straits Enclave 283A Joo Chiat Road", lat:1.31008, lng:103.9021, cost:38,
-      desc:"283A Joo Chiat Road 二樓，1928 年的土生華人老屋改成的私人博物館，有導覽、娘惹糕和茶，也能穿娘惹服拍照。要先預約（建議提前 48 小時以上），開放時段約 10:00–12:00、18:00–20:00；方案從單純參觀到含導覽茶點的 S$38 都有。要爬一段樓梯。", go:walk('PM-MIURA')},
-    {time:"12:05", name:"MIURA 抹茶", url:"https://www.instagram.com/miura.sg/", q:"MIURA 316 Joo Chiat Road Singapore", map:"https://maps.app.goo.gl/geBB72RAnxTmVeAd8", lat:1.30935, lng:103.90221,
+  {id:"D2", date:"1/1（五，元旦）", theme:"睡飽再出門、如切小店、娘惹博物館、喜園、萊佛士酒店、兩間酒吧", color:"#2e8b57", stops:[
+    H("10:30","布魯姆公寓式酒店 Bloom apart-hotel 出發","跨年加紅眼班機，早上睡飽，10:30 後再出門。", walk('H-SER')),
+    st('SER',"10:40",'上車',"往如切。", mrt('CC','往 Paya Lebar 方向（下一站 Bartley）',4,'巴耶利峇站 Paya Lebar',['CC:Serangoon>Paya Lebar'],8)),
+    st('PL',"10:50",'下車',"出站後沿如切路往南走，先去博物館。", walk('PL-PM')),
+    {time:"11:15", name:"新加坡娘惹文化博物館 Peranakan Mansion Museum（Straits Enclave）", url:"https://www.instagram.com/straits_enclave/", q:"Peranakan Mansion Straits Enclave 283A Joo Chiat Road", lat:1.31008, lng:103.9021, cost:38,
+      desc:"283A Joo Chiat Road 二樓，1928 年的土生華人老屋改成的私人博物館，有導覽、娘惹糕和茶，也能穿娘惹服拍照。要先預約（建議提前 48 小時以上），開放時段約 10:00–12:00、18:00–20:00；方案從單純參觀到含導覽茶點的 S$38 都有。要爬一段樓梯。早上時段約到 12:00，所以先來這裡；預約時選 11:00–11:15 的時段。", go:walk('PM-KS')},
+    {time:"12:20", name:"(AI)龔勝路彩色排屋 Koon Seng Road", q:"Koon Seng Road Shophouses", lat:1.3112, lng:103.9033, desc:"粉嫩色系的土生華人排屋，拍照必去。", go:walk('KS-BINGO')},
+    {time:"12:35", name:"174BINGO", url:"https://www.instagram.com/174bingo/", q:"174BINGO 174 Joo Chiat Road Singapore", map:"https://maps.app.goo.gl/x3XQsv183BDDNBjBA", lat:1.31277, lng:103.89989,
+      desc:"推蘋果派，氣氛很好但通常人很多、要排隊，熱門品項會賣完。週三至週日 8:30 開門（週一、二公休）。元旦有沒有開請先看 IG @174bingo。", go:walk('BINGO-MIURA')},
+    {time:"13:15", name:"MIURA 抹茶", url:"https://www.instagram.com/miura.sg/", q:"MIURA 316 Joo Chiat Road Singapore", map:"https://maps.app.goo.gl/geBB72RAnxTmVeAd8", lat:1.30935, lng:103.90221,
       desc:"藏在服飾店 In Good Company（316 Joo Chiat Rd）裡的日式茶攤。抹茶、烏龍茶冷泡、和菓子。週二至週日 11:00–19:00，以外帶為主，有小露台座位。", go:walk('MIURA-HEART')},
-    {time:"12:35", name:"Heartware Store and Gallery", url:"https://www.instagram.com/heartware.store/", q:"Heartware Store and Gallery 350B Joo Chiat Road", map:"https://maps.app.goo.gl/geWxUr45DUfHgTWQ7", lat:1.30875, lng:103.90274,
-      desc:"可愛搞怪的文藝店＋小藝廊，可買記事本、貼紙，也可拍照，免費入場。在 350B Joo Chiat Rd 樓上。平日 10:30–18:00、週末 12:00–20:00，元旦可能照週末時間。", go:{m:'walk', k:'HEART-SS', bikeOk:'約 1.3 公里，可以從這裡就借車，騎到 Parkway Parade 附近的停車格還車；吃完 Shake Shack 再借一次騎東海岸。'}},
-    {time:"13:15", name:"Shake Shack Parkway Parade 午餐", url:"https://www.shakeshack.com.sg/", q:"Shake Shack Parkway Parade Singapore", map:"https://maps.app.goo.gl/XQrSG4qyUHWtYnBL6", lat:1.30106, lng:103.90528,
-      desc:"Parkway Parade 購物中心裡的 Shake Shack，漢堡、薯條、奶昔。吃完在附近用 Anywheel App 找最近的停車格借車（停車格位置以 App 地圖為準）。",
-      go:{m:'bike', k:'SS-MC', note:'從 Parkway Parade 經地下道進東海岸公園，到 Marine Cove 一帶。'}},
-    {time:"14:30", name:"東海岸公園 East Coast Park 騎 Anywheel 共享單車", url:"https://www.nparks.gov.sg", q:"Marine Cove East Coast Park", lat:1.3018, lng:103.91282,
-      desc:"沿海邊自行車道往東騎，邊騎邊停下來看海、拍照，慢慢騎到東海岸潟湖。Anywheel 每 30 分鐘 S$1 起，但每人最少要先儲值 S$10，用不完可能不能退，剩下的額度可以拿來騎早上「巴耶利峇站→174BINGO」、「Heartware→Shake Shack」那兩段；騎完一定要停進 App 上標「P」的停車格、鎖車並掃停車格的 QR code，在 App 確認行程結束，不然會被罰款。3 人各自用自己的帳號借一台。",
-      go:{m:'bike', k:'MC-LAG', note:'在東海岸潟湖附近的停車格還車。'}},
-    {time:"17:00", name:"(AI)東海岸潟湖小販中心 East Coast Lagoon Food Village 晚餐：沙爹", q:"East Coast Lagoon Food Village", lat:1.30695, lng:103.93494,
-      desc:"海邊的熟食中心，沙爹（沙嗲）、炒粿條、辣椒螃蟹，傍晚最熱鬧。熟食中心通常也有甘蔗汁攤。營業時間出發前再確認。", go:grab('叫車回飯店約 20 分鐘。')},
-    H("19:00","回 布魯姆公寓式酒店 Bloom apart-hotel",""),
+    {time:"13:40", name:"Heartware Store and Gallery", url:"https://www.instagram.com/heartware.store/", q:"Heartware Store and Gallery 350B Joo Chiat Road", map:"https://maps.app.goo.gl/geWxUr45DUfHgTWQ7", lat:1.30875, lng:103.90274,
+      desc:"可愛搞怪的文藝店＋小藝廊，可買記事本、貼紙，也可拍照，免費入場。在 350B Joo Chiat Rd 樓上。平日 10:30–18:00、週末 12:00–20:00，元旦可能照週末時間。", go:grab('叫 Grab 到喜園約 15 分鐘（3 人分攤）；也可以走回巴耶利峇站搭東西線到武吉士站，再走 8 分鐘。')},
+    {time:"14:15", name:"喜園 YY Kafei Dian 午餐", q:"YY Kafei Dian 37 Beach Road Singapore", map:"https://maps.app.goo.gl/uh9gAyeA31vovuj48", lat:1.29685, lng:103.85545,
+      desc:"37 Beach Road #01-01，Purvis Street 口的老派海南咖啡店。朋友推薦海南雞飯和吐司，自家烤的咖椰牛油包也很有名，配一杯 kopi。平日 7:30–19:00、週末 8:00–19:00；有資料寫國定假日公休，元旦有沒有開出發前請先確認，沒開就改吃附近的其他店。可能只收現金。", go:{m:'walk', txt:'飯後散步到萊佛士酒店，約 3 分鐘。'}},
+    {time:"15:15", name:"新加坡萊佛士酒店 Raffles Singapore", url:"https://www.raffles.com/singapore/", q:"Raffles Singapore 1 Beach Road", map:"https://maps.app.goo.gl/xFPLy9sAGegzETKc9", lat:1.29481, lng:103.85445,
+      desc:"1887 年開幕的百年殖民風格飯店，英國女王、卓別林都住過。白色外觀和門口車道很好拍。飯店大廳只開放住客，一般遊客可以逛萊佛士拱廊（Raffles Arcade）的商店；想喝新加坡司令（Singapore Sling）可以去它的發源地 Long Bar。", go:{m:'walk', txt:'走回 Purvis Street，約 5 分鐘。'}},
+    {time:"17:00", name:"Nutmeg & Clove 酒吧（蒂納指定）", must:true, q:"Nutmeg & Clove 8 Purvis Street Singapore", map:"https://maps.app.goo.gl/rvfSS8BHaCJNeH1s5", lat:1.29717, lng:103.85508,
+      desc:"8 Purvis Street，以新加坡在地風味入酒的調酒吧，曾入選 Tatler 亞太百大酒吧，也有在地口味的下酒菜。週五約 16:00 或 17:00 開門（各資料不同），元旦營業請先看官方 IG；熱門時段可以先訂位。", go:grab('叫 Grab 到老巴剎約 10 分鐘；也可以走到政府大廈站搭東西線 1 站到萊佛士坊站。')},
+    {time:"18:45", name:"(AI)老巴剎 Lau Pa Sat 沙爹街晚餐", q:"Lau Pa Sat Satay Street", lat:1.28068, lng:103.85036,
+      desc:"市中心的維多利亞式老熟食中心。旁邊的 Boon Tat Street 傍晚封街變成沙爹街，一整排烤沙爹攤，配啤酒。取代原本東海岸潟湖的沙爹晚餐。", go:{m:'walk', txt:'沿 Robinson Road／Tanjong Pagar Road 走到 Amara 酒店，約 15 分鐘（約 1.1 公里）。'}},
+    {time:"20:15", name:"Jigger & Pony 酒吧（蒂納指定）", must:true, url:"https://www.jiggerandpony.com", q:"Jigger & Pony Amara Singapore 165 Tanjong Pagar Road", map:"https://maps.app.goo.gl/ejy8MS3FmdG2T5XX9", lat:1.27585, lng:103.84327,
+      desc:"在 Amara 酒店一樓（165 Tanjong Pagar Road），以改良經典調酒聞名，多次入選亞洲 50 大酒吧。晚上 6 點開門，週五營業到深夜；人很多，建議先上官網訂位。", go:grab('叫 Grab 回飯店約 25 分鐘。')},
+    H("22:30","回 布魯姆公寓式酒店 Bloom apart-hotel",""),
     {kind:'alt', from:'TS-OD', time:"", name:"備選：Open Door Store", url:"https://www.instagram.com/open.door.store/", q:"Open Door Store 80 Playfair Road Singapore", map:"https://maps.app.goo.gl/bEVmKcSa1Q7wwkZA8", lat:1.33679, lng:103.88577,
       desc:"本地設計師品牌選物店，在大成站 Tai Seng（CC11）A 出口步行約 6 分鐘的 Kapo Factory Building。就在實龍崗往巴耶利峇的環線上（離飯店 2 站），但大約 11:00 才開門，跟早上的行程對不上。哪天有空檔再順路去。"}
   ]},
@@ -397,7 +399,7 @@ const DAYS = [
       desc:"連接 Penang Road 和福康寧公園的地下通道，從螺旋樓梯底部往上拍，像被樹木包圍的圓形隧道。免費、全天開放。週末假日要排隊拍照，平日早上人比較少。", go:{m:'walk', txt:'爬上螺旋樓梯進入福康寧公園，往東南穿過公園、下坡到 Hill Street，約 15 分鐘（約 1 公里）。'}},
     {time:"10:05", name:"舊禧街警察局 Old Hill Street Police Station", q:"Old Hill Street Police Station Singapore", lat:1.2904, lng:103.8487,
       desc:"140 Hill Street，1934 年的殖民時期警察局，外牆九百多扇彩色窗戶，現在是政府辦公大樓，在外面拍照就好，約 10 分鐘。", go:{m:'walk', txt:'經過國會大廈旁走到國家美術館，約 8 分鐘。'}},
-    {time:"10:25", name:"新加坡國家美術館 National Gallery Singapore", q:"National Gallery Singapore", url:"https://www.nationalgallery.sg", cost:20, lat:1.2903, lng:103.8515, desc:"10:00–19:00，逛約 1 小時 15 分。頂樓花園可看濱海灣景色。", go:{m:'walk', txt:'經過浮爾頓一帶走到魚尾獅公園，約 10 分鐘（約 0.8 公里）。'}},
+    {time:"10:25", name:"新加坡國家美術館 National Gallery Singapore", q:"National Gallery Singapore", url:"https://www.nationalgallery.sg", cost:20, lat:1.2903, lng:103.8515, desc:"10:00–19:00，逛約 1 小時 15 分。網友推薦：一定要上頂樓天台（5 樓 Ng Teng Fong Roof Garden，免費），可以拍到最美的金沙和濱海灣，而且人不多。館內的娘惹餐廳 National Kitchen by Violet Oon 也很好吃。", go:{m:'walk', txt:'經過浮爾頓一帶走到魚尾獅公園，約 10 分鐘（約 0.8 公里）。'}},
     {time:"11:45", name:"魚尾獅公園 Merlion Park", q:"Merlion Park Singapore", lat:1.2868, lng:103.85447,
       desc:"新加坡地標，對岸就是濱海灣金沙，拍照約 20 分鐘。", go:{m:'walk', txt:'沿新加坡河經駁船碼頭（Boat Quay）走到松發，約 15 分鐘（約 1 公里）。'}},
     {time:"12:20", name:"松發肉骨茶 Song Fa Bak Kut Teh（新橋路總店）午餐", url:"https://songfa.com.sg", q:"Song Fa Bak Kut Teh 11 New Bridge Road", lat:1.28902, lng:103.84771,
@@ -440,6 +442,12 @@ const DAYS = [
 /* ---------- 備選清單（候補景點、餐廳） ---------- */
 // 行程裡標成「備選」的點會自動列入；這裡放不在行程裡的候補
 const CANDS = [
+  {name:"Shake Shack Parkway Parade", near:"如切、東海岸附近", url:"https://www.shakeshack.com.sg/", q:"Shake Shack Parkway Parade Singapore", map:"https://maps.app.goo.gl/XQrSG4qyUHWtYnBL6", lat:1.30106, lng:103.90528,
+    desc:"原本是 1/1 騎車前的午餐，1/1 改市區行程後列為備選。星耀樟宜也有 Shake Shack，1/5 去機場時可以吃。"},
+  {name:"東海岸公園 騎 Anywheel 共享單車", near:"東海岸", url:"https://www.nparks.gov.sg", q:"Marine Cove East Coast Park", lat:1.3018, lng:103.91282,
+    desc:"原本是 1/1 下午的行程，因為前一天跨年要多睡一點，暫時取消。沿海邊自行車道騎到東海岸潟湖，約 2.5 小時。Anywheel 每人最少要先儲值 S$10，還車要停進 App 上的停車格。"},
+  {name:"(AI)東海岸潟湖小販中心 East Coast Lagoon Food Village", near:"東海岸", q:"East Coast Lagoon Food Village", lat:1.30695, lng:103.93494,
+    desc:"原本是 1/1 騎完車的沙爹晚餐，改成老巴剎沙爹街。海邊的熟食中心，傍晚最熱鬧。"},
   {name:"(AI)西樂索海灘 Siloso Beach", url:"https://www.sentosa.com.sg", near:"聖淘沙（1/2 斜坡滑車、1/3 環球影城）", q:"Siloso Beach Sentosa", lat:1.25437, lng:103.81333,
     desc:"原本排在環球影城（現在是 1/3）之後。沿海灘散步看夕陽（日落約 19:10），海灘一帶有餐廳可吃晚餐。從名勝世界站搭聖淘沙捷運 2 站到海灘站（Beach），再走約 13 分鐘；1/3 的斜坡滑車也在附近。"},
   {name:"(AI)振美珍 Chin Mee Chin（NEX）：椰漿飯、咖椰吐司", near:"實龍崗站 NEX（飯店旁）", url:"https://www.chinmeechin.sg", q:"Chin Mee Chin Confectionery NEX Serangoon", lat:1.3506, lng:103.8722,
@@ -526,9 +534,9 @@ const BUDGET = [
     ['1/2 哈利波特：魔法幻境（起價）', S(59)], ['1/3 環球影城（Klook 1 日門票＋S$20 餐飲券）', 'NT$1,909'],
     ['1/4 國家美術館', S(20)], ['1/4 Nowhere Baths 湯屋 2 小時（週一女性專場，平日價；男生不泡可扣掉）', S(55)]]},
   {name:'當地交通（S$89）', twd:Math.round(89*RATE), note:'估算', items:[
-    ['地鐵、聖淘沙捷運，每天約 S$8 × 6 天', S(48)], ['機場來回 Grab 6 人座（3 人分攤）', S(25)], ['1/1 Anywheel 儲值（每人最低 S$10，騎約 2.5 小時＋短程）', S(10)], ['1/1 潟湖回飯店 Grab（3 人分攤）', S(6)]]},
-  {name:'餐飲 6 天（S$245）', twd:Math.round(245*RATE), note:'熟食中心為主，估算', items:[
-    ['12/31 Alani 早午餐、Zam Zam、一家人甜品、晚餐', S(50)], ['1/1 BINGO、MIURA、Shake Shack、潟湖沙爹', S(40)],
+    ['地鐵、聖淘沙捷運，每天約 S$8 × 6 天', S(48)], ['機場來回 Grab 6 人座（3 人分攤）', S(25)], ['1/1 Grab 三趟（3 人分攤）', S(16)]]},
+  {name:'餐飲 6 天（S$305）', twd:Math.round(305*RATE), note:'熟食中心為主，估算', items:[
+    ['12/31 Alani 早午餐、Zam Zam、一家人甜品、晚餐', S(50)], ['1/1 BINGO、MIURA、喜園、老巴剎沙爹', S(40)], ['1/1 兩間酒吧（每人各一杯調酒，約 S$30 × 2）', S(60)],
     ['1/2 Ya Kun 下午茶、Taliwang 椰漿飯晚餐', S(45)], ['1/3 天天雞飯、園區午餐、超市熟食', S(45)],
     ['1/4 松發肉骨茶、Mr. Coconut、超市買菜自己煮', S(40)], ['1/5 Ya Kun 早餐、機場', S(25)]]},
   {name:'雜支：eSIM、旅平險、伴手禮（粗估）', twd:2100, note:'粗估；往返桃園機場的停車與機捷費用另計', items:[
@@ -679,7 +687,7 @@ let current='ALL';
 let brief=false; // 摘要模式：只列景點與餐廳
 let altView=false; // 備選清單
 let briefCat='all'; // 摘要分類：all／sight／food
-const FOOD_RE=/(Baker & Cook|早餐|午餐|晚餐|早午餐|下午茶|甜品|抹茶|BINGO|Shake Shack|Ya Kun|Coconut|Taliwang|Zam Zam|叻沙|沙爹|肉骨茶|Alani|超市|小販中心|美食)/;
+const FOOD_RE=/(Baker & Cook|喜園|Nutmeg|Jigger|老巴剎|早餐|午餐|晚餐|早午餐|下午茶|甜品|抹茶|BINGO|Shake Shack|Ya Kun|Coconut|Taliwang|Zam Zam|叻沙|沙爹|肉骨茶|Alani|超市|小販中心|美食)/;
 const isFood = s => FOOD_RE.test(s.name);
 // 備選清單＝行程中標成備選的點（交通備案除外）＋ CANDS
 function candidates(){
