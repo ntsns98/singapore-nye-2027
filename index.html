@@ -380,7 +380,7 @@ const DAYS = [
       desc:"8 Purvis Street，以新加坡在地風味入酒的調酒吧，曾入選 Tatler 亞太百大酒吧，也有在地口味的下酒菜。週六開到午夜以後；週六晚上人多，建議先訂位。", go:grab('叫 Grab 回飯店約 20 分鐘。')},
     H("22:45","回 布魯姆公寓式酒店 Bloom apart-hotel",""),
   ]},
-  {id:"D4", date:"1/3（日）", theme:"天天雞飯、環球影城、Chomp Chomp 熟食中心", color:"#e08a1e", stops:[
+  {id:"D4", date:"1/3（日）", theme:"天天雞飯、環球影城、NEX 美食街晚餐", color:"#e08a1e", stops:[
     H("08:00","布魯姆公寓式酒店 Bloom apart-hotel 出發","", walk('H-SER')),
     st('SER',"08:10",'上車',"先去吃天天雞飯。", mrt('NE','往 HarbourFront 方向',9,'歐南園站 Outram Park',['NE:Serangoon>Outram Park'],22)),
     st('OP',"08:35",'轉乘',"轉湯申–東海岸線（棕）。", mrt('TE','往 Bayshore 方向',1,'麥士威站 Maxwell',['TE:Outram Park>Maxwell'],2)),
@@ -397,10 +397,12 @@ const DAYS = [
     st('RW',"19:30",'上車',"", sx('往 VivoCity 方向',1,'怡豐城站 VivoCity',3)),
     st('VC',"19:35",'下車',"", walk('VSTA-HBF')),
     st('HBF',"19:45",'上車',"", mrt('NE','往 Punggol 方向',10,'實龍崗站 Serangoon',['NE:HarbourFront>Serangoon'],25)),
-    st('SER',"20:10",'下車',"", grab('在 NEX 門口叫 Grab 到 Chomp Chomp 約 10 分鐘（3 人分攤）。')),
-    {time:"20:25", name:"(AI)Chomp Chomp 熟食中心 晚餐", q:"Chomp Chomp Food Centre 20 Kensington Park Road", lat:1.36412, lng:103.8664,
-      desc:"20 Kensington Park Road，實龍崗花園的人氣夜間熟食中心，晚上 6 點到午夜。一次補齊必吃清單：福建蝦麵、炒粿條、蠔煎、菜頭粿（炒蘿蔔糕）、烤魔鬼魚、沙爹、薄餅、囉惹、甘蔗汁。各攤有些隔週公休，到了看哪攤有開；多數只收現金。週日晚上人多，先找位子再分頭點餐。", go:grab('叫 Grab 回飯店約 10 分鐘。')},
-    H("22:00","回 布魯姆公寓式酒店 Bloom apart-hotel",""),
+    st('SER',"20:10",'下車',"", {m:'walk', txt:'出站直通 NEX 商場 B2。'}),
+    {time:"20:15", name:"NEX 美食街晚餐：Food Republic（B2）／Food Junction（4 樓）", url:"https://www.nex.com.sg", q:"Food Republic NEX Serangoon", lat:1.3506, lng:103.8722,
+      desc:"實龍崗站上面的 NEX 商場有兩個美食街：B2 的 Food Republic 和 4 樓的 Food Junction，都是每天 10:00–22:00，注意 21:30 後有些攤位會先收。玩了一整天出站就能吃，3 人各點各的。吃完可以順便到 B2 的 Bengawan Solo（#B2-69，10:00–22:00）買斑蘭蛋糕當甜點，或到 24 小時的 FairPrice Xtra 補貨。", go:walk('SER-H')},
+    {kind:'alt', time:"", name:"備案：(AI)Chomp Chomp 熟食中心", q:"Chomp Chomp Food Centre 20 Kensington Park Road", lat:1.36412, lng:103.8664,
+      desc:"還有體力、想吃道地夜間熟食中心的話改去這裡：從 NEX 叫 Grab 約 10 分鐘，晚上 6 點到午夜。福建蝦麵、炒粿條、蠔煎、菜頭粿、烤魔鬼魚、沙爹、甘蔗汁一次補齊。各攤有些隔週公休，多數只收現金。吃完叫 Grab 回飯店約 10 分鐘。"},
+    H("21:00","回 布魯姆公寓式酒店 Bloom apart-hotel",""),
   ]},
   {id:"D5", date:"1/4（一）", theme:"睡晚一點、松發肉骨茶、植物園、Nowhere Baths（女生）／Baker & Cook（男生）、回飯店煮晚餐", color:"#8a5cc2", stops:[
     H("11:00","布魯姆公寓式酒店 Bloom apart-hotel 出發","最後一天睡晚一點，早上先整理行李。", walk('H-SER')),
@@ -511,7 +513,7 @@ DAYS.forEach(day=>{
     if(s.kind==='st' && (go.m==='mrt'||go.m==='sx')) s.pin = LINE[go.line].c;
     if(nx.kind==='st' && !nx.pin && (go.m==='mrt'||go.m==='sx')) nx.pin = LINE[go.line].c;
   });
-  day.stops.filter(s=>s.kind==='alt').forEach(s=>{
+  day.stops.filter(s=>s.kind==='alt' && s.from && WALK[s.from]).forEach(s=>{
     feats.push({type:'Feature',properties:{mode:'alt'},geometry:{type:'LineString',coordinates:decode(WALK[s.from][0])}});
   });
   day.fc = {type:'FeatureCollection',features:feats};
@@ -535,11 +537,11 @@ const BUDGET = [
     ['12/31 吉卜力工作室物語（尖峰價）', S(55)], ['1/1 娘惹文化博物館（含導覽茶點方案）', S(38)], ['1/2 天際線斜坡滑車（2 趟）', S(30)],
     ['1/2 哈利波特：魔法幻境（起價）', S(59)], ['1/3 環球影城（Klook 1 日門票＋S$20 餐飲券）', 'NT$1,909'],
     ['1/1 國家美術館', S(20)], ['1/4 Nowhere Baths 湯屋 2 小時（週一女性專場，平日價；男生不泡可扣掉）', S(55)]]},
-  {name:'當地交通（S$95）', twd:Math.round(95*RATE), note:'估算', items:[
-    ['地鐵、聖淘沙捷運，每天約 S$8 × 6 天', S(48)], ['機場來回 Grab 6 人座（3 人分攤）', S(25)], ['1/1、1/2、1/3 Grab 五趟（3 人分攤）', S(22)]]},
+  {name:'當地交通（S$89）', twd:Math.round(89*RATE), note:'估算', items:[
+    ['地鐵、聖淘沙捷運，每天約 S$8 × 6 天', S(48)], ['機場來回 Grab 6 人座（3 人分攤）', S(25)], ['1/1、1/2 Grab 三趟（3 人分攤）', S(16)]]},
   {name:'餐飲 6 天（S$310）', twd:Math.round(310*RATE), note:'熟食中心為主，估算', items:[
     ['12/31 Alani 早午餐、喜園、一家人甜品、Zam Zam 外帶', S(50)], ['1/1 BINGO、MIURA、328 叻沙、老巴剎沙爹', S(40)], ['1/1 Jigger & Pony、1/2 Nutmeg & Clove（每人各一杯調酒，約 S$30 × 2）', S(60)],
-    ['1/2 Ya Kun 下午茶、Taliwang 椰漿飯晚餐', S(45)], ['1/3 天天雞飯、園區午餐、Chomp Chomp 晚餐', S(50)],
+    ['1/2 Ya Kun 下午茶、Taliwang 椰漿飯晚餐', S(45)], ['1/3 天天雞飯、園區午餐、NEX 美食街晚餐', S(50)],
     ['1/4 松發肉骨茶、Mr. Coconut、超市買菜自己煮', S(40)], ['1/5 Ya Kun 早餐、機場', S(25)]]},
   {name:'雜支：eSIM、旅平險、伴手禮（粗估）', twd:2100, note:'粗估；往返桃園機場的停車與機捷費用另計', items:[
     ['新加坡 eSIM','約 400'], ['往返桃園機場：自駕＋機捷','另計'], ['旅行平安險','約 700'], ['伴手禮：斑蘭蛋糕、咖椰醬、TWG 茶','約 1,000']]}
@@ -694,7 +696,7 @@ const isFood = s => FOOD_RE.test(s.name);
 // 備選清單＝行程中標成備選的點（交通備案除外）＋ CANDS
 function candidates(){
   const fromDays=[];
-  DAYS.forEach(d=>d.stops.forEach((s,i)=>{ if(s.kind==='alt' && !s.from.startsWith('PROM')) fromDays.push({...s, near:`${d.date.split('（')[0]} 行程備選`, day:d, key:`${d.id}-${i}`}); }));
+  DAYS.forEach(d=>d.stops.forEach((s,i)=>{ if(s.kind==='alt' && !(s.from||'').startsWith('PROM')) fromDays.push({...s, near:`${d.date.split('（')[0]} 行程備選`, day:d, key:`${d.id}-${i}`}); }));
   return fromDays.concat(CANDS);
 }
 const candMarkers = CANDS.map(c=>new maplibregl.Marker({element:pinEl('#7a8a90','備',22,'alt')}).setLngLat([c.lng,c.lat])
