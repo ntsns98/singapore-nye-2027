@@ -193,7 +193,8 @@
   <div class="ck">
     <label><input type="checkbox"><span>eSIM 或網卡</span></label>
     <label><input type="checkbox"><span>Grab（叫車）</span></label>
-    <label><input type="checkbox"><span>1/1 Jigger & Pony、1/2 Nutmeg & Clove：熱門時段先訂位（蒂納指定）</span></label>
+    <label><input type="checkbox"><span>1/1 Jigger & Pony、1/2 Nutmeg & Clove：熱門時段先訂位（蒂娜指定）</span></label>
+    <label><input type="checkbox"><span>蒂娜：Jal Yoga Kovan 填免費體驗表單、用 WhatsApp 確認 1/2、1/4 早上課表</span></label>
     <label><input type="checkbox"><span>Google 地圖：把這份行程網頁加到書籤</span></label>
   </div>
 
@@ -346,13 +347,15 @@ const DAYS = [
       desc:"新加坡地標，對岸就是濱海灣金沙，傍晚來看夕陽（日落約 19:10），天黑後金沙和魚尾獅都會打燈。", go:{m:'walk', txt:'經浮爾頓、萊佛士坊一帶走到老巴剎，約 15 分鐘（約 1.1 公里）。'}},
     {time:"19:00", name:"(AI)老巴剎 Lau Pa Sat 沙爹街晚餐", q:"Lau Pa Sat Satay Street", lat:1.28068, lng:103.85036,
       desc:"市中心的維多利亞式老熟食中心。旁邊的 Boon Tat Street 傍晚封街變成沙爹街，一整排烤沙爹攤，配啤酒。沙爹攤約晚上 7 點開始（週末假日可能更早），取代原本東海岸潟湖的沙爹晚餐。", go:{m:'walk', txt:'沿 Robinson Road／Tanjong Pagar Road 走到 Amara 酒店，約 15 分鐘（約 1.1 公里）。'}},
-    {time:"20:30", name:"Jigger & Pony 酒吧（蒂納指定）", must:true, url:"https://www.jiggerandpony.com", q:"Jigger & Pony Amara Singapore 165 Tanjong Pagar Road", map:"https://maps.app.goo.gl/ejy8MS3FmdG2T5XX9", lat:1.27585, lng:103.84327,
+    {time:"20:30", name:"Jigger & Pony 酒吧（蒂娜指定）", must:true, url:"https://www.jiggerandpony.com", q:"Jigger & Pony Amara Singapore 165 Tanjong Pagar Road", map:"https://maps.app.goo.gl/ejy8MS3FmdG2T5XX9", lat:1.27585, lng:103.84327,
       desc:"在 Amara 酒店一樓（165 Tanjong Pagar Road），以改良經典調酒聞名，多次入選亞洲 50 大酒吧。晚上 6 點開門，週五營業到深夜；人很多，建議先上官網訂位。", go:grab('叫 Grab 回飯店約 25 分鐘。')},
     H("22:30","回 布魯姆公寓式酒店 Bloom apart-hotel",""),
     {kind:'alt', from:'TS-OD', time:"", name:"備選：Open Door Store", url:"https://www.instagram.com/open.door.store/", q:"Open Door Store 80 Playfair Road Singapore", map:"https://maps.app.goo.gl/bEVmKcSa1Q7wwkZA8", lat:1.33679, lng:103.88577,
       desc:"本地設計師品牌選物店，在大成站 Tai Seng（CC11）A 出口步行約 6 分鐘的 Kapo Factory Building。就在實龍崗往巴耶利峇的環線上（離飯店 2 站），但大約 11:00 才開門，跟早上的行程對不上。哪天有空檔再順路去。"}
   ]},
   {id:"D3", date:"1/2（六）", theme:"斜坡滑車、哈利波特、New Bahru、Ya Kun、烏節路、Taliwang 椰漿飯、Nutmeg & Clove", color:"#3b6fd8", stops:[
+    {kind:'alt', solo:true, time:"08:00", name:"只有蒂娜：Jal Yoga Kovan 瑜珈（Hatha 1 08:00–09:00）", url:"https://www.jalyoga.com.sg/", map:"https://share.google/SbnaseXq5QIfwzRo5", q:"Jal Yoga Kovan 1F Yio Chu Kang Road Singapore", lat:1.3558, lng:103.8803,
+      desc:"其他人照原行程。在飯店附近（Kovan 商圈，步行約 3 分鐘；1F Yio Chu Kang Rd），週一至週五 07:30–21:00、週六日 08:00–17:00，WhatsApp 89778049。第一堂免費體驗要先填官網表單（每間分店名額 20 個），課表出發前再到官網訂課系統確認。週六早上參考課表：08:00 Hatha 1、09:00 Power Yoga、09:15 Yin & Yang、10:15 Yin Yoga，選 08:00 Hatha 1 才趕得上。下課後走到 Kovan 站（NE13），搭東北線往 HarbourFront 不用轉車到港灣站（約 25 分鐘），走進怡豐城 3 樓搭聖淘沙捷運到海灘站，約 09:50 到，跟大家在斜坡滑車會合（10:00）。"},
     H("08:50","布魯姆公寓式酒店 Bloom apart-hotel 出發","", walk('H-SER')),
     st('SER',"09:00",'上車',"往聖淘沙。", mrt('NE','往 HarbourFront 方向',10,'港灣站 HarbourFront',['NE:Serangoon>HarbourFront'],25)),
     st('HBF',"09:25",'下車',"走進怡豐城上 3 樓，入島車資 S$4。", walk('HBF-VSTA')),
@@ -379,7 +382,7 @@ const DAYS = [
       go:{m:'walk', k:'EM-DG', note:'沿烏節路往東散步，經過 313@somerset，走到多美歌站旁的 Plaza Singapura，聖誕燈飾通常到元旦後才撤。'}},
     {time:"19:30", name:"Nasi Lemak Ayam Taliwang（Plaza Singapura）晚餐：椰漿飯", url:"https://www.taliwang.sg", q:"Nasi Lemak Ayam Taliwang Plaza Singapura", lat:1.30081, lng:103.84507,
       desc:"68 Orchard Road, Plaza Singapura 6 樓 Kopitiam 美食廣場（#06-15/16/17）。2021 年起入選米其林指南的印尼風椰漿飯，招牌是 Taliwang 烤雞腿配三種辣椒醬。營業約 9:00–21:30，晚餐別太晚到。", go:{m:'walk', txt:'沿 Bras Basah Road 走到 Purvis Street，約 17 分鐘（約 1.3 公里）；不想走可以叫 Grab。'}},
-    {time:"20:45", name:"Nutmeg & Clove 酒吧（蒂納指定）", must:true, q:"Nutmeg & Clove 8 Purvis Street Singapore", map:"https://maps.app.goo.gl/rvfSS8BHaCJNeH1s5", lat:1.29717, lng:103.85508,
+    {time:"20:45", name:"Nutmeg & Clove 酒吧（蒂娜指定）", must:true, q:"Nutmeg & Clove 8 Purvis Street Singapore", map:"https://maps.app.goo.gl/rvfSS8BHaCJNeH1s5", lat:1.29717, lng:103.85508,
       desc:"8 Purvis Street，以新加坡在地風味入酒的調酒吧，曾入選 Tatler 亞太百大酒吧，也有在地口味的下酒菜。週六開到午夜以後；週六晚上人多，建議先訂位。", go:grab('叫 Grab 回飯店約 20 分鐘。')},
     H("22:45","回 布魯姆公寓式酒店 Bloom apart-hotel",""),
   ]},
@@ -414,6 +417,8 @@ const DAYS = [
     H("22:00","回 布魯姆公寓式酒店 Bloom apart-hotel",""),
   ]},
   {id:"D5", date:"1/4（一）", theme:"睡晚一點、松發肉骨茶、植物園、Nowhere Baths（女生）／Baker & Cook（男生）、回飯店煮晚餐", color:"#8a5cc2", stops:[
+    {kind:'alt', solo:true, time:"08:00", name:"只有蒂娜：Jal Yoga Kovan 瑜珈（08:00–10:15 之間選一堂）", url:"https://www.jalyoga.com.sg/", map:"https://share.google/SbnaseXq5QIfwzRo5", q:"Jal Yoga Kovan 1F Yio Chu Kang Road Singapore", lat:1.3558, lng:103.8803,
+      desc:"其他人睡晚一點、整理行李。在飯店附近（Kovan 商圈，步行約 3 分鐘；1F Yio Chu Kang Rd），週一至週五 07:30–21:00、週六日 08:00–17:00，WhatsApp 89778049。第一堂免費體驗要先填官網表單（每間分店名額 20 個），課表出發前再到官網訂課系統確認。週一 07:30 開門，選 08:00–10:15 之間的一堂課（週一課表出發前確認），下課走回飯店梳洗，11:00 跟大家一起出發。"},
     H("11:00","布魯姆公寓式酒店 Bloom apart-hotel 出發","最後一天睡晚一點，早上先整理行李。", walk('H-SER')),
     st('SER',"11:10",'上車',"不用轉車直達克拉碼頭。", mrt('NE','往 HarbourFront 方向',7,'克拉碼頭站 Clarke Quay',['NE:Serangoon>Clarke Quay'],18)),
     st('CQ',"11:35",'下車',"", walk('CQ-SF')),
@@ -596,7 +601,7 @@ function pinEl(color,label,size,cls){
 }
 function popupHtml(day,s){
   return `<div class="pop-day" style="color:${day.color}">${day.id} · ${day.date}</div>
-    <div class="pop-name">${s.name}${s.must?'<span class="must">必去</span>':''}${s.kind==='alt'?'<span class="alttag">備選</span>':''}</div>
+    <div class="pop-name">${s.name}${s.must?'<span class="must">必去</span>':''}${s.kind==='alt'?`<span class="alttag">${s.solo?'只有蒂娜':'備選'}</span>`:''}</div>
     <div class="pop-time">${s.time||''}${s.cost?' · 門票 '+S(s.cost):''}</div>
     ${s.desc?`<div class="pop-desc">${s.desc}</div>`:''}${s.go?`<div class="pop-leg">下一段：${legHtml(s.go,day)}</div>`:''}${linksHtml(s)}`;
 }
@@ -615,7 +620,7 @@ DAYS.forEach(day=>{
   day.stops.forEach((s,i)=>{
     let el, label;
     if(s.kind==='st'){ label = s.sx?'S':'M'; el = pinEl(s.pin||'#555', label, 18); }
-    else if(s.kind==='alt'){ label='備'; el = pinEl(day.color, label, 22, 'alt'); }
+    else if(s.kind==='alt'){ label=s.solo?'蒂':'備'; el = pinEl(day.color, label, 22, 'alt'); }
     else if(isHotel(s)){ labels[`${day.id}-${i}`]='宿'; return; }
     else { n++; label = String(n); el = pinEl(day.color, label); }
     labels[`${day.id}-${i}`] = label;
@@ -705,7 +710,7 @@ const isFood = s => FOOD_RE.test(s.name);
 // 備選清單＝行程中標成備選的點（交通備案除外）＋ CANDS
 function candidates(){
   const fromDays=[];
-  DAYS.forEach(d=>d.stops.forEach((s,i)=>{ if(s.kind==='alt' && !(s.from||'').startsWith('PROM')) fromDays.push({...s, near:`${d.date.split('（')[0]} 行程備選`, day:d, key:`${d.id}-${i}`}); }));
+  DAYS.forEach(d=>d.stops.forEach((s,i)=>{ if(s.kind==='alt' && !s.solo && !(s.from||'').startsWith('PROM')) fromDays.push({...s, near:`${d.date.split('（')[0]} 行程備選`, day:d, key:`${d.id}-${i}`}); }));
   return fromDays.concat(CANDS);
 }
 const candMarkers = CANDS.map(c=>new maplibregl.Marker({element:pinEl('#7a8a90','備',22,'alt')}).setLngLat([c.lng,c.lat])
@@ -899,7 +904,7 @@ function renderList(){
         if(briefCat==='sight' && isFood(s)) return;
         row.className='stop brief';
         row.innerHTML=`<div class="num" style="background:${day.color}">${labels[key]}</div><div class="t">${s.time||''}</div>
-          <div class="n">${s.name}${s.must?'<span class="must">必去</span>':''}${s.kind==='alt'?'<span class="alttag">備選</span>':''}${s.cost?`<span class="cost">${S(s.cost)}</span>`:''}</div>`;
+          <div class="n">${s.name}${s.must?'<span class="must">必去</span>':''}${s.kind==='alt'?`<span class="alttag">${s.solo?'只有蒂娜':'備選'}</span>`:''}${s.cost?`<span class="cost">${S(s.cost)}</span>`:''}</div>`;
         row.onclick=()=>focusStop(day,s,key);
         wrap.appendChild(row); return;
       }
@@ -908,7 +913,7 @@ function renderList(){
       const num = labels[key];
       row.innerHTML=`<div class="num" style="background:${bg}">${num}</div>
         <div>${s.time?`<div class="t">${s.time}</div>`:''}
-        <div class="n">${s.name}${s.must?'<span class="must">必去</span>':''}${s.kind==='alt'?'<span class="alttag">備選</span>':''}${s.cost?`<span class="cost">${S(s.cost)}</span>`:''}</div>
+        <div class="n">${s.name}${s.must?'<span class="must">必去</span>':''}${s.kind==='alt'?`<span class="alttag">${s.solo?'只有蒂娜':'備選'}</span>`:''}${s.cost?`<span class="cost">${S(s.cost)}</span>`:''}</div>
         ${s.desc?`<div class="d">${s.desc}</div>`:''}${s.kind==='st'?'':linksHtml(s)}</div>`;
       row.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>e.stopPropagation()));
       row.onclick=()=>focusStop(day,s,key);
