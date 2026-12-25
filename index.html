@@ -183,7 +183,6 @@
   <h4>要先預約的票</h4>
   <div class="ck">
     <label><input type="checkbox"><span>12/31 吉卜力工作室物語：約 12:00 入場時段</span></label>
-    <label><input type="checkbox"><span>1/1 娘惹文化博物館：11:00，至少提前 48 小時</span></label>
     <label><input type="checkbox"><span>1/4 Nowhere Baths：16:15，週一女性專場（平日價），女生同一時段</span></label>
     <label><input type="checkbox"><span>1/3 環球影城（Klook 含 S$20 餐飲券方案）</span></label>
     <label><input type="checkbox"><span>1/2 斜坡滑車、哈利波特（13:00 時段）</span></label>
@@ -233,7 +232,7 @@
 </div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="routes.js?v=14"></script>
+<script src="routes.js?v=15"></script>
 <script>
 const RATE = 25.5; // 1 SGD ≈ NT$25.5
 const T = n => Math.round(n).toLocaleString();
@@ -321,18 +320,16 @@ const DAYS = [
     st('SER',"01:05",'下車',"走回飯店。", walk('SER-H')),
     H("01:15","回 布魯姆公寓式酒店 Bloom apart-hotel 入住","行李早上已寄放，回來再辦入住。")
   ]},
-  {id:"D2", date:"1/1（五，元旦）", theme:"睡飽再出門、如切小店、娘惹博物館、328 叻沙、國家美術館、樹之隧道、魚尾獅夜景、Jigger & Pony", color:"#2e8b57", stops:[
-    H("10:30","布魯姆公寓式酒店 Bloom apart-hotel 出發","跨年加紅眼班機，早上睡飽，10:30 後再出門。", walk('H-SER')),
-    st('SER',"10:40",'上車',"往如切。", mrt('CC','往 Paya Lebar 方向（下一站 Bartley）',4,'巴耶利峇站 Paya Lebar',['CC:Serangoon>Paya Lebar'],8)),
-    st('PL',"10:50",'下車',"出站後沿如切路往南走，先去博物館。", walk('PL-PM')),
-    {time:"11:15", name:"新加坡娘惹文化博物館 Peranakan Mansion Museum（Straits Enclave）", url:"https://www.instagram.com/straits_enclave/", q:"Peranakan Mansion Straits Enclave 283A Joo Chiat Road", lat:1.31008, lng:103.9021, cost:38,
-      desc:"283A Joo Chiat Road 二樓，1928 年的土生華人老屋改成的私人博物館，有導覽、娘惹糕和茶，也能穿娘惹服拍照。要先預約（建議提前 48 小時以上），開放時段約 10:00–12:00、18:00–20:00；方案從單純參觀到含導覽茶點的 S$38 都有。要爬一段樓梯。早上時段約到 12:00，所以先來這裡；預約時選 11:00–11:15 的時段。", go:walk('PM-KS')},
-    {time:"12:20", name:"(AI)龔勝路彩色排屋 Koon Seng Road", q:"Koon Seng Road Shophouses", lat:1.3112, lng:103.9033, desc:"粉嫩色系的土生華人排屋，拍照必去。", go:walk('KS-BINGO')},
-    {time:"12:35", name:"174BINGO", url:"https://www.instagram.com/174bingo/", q:"174BINGO 174 Joo Chiat Road Singapore", map:"https://maps.app.goo.gl/x3XQsv183BDDNBjBA", lat:1.31277, lng:103.89989,
-      desc:"推蘋果派，氣氛很好但通常人很多、要排隊，熱門品項會賣完。週三至週日 8:30 開門（週一、二公休）。元旦有沒有開請先看 IG @174bingo。", go:walk('BINGO-MIURA')},
-    {time:"13:15", name:"MIURA 抹茶", url:"https://www.instagram.com/miura.sg/", q:"MIURA 316 Joo Chiat Road Singapore", map:"https://maps.app.goo.gl/geBB72RAnxTmVeAd8", lat:1.30935, lng:103.90221,
+  {id:"D2", date:"1/1（五，元旦）", theme:"睡飽再出門、如切小店、328 叻沙、國家美術館、樹之隧道、魚尾獅夜景、Jigger & Pony", color:"#2e8b57", stops:[
+    H("11:30","布魯姆公寓式酒店 Bloom apart-hotel 出發","跨年加紅眼班機，早上睡飽再出門。", walk('H-SER')),
+    st('SER',"11:40",'上車',"往如切。", mrt('CC','往 Paya Lebar 方向（下一站 Bartley）',4,'巴耶利峇站 Paya Lebar',['CC:Serangoon>Paya Lebar'],8)),
+    st('PL',"11:50",'下車',"出站後沿如切路往南走。", walk('PL-BINGO')),
+    {time:"12:05", name:"174BINGO", url:"https://www.instagram.com/174bingo/", q:"174BINGO 174 Joo Chiat Road Singapore", map:"https://maps.app.goo.gl/x3XQsv183BDDNBjBA", lat:1.31277, lng:103.89989,
+      desc:"推蘋果派，氣氛很好但通常人很多、要排隊，熱門品項會賣完。週三至週日 8:30 開門（週一、二公休）。元旦有沒有開請先看 IG @174bingo。", go:walk('BINGO-KS')},
+    {time:"12:45", name:"(AI)龔勝路彩色排屋 Koon Seng Road", q:"Koon Seng Road Shophouses", lat:1.3112, lng:103.9033, desc:"粉嫩色系的土生華人排屋，拍照必去。", go:walk('KS-MIURA')},
+    {time:"13:00", name:"MIURA 抹茶", url:"https://www.instagram.com/miura.sg/", q:"MIURA 316 Joo Chiat Road Singapore", map:"https://maps.app.goo.gl/geBB72RAnxTmVeAd8", lat:1.30935, lng:103.90221,
       desc:"藏在服飾店 In Good Company（316 Joo Chiat Rd）裡的日式茶攤。抹茶、烏龍茶冷泡、和菓子。週二至週日 11:00–19:00，以外帶為主，有小露台座位。", go:walk('MIURA-HEART')},
-    {time:"13:40", name:"Heartware Store and Gallery", url:"https://www.instagram.com/heartware.store/", q:"Heartware Store and Gallery 350B Joo Chiat Road", map:"https://maps.app.goo.gl/geWxUr45DUfHgTWQ7", lat:1.30875, lng:103.90274,
+    {time:"13:30", name:"Heartware Store and Gallery", url:"https://www.instagram.com/heartware.store/", q:"Heartware Store and Gallery 350B Joo Chiat Road", map:"https://maps.app.goo.gl/geWxUr45DUfHgTWQ7", lat:1.30875, lng:103.90274,
       desc:"可愛搞怪的文藝店＋小藝廊，可買記事本、貼紙，也可拍照，免費入場。在 350B Joo Chiat Rd 樓上。平日 10:30–18:00、週末 12:00–20:00，元旦可能照週末時間。", go:{m:'walk', txt:'沿 Joo Chiat Road 走到 East Coast Road，約 8 分鐘。'}},
     {time:"13:50", name:"(AI)328 加東叻沙 328 Katong Laksa 午餐", q:"328 Katong Laksa East Coast Road", lat:1.30736, lng:103.90735,
       desc:"加東叻沙名店，椰奶湯頭濃郁，麵剪短了用湯匙吃。附近也有很多娘惹糕點和伴手禮店。", go:grab('叫 Grab 到國家美術館約 20 分鐘（3 人分攤）。')},
@@ -547,8 +544,8 @@ const BUDGET = [
   {name:'住宿 5 晚（布魯姆公寓式酒店 ÷ 3 人）', twd:11466, note:'已訂', items:[
     ['布魯姆公寓式酒店，12/31 – 1/5 共 5 晚',''], ['住宿總價','34,397'], ['每晚約','6,879'],
     ['3 人分攤，每人','11,466']]},
-  {name:'門票 7 項（S$257＋環球影城 NT$1,909）', twd:Math.round(257*RATE)+1909, note:'非居民成人票，依日期與時段可能浮動；國家胡姬花園門票另計（可跳過）', items:[
-    ['12/31 吉卜力工作室物語（尖峰價）', S(55)], ['1/1 娘惹文化博物館（含導覽茶點方案）', S(38)], ['1/2 天際線斜坡滑車（2 趟）', S(30)],
+  {name:'門票 6 項（S$219＋環球影城 NT$1,909）', twd:Math.round(219*RATE)+1909, note:'非居民成人票，依日期與時段可能浮動；國家胡姬花園門票另計（可跳過）', items:[
+    ['12/31 吉卜力工作室物語（尖峰價）', S(55)], ['1/2 天際線斜坡滑車（2 趟）', S(30)],
     ['1/2 哈利波特：魔法幻境（起價）', S(59)], ['1/3 環球影城（Klook 1 日門票＋S$20 餐飲券）', 'NT$1,909'],
     ['1/1 國家美術館', S(20)], ['1/4 Nowhere Baths 湯屋 2 小時（週一女性專場，平日價；男生不泡可扣掉）', S(55)]]},
   {name:'當地交通（S$89）', twd:Math.round(89*RATE), note:'估算', items:[
