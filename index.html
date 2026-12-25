@@ -280,7 +280,7 @@ const grab = txt => ({m:'grab', txt});
 
 // q = Google 地圖搜尋字串，url = 官網，map = 指定的 Google 地圖連結
 const DAYS = [
-  {id:"D1", date:"12/31（四）", theme:"清晨抵達、Alani 早午餐、吉卜力展、喜園、萊佛士酒店、哈芝巷一帶、濱海灣跨年", color:"#d1495b", stops:[
+  {id:"D1", date:"12/31（四）", theme:"清晨抵達、Alani 早午餐、吉卜力展、喜園、萊佛士酒店、哈芝巷一帶、Zam Zam 外帶、濱海灣跨年", color:"#d1495b", stops:[
     {time:"06:30", name:"樟宜機場 Changi Airport T1", q:"Changi Airport Terminal 1", url:"https://www.changiairport.com", lat:1.3612, lng:103.9900, desc:"酷航 TR873 01:50 桃園起飛，06:30 抵達。",
       go:grab('約 25 分鐘。入境後到 T1 抵達大廳的 Grab 上車處叫車，3 人加行李可叫 6 人座車型。')},
     H("08:00","布魯姆公寓式酒店 Bloom apart-hotel 寄放行李","先寄放行李，稍作休息，09:40 出門。早餐直接在 10:30 的 Alani 吃。", walk('H-SER')),
@@ -299,8 +299,10 @@ const DAYS = [
       desc:"37 Beach Road #01-01，Purvis Street 口的老派海南咖啡店。朋友推薦海南雞飯和吐司，自家烤的咖椰牛油包也很有名，配一杯 kopi。平日 7:30–19:00、週末 8:00–19:00；12/31 是平日，正常營業。可能只收現金。", go:{m:'walk', txt:'飯後散步到萊佛士酒店，約 3 分鐘。'}},
     {time:"15:00", name:"新加坡萊佛士酒店 Raffles Singapore", url:"https://www.raffles.com/singapore/", q:"Raffles Singapore 1 Beach Road", map:"https://maps.app.goo.gl/xFPLy9sAGegzETKc9", lat:1.29481, lng:103.85445,
       desc:"1887 年開幕的百年殖民風格飯店，英國女王、卓別林都住過。白色外觀和門口車道很好拍。飯店大廳只開放住客，一般遊客可以逛萊佛士拱廊（Raffles Arcade）的商店；想喝新加坡司令（Singapore Sling）可以去它的發源地 Long Bar。", go:{m:'walk', txt:'沿 Beach Road 往北走到蘇丹回教堂，約 15 分鐘（約 1.2 公里）。'}},
-    {time:"15:45", name:"(AI)蘇丹回教堂 Sultan Mosque", q:"Sultan Mosque Singapore", url:"https://sultanmosque.sg", lat:1.3020, lng:103.8593, desc:"入內穿著要保守，禮拜時間不開放參觀。", go:walk('SUL-HAJI')},
-    {time:"16:10", name:"哈芝巷 Haji Lane＆(AI)阿拉伯街 Arab Street", q:"Haji Lane Singapore", lat:1.3004, lng:103.8594, desc:"彩色街屋、壁畫、文創小店、香水店、咖啡廳。", go:walk('HAJI-BST')},
+    {time:"15:45", name:"(AI)蘇丹回教堂 Sultan Mosque", q:"Sultan Mosque Singapore", url:"https://sultanmosque.sg", lat:1.3020, lng:103.8593, desc:"入內穿著要保守，禮拜時間不開放參觀。", go:{m:'walk', txt:'Zam Zam 就在回教堂對面的 North Bridge Road，約 1 分鐘。'}},
+    {time:"16:05", name:"(AI)Zam Zam 外帶印度煎餅 Murtabak（卡位晚餐）", q:"Zam Zam Restaurant 697 North Bridge Road", lat:1.3023, lng:103.8585,
+      desc:"697 North Bridge Road，百年老店，招牌是包肉餡的印度煎餅 Murtabak（雞肉、羊肉、牛肉可選），附咖哩醬。外帶 1–2 份帶去卡位當晚餐，請店家分開打包咖哩醬比較不會漏。", go:{m:'walk', txt:'往南走到哈芝巷，約 3 分鐘。'}},
+    {time:"16:15", name:"哈芝巷 Haji Lane＆(AI)阿拉伯街 Arab Street", q:"Haji Lane Singapore", lat:1.3004, lng:103.8594, desc:"彩色街屋、壁畫、文創小店、香水店、咖啡廳。", go:walk('HAJI-BST')},
     {time:"16:55", name:"(AI)武吉士街 Bugis Street", q:"Bugis Street Singapore", lat:1.3009, lng:103.8549, desc:"逛平價小物，順便買晚上卡位要吃的零食、飲料。", go:walk('BST-FC')},
     {time:"17:15", name:"一家人甜品 Yat Ka Yan Dessert（Fortune Centre）", url:"https://www.instagram.com/yatkayan/", q:"Yat Ka Yan Dessert Fortune Centre 190 Middle Road", lat:1.30038, lng:103.85226,
       desc:"190 Middle Road, Fortune Centre #02-08，手工港式、南洋甜品，煎蕊（chendol）、芋泥、楊枝甘露類。下午約 12:30–13:30 開門到晚上，週二公休（12/31 是週四）。", go:walk('FC-BUG')},
@@ -378,7 +380,7 @@ const DAYS = [
       desc:"8 Purvis Street，以新加坡在地風味入酒的調酒吧，曾入選 Tatler 亞太百大酒吧，也有在地口味的下酒菜。週六開到午夜以後；週六晚上人多，建議先訂位。", go:grab('叫 Grab 回飯店約 20 分鐘。')},
     H("22:45","回 布魯姆公寓式酒店 Bloom apart-hotel",""),
   ]},
-  {id:"D4", date:"1/3（日）", theme:"天天雞飯、環球影城、回飯店煮晚餐", color:"#e08a1e", stops:[
+  {id:"D4", date:"1/3（日）", theme:"天天雞飯、環球影城、Chomp Chomp 熟食中心", color:"#e08a1e", stops:[
     H("08:00","布魯姆公寓式酒店 Bloom apart-hotel 出發","", walk('H-SER')),
     st('SER',"08:10",'上車',"先去吃天天雞飯。", mrt('NE','往 HarbourFront 方向',9,'歐南園站 Outram Park',['NE:Serangoon>Outram Park'],22)),
     st('OP',"08:35",'轉乘',"轉湯申–東海岸線（棕）。", mrt('TE','往 Bayshore 方向',1,'麥士威站 Maxwell',['TE:Outram Park>Maxwell'],2)),
@@ -395,10 +397,10 @@ const DAYS = [
     st('RW',"19:30",'上車',"", sx('往 VivoCity 方向',1,'怡豐城站 VivoCity',3)),
     st('VC',"19:35",'下車',"", walk('VSTA-HBF')),
     st('HBF',"19:45",'上車',"", mrt('NE','往 Punggol 方向',10,'實龍崗站 Serangoon',['NE:HarbourFront>Serangoon'],25)),
-    st('SER',"20:10",'下車',"", {m:'walk', txt:'出站就是 NEX 商場。'}),
-    {time:"20:15", name:"NEX 超市買菜：FairPrice Xtra／Cold Storage", url:"https://www.nex.com.sg", q:"FairPrice Xtra NEX Serangoon", lat:1.3506, lng:103.8722,
-      desc:"實龍崗站上面的 NEX 商場有 FairPrice Xtra 和 Cold Storage 兩家 24 小時超市，出站就到。玩了一整天，買現成熟食、泡麵或微波食品，簡單加熱就好。", go:walk('SER-H')},
-    H("20:45","回 布魯姆公寓式酒店 Bloom apart-hotel 簡單煮晚餐","只有電磁爐和平底鍋，不要大火爆炒。")
+    st('SER',"20:10",'下車',"", grab('在 NEX 門口叫 Grab 到 Chomp Chomp 約 10 分鐘（3 人分攤）。')),
+    {time:"20:25", name:"(AI)Chomp Chomp 熟食中心 晚餐", q:"Chomp Chomp Food Centre 20 Kensington Park Road", lat:1.36412, lng:103.8664,
+      desc:"20 Kensington Park Road，實龍崗花園的人氣夜間熟食中心，晚上 6 點到午夜。一次補齊必吃清單：福建蝦麵、炒粿條、蠔煎、菜頭粿（炒蘿蔔糕）、烤魔鬼魚、沙爹、薄餅、囉惹、甘蔗汁。各攤有些隔週公休，到了看哪攤有開；多數只收現金。週日晚上人多，先找位子再分頭點餐。", go:grab('叫 Grab 回飯店約 10 分鐘。')},
+    H("22:00","回 布魯姆公寓式酒店 Bloom apart-hotel",""),
   ]},
   {id:"D5", date:"1/4（一）", theme:"睡晚一點、松發肉骨茶、植物園、Nowhere Baths（女生）／Baker & Cook（男生）、回飯店煮晚餐", color:"#8a5cc2", stops:[
     H("11:00","布魯姆公寓式酒店 Bloom apart-hotel 出發","最後一天睡晚一點，早上先整理行李。", walk('H-SER')),
@@ -444,8 +446,6 @@ const DAYS = [
 /* ---------- 備選清單（候補景點、餐廳） ---------- */
 // 行程裡標成「備選」的點會自動列入；這裡放不在行程裡的候補
 const CANDS = [
-  {name:"(AI)Zam Zam 印度煎餅", near:"武吉士（12/31）", q:"Zam Zam Restaurant 697 North Bridge Road", lat:1.3023, lng:103.8585,
-    desc:"百年老店，印度煎餅 Murtabak。原本是 12/31 的午餐，改吃喜園後列為備選；逛哈芝巷時經過可以外帶一份，當晚上卡位的晚餐。"},
   {name:"Shake Shack Parkway Parade", near:"如切、東海岸附近", url:"https://www.shakeshack.com.sg/", q:"Shake Shack Parkway Parade Singapore", map:"https://maps.app.goo.gl/XQrSG4qyUHWtYnBL6", lat:1.30106, lng:103.90528,
     desc:"原本是 1/1 騎車前的午餐，1/1 改市區行程後列為備選。星耀樟宜也有 Shake Shack，1/5 去機場時可以吃。"},
   {name:"東海岸公園 騎 Anywheel 共享單車", near:"東海岸", url:"https://www.nparks.gov.sg", q:"Marine Cove East Coast Park", lat:1.3018, lng:103.91282,
@@ -535,11 +535,11 @@ const BUDGET = [
     ['12/31 吉卜力工作室物語（尖峰價）', S(55)], ['1/1 娘惹文化博物館（含導覽茶點方案）', S(38)], ['1/2 天際線斜坡滑車（2 趟）', S(30)],
     ['1/2 哈利波特：魔法幻境（起價）', S(59)], ['1/3 環球影城（Klook 1 日門票＋S$20 餐飲券）', 'NT$1,909'],
     ['1/1 國家美術館', S(20)], ['1/4 Nowhere Baths 湯屋 2 小時（週一女性專場，平日價；男生不泡可扣掉）', S(55)]]},
-  {name:'當地交通（S$89）', twd:Math.round(89*RATE), note:'估算', items:[
-    ['地鐵、聖淘沙捷運，每天約 S$8 × 6 天', S(48)], ['機場來回 Grab 6 人座（3 人分攤）', S(25)], ['1/1、1/2 Grab 三趟（3 人分攤）', S(16)]]},
-  {name:'餐飲 6 天（S$305）', twd:Math.round(305*RATE), note:'熟食中心為主，估算', items:[
-    ['12/31 Alani 早午餐、喜園、一家人甜品、晚餐', S(50)], ['1/1 BINGO、MIURA、328 叻沙、老巴剎沙爹', S(40)], ['1/1 Jigger & Pony、1/2 Nutmeg & Clove（每人各一杯調酒，約 S$30 × 2）', S(60)],
-    ['1/2 Ya Kun 下午茶、Taliwang 椰漿飯晚餐', S(45)], ['1/3 天天雞飯、園區午餐、超市熟食', S(45)],
+  {name:'當地交通（S$95）', twd:Math.round(95*RATE), note:'估算', items:[
+    ['地鐵、聖淘沙捷運，每天約 S$8 × 6 天', S(48)], ['機場來回 Grab 6 人座（3 人分攤）', S(25)], ['1/1、1/2、1/3 Grab 五趟（3 人分攤）', S(22)]]},
+  {name:'餐飲 6 天（S$310）', twd:Math.round(310*RATE), note:'熟食中心為主，估算', items:[
+    ['12/31 Alani 早午餐、喜園、一家人甜品、Zam Zam 外帶', S(50)], ['1/1 BINGO、MIURA、328 叻沙、老巴剎沙爹', S(40)], ['1/1 Jigger & Pony、1/2 Nutmeg & Clove（每人各一杯調酒，約 S$30 × 2）', S(60)],
+    ['1/2 Ya Kun 下午茶、Taliwang 椰漿飯晚餐', S(45)], ['1/3 天天雞飯、園區午餐、Chomp Chomp 晚餐', S(50)],
     ['1/4 松發肉骨茶、Mr. Coconut、超市買菜自己煮', S(40)], ['1/5 Ya Kun 早餐、機場', S(25)]]},
   {name:'雜支：eSIM、旅平險、伴手禮（粗估）', twd:2100, note:'粗估；往返桃園機場的停車與機捷費用另計', items:[
     ['新加坡 eSIM','約 400'], ['往返桃園機場：自駕＋機捷','另計'], ['旅行平安險','約 700'], ['伴手禮：斑蘭蛋糕、咖椰醬、TWG 茶','約 1,000']]}
@@ -689,7 +689,7 @@ let current='ALL';
 let brief=false; // 摘要模式：只列景點與餐廳
 let altView=false; // 備選清單
 let briefCat='all'; // 摘要分類：all／sight／food
-const FOOD_RE=/(Baker & Cook|喜園|Nutmeg|Jigger|老巴剎|早餐|午餐|晚餐|早午餐|下午茶|甜品|抹茶|BINGO|Shake Shack|Ya Kun|Coconut|Taliwang|Zam Zam|叻沙|沙爹|肉骨茶|Alani|超市|小販中心|美食)/;
+const FOOD_RE=/(Chomp Chomp|Murtabak|Baker & Cook|喜園|Nutmeg|Jigger|老巴剎|早餐|午餐|晚餐|早午餐|下午茶|甜品|抹茶|BINGO|Shake Shack|Ya Kun|Coconut|Taliwang|Zam Zam|叻沙|沙爹|肉骨茶|Alani|超市|小販中心|美食)/;
 const isFood = s => FOOD_RE.test(s.name);
 // 備選清單＝行程中標成備選的點（交通備案除外）＋ CANDS
 function candidates(){
