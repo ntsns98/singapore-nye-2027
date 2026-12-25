@@ -73,6 +73,9 @@ const WALK = {
 
 // 地鐵行駛路段：sgraildata（OpenStreetMap）軌道線形切出，polyline 精度 1e5
 const RAIL = {
+  "NE:Dhoby Ghaut>Outram Park": "qq|FwdyxR~Ft@jBS`FgB`OkHrG{A~CGtCZpItCxTjNh[zWgB{A",
+  "EW:Outram Park>Tanjong Pagar": "icyFohxxR`LgPnL}O",
+  "NS:Raffles Place>City Hall": "qwyFmnzxRya@}AeVL",
   "NE:HarbourFront>Farrer Park": "ucvF_ytxRQMc@qJm@_CkKwMa\\}[mVcTkWyZi[{WyTkNqIuCuC[_DFsGzAaOjHaFfBkBR_Gu@iu@}\\}B}Aw^aZ",
   "NE:Farrer Park>Serangoon": "qk_Gu`{xRue@{g@m[kVcZ_T}JsC{d@uHyVeBcWRgF]yTaIeJqGNH",
   "NE:Serangoon>Clarke Quay": "isfGaz~xROIdJpGxT`IfF\\bWSxVdBzd@tH|JrCbZ~Sl[jVte@zg@v^`Z|B|Ahu@|\\~Ft@jBS`FgB`OkHrG{A~CGtCZrDR",
