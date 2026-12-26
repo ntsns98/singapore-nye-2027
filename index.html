@@ -192,7 +192,7 @@
   <div class="ck">
     <label><input type="checkbox"><span>eSIM 或網卡</span></label>
     <label><input type="checkbox"><span>Grab（叫車）</span></label>
-    <label><input type="checkbox"><span>1/1 Jigger & Pony 18:30 Low Table（3 人）、1/2 Nutmeg & Clove 先訂位（蒂娜指定）</span></label>
+    <label><input type="checkbox"><span>✅ 已訂：1/1 Jigger & Pony 18:30 Low Table、1/2 Nutmeg & Clove 20:45（3 人；要取消須 24 小時前）</span></label>
     <label><input type="checkbox"><span>蒂娜：Jal Yoga Kovan 填免費體驗表單、用 WhatsApp 確認 1/2、1/4 早上課表</span></label>
     <label><input type="checkbox"><span>Google 地圖：把這份行程網頁加到書籤</span></label>
   </div>
@@ -345,7 +345,7 @@ const DAYS = [
     st('OP',"18:00",'轉乘',"轉東西線（綠）。", mrt('EW','往 Pasir Ris 方向',1,'丹戎巴葛站 Tanjong Pagar',['EW:Outram Park>Tanjong Pagar'],2)),
     st('TP',"18:10",'下車',"", {m:'walk', txt:'走到 Amara 酒店一樓，約 5 分鐘。'}),
     {time:"18:30", name:"Jigger & Pony 酒吧（蒂娜指定）", must:true, url:"https://www.jiggerandpony.com", q:"Jigger & Pony Amara Singapore 165 Tanjong Pagar Road", map:"https://maps.app.goo.gl/ejy8MS3FmdG2T5XX9", lat:1.27585, lng:103.84327,
-      desc:"在 Amara 酒店一樓（165 Tanjong Pagar Road），以改良經典調酒聞名，多次入選亞洲 50 大酒吧。元旦晚上 20:30 已客滿，改訂 18:30 Low Table（3 人，矮桌比較好聊天）。晚上 6 點開門。", go:{m:'walk', txt:'沿 Tanjong Pagar Road／Robinson Road 走到老巴剎，約 15 分鐘（約 1.1 公里）。'}},
+      desc:"✅ 已訂位：1/1（五）18:30，Low Table，3 人（確認信在訂位人信箱）。在 Amara 酒店一樓（165 Tanjong Pagar Road），以改良經典調酒聞名，多次入選亞洲 50 大酒吧。座位保留 2 小時（約到 20:30）；遲到要先打電話給店家，超過 15 分鐘座位可能讓給候位客人。限 18 歲以上入場。取消要在 24 小時前，否則或未到會收 S$50 訂位費（訂位時已預授權信用卡）。週五營業 18:00–02:00。", go:{m:'walk', txt:'沿 Tanjong Pagar Road／Robinson Road 走到老巴剎，約 15 分鐘（約 1.1 公里）。'}},
     {time:"20:00", name:"(AI)老巴剎 Lau Pa Sat 沙爹街晚餐", q:"Lau Pa Sat Satay Street", lat:1.28068, lng:103.85036,
       desc:"市中心的維多利亞式老熟食中心。旁邊的 Boon Tat Street 傍晚封街變成沙爹街，一整排烤沙爹攤，配啤酒。沙爹攤約晚上 7 點開始，8 點去正熱鬧，取代原本東海岸潟湖的沙爹晚餐。", go:{m:'walk', txt:'經萊佛士坊、浮爾頓一帶走到魚尾獅公園，約 15 分鐘。'}},
     {time:"21:00", name:"魚尾獅公園 Merlion Park", q:"Merlion Park Singapore", lat:1.2868, lng:103.85447,
@@ -387,7 +387,7 @@ const DAYS = [
     {time:"19:30", name:"Nasi Lemak Ayam Taliwang（Plaza Singapura）晚餐：椰漿飯", url:"https://www.taliwang.sg", q:"Nasi Lemak Ayam Taliwang Plaza Singapura", lat:1.30081, lng:103.84507,
       desc:"68 Orchard Road, Plaza Singapura 6 樓 Kopitiam 美食廣場（#06-15/16/17）。2021 年起入選米其林指南的印尼風椰漿飯，招牌是 Taliwang 烤雞腿配三種辣椒醬。營業約 9:00–21:30，晚餐別太晚到。", go:{m:'walk', txt:'沿 Bras Basah Road 走到 Purvis Street，約 17 分鐘（約 1.3 公里）；不想走可以叫 Grab。'}},
     {time:"20:45", name:"Nutmeg & Clove 酒吧（蒂娜指定）", must:true, q:"Nutmeg & Clove 8 Purvis Street Singapore", map:"https://maps.app.goo.gl/rvfSS8BHaCJNeH1s5", lat:1.29717, lng:103.85508,
-      desc:"8 Purvis Street，以新加坡在地風味入酒的調酒吧，曾入選 Tatler 亞太百大酒吧，也有在地口味的下酒菜。週六開到午夜以後；週六晚上人多，建議先訂位。", go:grab('叫 Grab 回飯店約 20 分鐘。')},
+      desc:"✅ 已訂位：1/2（六）20:45–22:45，3 人（確認信在訂位人信箱）。8 Purvis Street，以新加坡在地風味入酒的調酒吧，也有在地口味的下酒菜。座位保留 2 小時；只保留 15 分鐘，晚到要先打電話給店家。取消或改期要在 24 小時前，否則或未到會從登記的信用卡收費。每天 17:00–24:00，最後點餐 23:30。", go:grab('叫 Grab 回飯店約 20 分鐘。')},
     H("22:45","回 布魯姆公寓式酒店 Bloom apart-hotel",""),
   ]},
   {id:"D4", date:"1/3（日）", theme:"天天雞飯、環球影城、Baan Kanom Thai 泰式晚餐、Rich & Good", color:"#e08a1e", stops:[
