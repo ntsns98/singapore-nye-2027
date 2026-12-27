@@ -73,6 +73,8 @@ const WALK = {
 
 // 地鐵行駛路段：sgraildata（OpenStreetMap）軌道線形切出，polyline 精度 1e5
 const RAIL = {
+  "TE:Napier>Gardens by the Bay": "ih~FyctxRtFZfE[dBg@~EkD|B_Er@qGuA{NgAqDaEwEsAsCc@{B@kDx@iDlAiBpS{PxBqA|Cg@vELbM`BjP}Ah[p@|JGrD_@`D}A|FyFzFcN|FmKr@kAz@TPsTjRgc@zE{^bQ_v@we@sg@",
+  "CC:Bayfront>Promenade": "{nyFib|xReBUaOqFuGo@wQn@{OEcFxD",
   "NE:Dhoby Ghaut>Outram Park": "qq|FwdyxR~Ft@jBS`FgB`OkHrG{A~CGtCZpItCxTjNh[zWgB{A",
   "EW:Outram Park>Tanjong Pagar": "icyFohxxR`LgPnL}O",
   "NS:Raffles Place>City Hall": "qwyFmnzxRya@}AeVL",

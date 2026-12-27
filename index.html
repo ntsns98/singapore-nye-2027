@@ -183,10 +183,10 @@
   <h4>要先預約的票</h4>
   <div class="ck">
     <label><input type="checkbox"><span>✅ 已買：12/31 吉卜力工作室物語（Klook，3 人共 NT$3,987）</span></label>
-    <label><input type="checkbox"><span>1/4 Nowhere Baths：16:15，週一女性專場（平日價），女生同一時段</span></label>
+    <label><input type="checkbox"><span>✅ 已訂：1/4 Nowhere Baths 16:30（每人 S$55）</span></label>
     <label><input type="checkbox"><span>1/3 環球影城（Klook 含 S$20 餐飲券方案）</span></label>
     <label><input type="checkbox"><span>1/2 斜坡滑車、哈利波特（13:00 時段）</span></label>
-    <label><input type="checkbox"><span>線上先買：1/1 國家美術館、1/4 國家胡姬花園（Klook／KKday 電子票，比現場便宜）</span></label>
+    <label><input type="checkbox"><span>線上先買：1/1 國家美術館、1/4 國家胡姬花園、1/4 濱海灣花園雲霧林＋花穹（Klook／KKday 電子票）</span></label>
   </div>
 
   <h4>手機 App 與網路</h4>
@@ -233,7 +233,7 @@
 </div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="routes.js?v=16"></script>
+<script src="routes.js?v=17"></script>
 <script>
 const RATE = 25.5; // 1 SGD ≈ NT$25.5
 const T = n => Math.round(n).toLocaleString();
@@ -260,6 +260,7 @@ const STN = {
   RP:['萊佛士坊站','Raffles Place','NS26/EW14',1.28393,103.85143],
   FP:['花拉公園站','Farrer Park','NE8',1.31245,103.85424],
   TP:['丹戎巴葛站','Tanjong Pagar','EW15',1.27644,103.84571],
+  GBTB:['濱海灣花園站','Gardens by the Bay','TE22',1.2797,103.8699],
   CQ:['克拉碼頭站','Clarke Quay','NE5',1.28898,103.84687],
   TA:['直落亞逸站','Telok Ayer','DT18',1.28212,103.84874],
   CT:['牛車水站','Chinatown','NE4/DT19',1.28502,103.844],
@@ -421,7 +422,7 @@ const DAYS = [
       desc:"還有體力、想吃道地夜間熟食中心的話改去這裡：從 NEX 叫 Grab 約 10 分鐘，晚上 6 點到午夜。福建蝦麵、炒粿條、蠔煎、菜頭粿、烤魔鬼魚、沙爹、甘蔗汁一次補齊。各攤有些隔週公休，多數只收現金。吃完叫 Grab 回飯店約 10 分鐘。"},
     H("22:00","回 布魯姆公寓式酒店 Bloom apart-hotel",""),
   ]},
-  {id:"D5", date:"1/4（一）", theme:"睡晚一點、松發肉骨茶、植物園、Nowhere Baths（女生）／Baker & Cook（男生）、回飯店煮晚餐", color:"#8a5cc2", stops:[
+  {id:"D5", date:"1/4（一）", theme:"睡晚一點、松發肉骨茶、植物園、Nowhere Baths（女生）／Baker & Cook（男生）、濱海灣花園、超級樹燈光秀", color:"#8a5cc2", stops:[
     {kind:'alt', solo:true, time:"08:00", name:"只有蒂娜：Jal Yoga Kovan 瑜珈（08:00–10:15 之間選一堂）", url:"https://www.jalyoga.com.sg/", map:"https://share.google/SbnaseXq5QIfwzRo5", q:"Jal Yoga Kovan 1F Yio Chu Kang Road Singapore", lat:1.3558, lng:103.8803,
       desc:"其他人睡晚一點、整理行李。在飯店附近（Kovan 商圈，步行約 3 分鐘；1F Yio Chu Kang Rd），週一至週五 07:30–21:00、週六日 08:00–17:00，WhatsApp 89778049。第一堂免費體驗要先填官網表單（每間分店名額 20 個），課表出發前再到官網訂課系統確認。週一 07:30 開門，選 08:00–10:15 之間的一堂課（週一課表出發前確認），下課走回飯店梳洗，11:00 跟大家一起出發。"},
     H("11:00","布魯姆公寓式酒店 Bloom apart-hotel 出發","最後一天睡晚一點，早上先整理行李。", walk('H-SER')),
@@ -438,16 +439,23 @@ const DAYS = [
       desc:"UNESCO 世界遺產，免費入園，每天 5:00–24:00。從東陵門往北逛天鵝湖、音樂台、大草坪。", go:walk('BG-NOG')},
     {time:"14:30", name:"(AI)國家胡姬花園 National Orchid Garden", q:"National Orchid Garden Singapore", url:"https://www.nparks.gov.sg/sbg", lat:1.31163, lng:103.81478,
       desc:"植物園裡唯一要買票的區域，8:30–19:00（18:00 最後入場）。建議事先在 Klook／KKday 等平台買電子票，比現場 S$15 便宜（約 S$10），入口掃碼不用排隊。", go:walk('NOG-NWB')},
-    {time:"16:15", name:"Nowhere Baths 湯屋（女生）", url:"https://www.nowherebaths.com/", must:true, cost:55, q:"Nowhere Baths 14A Dempsey Road Singapore", map:"https://maps.app.goo.gl/LL25fW8DBeoZbLwk6", lat:1.30548, lng:103.80963,
-      desc:"登普西山上的現代湯屋，熱池、冷池、桑拿、蒸氣室，一次 2 小時，含毛巾和淋浴。週一整天是女性專場，女生來泡，價格跟平日一樣（2 小時約 S$55），比週末便宜。要穿泳衣（記得帶），須先上官網預約時段。週一 10:00–21:00。", go:{m:'walk', txt:'男生從湯屋走到 Baker & Cook，約 5 分鐘。'}},
-    {time:"16:15", name:"Baker & Cook（Dempsey）男生休息", q:"Baker & Cook Dempsey 30C Loewen Road", map:"https://maps.app.goo.gl/U5qGyKj6e36rX3At7", lat:1.30356, lng:103.81229,
-      desc:"30C Loewen Road，登普西山綠樹環繞的烘焙咖啡館，有麵包、甜點、咖啡和簡餐。女生泡湯的 2 小時，男生在這裡坐著休息、吃點東西。週一到週五 08:00–21:30。", go:{m:'walk', txt:'18:15 女生泡完到這裡會合，一起走到納比雅站，約 15 分鐘；累了可以直接叫 Grab 回飯店。'}},
-    st('NAP',"18:40",'上車',"回飯店要轉一次車；累了也可以直接叫 Grab，約 25 分鐘。", mrt('TE','往 Woodlands North 方向',2,'加利谷站 Caldecott',['TE:Napier>Caldecott'],6)),
-    st('CAL',"18:50",'轉乘',"轉環線（橘）。", mrt('CC','往 Marymount 方向（下一站 Marymount）',4,'實龍崗站 Serangoon',['CC:Caldecott>Serangoon'],10)),
-    st('SER',"19:10",'下車',"", {m:'walk', txt:'出站就是 NEX 商場。'}),
-    {time:"19:15", name:"NEX 超市買菜：FairPrice Xtra／Cold Storage", url:"https://www.nex.com.sg", q:"FairPrice Xtra NEX Serangoon", lat:1.3506, lng:103.8722,
-      desc:"實龍崗站上面的 NEX 商場有 FairPrice Xtra 和 Cold Storage 兩家 24 小時超市，出站就到。泡完湯回飯店自己煮。飯店只有電磁爐和平底鍋，買適合簡單煮的：火鍋肉片、青菜、雞蛋、麵或熟飯，加上水果、飲料；也可以買現成熟食回去加熱。", go:walk('SER-H')},
-    H("20:00","回 布魯姆公寓式酒店 Bloom apart-hotel 煮晚餐","最後一晚，記得整理行李。飯店回覆：廚房有電磁爐和平底鍋等簡單廚具。房間有煙霧警報器、沒有抽油煙機，只能簡單煮（煎蛋、燙青菜、煮麵、加熱熟食），不要大火爆炒或油煎冒煙。")
+    {time:"16:30", name:"Nowhere Baths 湯屋（女生）", url:"https://www.nowherebaths.com/", must:true, cost:55, q:"Nowhere Baths 14A Dempsey Road Singapore", map:"https://maps.app.goo.gl/LL25fW8DBeoZbLwk6", lat:1.30548, lng:103.80963,
+      desc:"✅ 已訂 1/4 16:30，每人 S$55。登普西山上的現代湯屋，熱池、冷池、桑拿、蒸氣室，一次 2 小時，含毛巾和淋浴。週一整天是女性專場，女生來泡，價格跟平日一樣（2 小時約 S$55），比週末便宜。要穿泳衣（記得帶），須先上官網預約時段。週一 10:00–21:00。", go:{m:'walk', txt:'男生從湯屋走到 Baker & Cook，約 5 分鐘。'}},
+    {time:"16:30", name:"Baker & Cook（Dempsey）男生休息", q:"Baker & Cook Dempsey 30C Loewen Road", map:"https://maps.app.goo.gl/U5qGyKj6e36rX3At7", lat:1.30356, lng:103.81229,
+      desc:"30C Loewen Road，登普西山綠樹環繞的烘焙咖啡館，有麵包、甜點、咖啡和簡餐。女生泡湯的 2 小時，男生在這裡坐著休息、吃點東西。週一到週五 08:00–21:30。", go:{m:'walk', txt:'18:30 女生泡完到這裡會合，一起走到納比雅站（約 15 分鐘）去濱海灣花園。'}},
+    st('NAP',"18:50",'上車',"往濱海灣花園，不用轉車。", mrt('TE','往 Bayshore 方向',10,'濱海灣花園站 Gardens by the Bay',['TE:Napier>Gardens by the Bay'],22)),
+    st('GBTB',"19:15",'下車',"往花穹、雲霧林方向出站。", {m:'walk', txt:'經過天橋走到雲霧林入口，約 8 分鐘。'}),
+    {time:"19:25", name:"濱海灣花園 雲霧林 Cloud Forest", url:"https://www.gardensbythebay.com.sg", q:"Cloud Forest Gardens by the Bay", lat:1.2840, lng:103.8659,
+      desc:"室內 35 公尺高的人造雲霧山和室內瀑布，搭電梯上頂樓再沿空中步道往下走，約 40 分鐘。每天 9:00–21:00，最後入場 20:00，一定要在 20:00 前進場。建議事先在 Klook／KKday 買「雲霧林＋花穹」雙館票，入口掃碼。", go:{m:'walk', txt:'走到隔壁的花穹，約 2 分鐘。'}},
+    {time:"20:05", name:"濱海灣花園 花穹 Flower Dome", url:"https://www.gardensbythebay.com.sg", q:"Flower Dome Gardens by the Bay", lat:1.2843, lng:103.8644,
+      desc:"全球最大的玻璃溫室之一，世界各地的花卉與千年橄欖樹，約 30 分鐘。最後入場 20:30。", go:{m:'walk', txt:'走到超級樹叢，約 8 分鐘。'}},
+    {time:"20:45", name:"超級樹叢 Supertree Grove＋燈光音樂秀 Garden Rhapsody", q:"Supertree Grove Gardens by the Bay", lat:1.2816, lng:103.8636,
+      desc:"免費。18 棵 25–50 公尺高的超級樹，每晚 19:45、20:45 兩場燈光音樂秀，每場約 15 分鐘，躺在樹下草地看最舒服。聖誕仙境（Christmas Wonderland）只到 1/3，1/4 超級樹叢恢復免費開放。OCBC 空中步道最後入場 20:30，這次來不及上去。", go:{m:'walk', txt:'經過龍蜓橋（Dragonfly Bridge）走到濱海灣金沙購物中心 B2，約 12 分鐘。'}},
+    {time:"21:15", name:"濱海灣金沙 Rasapura Masters 美食街晚餐", q:"Rasapura Masters Marina Bay Sands", lat:1.2834, lng:103.8590,
+      desc:"The Shoppes at Marina Bay Sands B2 的大型美食街，2025 年翻新後有米其林推薦攤位，部分攤位 24 小時營業，晚上也吃得到；Taliwang 椰漿飯在這裡也有攤位。", go:{m:'walk', txt:'走到海灣舫站，約 3 分鐘。'}},
+    st('BAYF',"22:00",'上車',"回飯店，不用轉車。", mrt('CC','往 HarbourFront 方向（經 Promenade）',10,'實龍崗站 Serangoon',['CC:Bayfront>Promenade','CC:Promenade>Serangoon'],22)),
+    st('SER',"22:25",'下車',"", walk('SER-H')),
+    H("22:35","回 布魯姆公寓式酒店 Bloom apart-hotel","最後一晚，記得整理行李。"),
   ]},
   {id:"D6", date:"1/5（二）", theme:"Ya Kun 早餐、星耀樟宜瀑布、伴手禮、返程", color:"#8c959b", stops:[
     H("08:00","布魯姆公寓式酒店 Bloom apart-hotel 退房","前一晚先確認行李，早餐到機場吃 Ya Kun。", grab('約 25 分鐘到樟宜 T1（酷航在第一航廈），3 人加行李可叫 6 人座車型。')),
@@ -552,16 +560,16 @@ const BUDGET = [
   {name:'住宿 5 晚（布魯姆公寓式酒店 ÷ 3 人）', twd:11466, note:'已訂', items:[
     ['布魯姆公寓式酒店，12/31 – 1/5 共 5 晚',''], ['住宿總價','34,397'], ['每晚約','6,879'],
     ['3 人分攤，每人','11,466']]},
-  {name:'門票 7 項（S$170＋環球影城 NT$1,909＋吉卜力 NT$1,329）', twd:Math.round(170*RATE)+1909+1329, note:'非居民成人票，依日期與時段可能浮動；美術館、胡姬花園以線上價估算', items:[
+  {name:'門票 8 項（S$220＋環球影城 NT$1,909＋吉卜力 NT$1,329）', twd:Math.round(220*RATE)+1909+1329, note:'非居民成人票，依日期與時段可能浮動；美術館、胡姬花園以線上價估算', items:[
     ['12/31 吉卜力工作室物語（已買，Klook）', 'NT$1,329'], ['1/2 天際線斜坡滑車（2 趟）', S(30)],
     ['1/2 哈利波特：魔法幻境（起價）', S(59)], ['1/3 環球影城（Klook 1 日門票＋S$20 餐飲券）', 'NT$1,909'],
-    ['1/1 國家美術館（線上票）', S(16)], ['1/4 國家胡姬花園（線上票）', S(10)], ['1/4 Nowhere Baths 湯屋 2 小時（週一女性專場，平日價；男生不泡可扣掉）', S(55)]]},
+    ['1/1 國家美術館（線上票）', S(16)], ['1/4 國家胡姬花園（線上票）', S(10)], ['1/4 濱海灣花園 雲霧林＋花穹（約）', S(50)], ['1/4 Nowhere Baths 湯屋 2 小時（週一女性專場，平日價；男生不泡可扣掉）', S(55)]]},
   {name:'當地交通（S$84）', twd:Math.round(84*RATE), note:'估算', items:[
     ['地鐵、聖淘沙捷運，每天約 S$8 × 6 天', S(48)], ['機場來回 Grab 6 人座（3 人分攤）', S(25)], ['1/1、1/2 Grab 兩趟（3 人分攤）', S(11)]]},
-  {name:'餐飲 6 天（S$315）', twd:Math.round(315*RATE), note:'熟食中心為主，估算', items:[
+  {name:'餐飲 6 天（S$320）', twd:Math.round(320*RATE), note:'熟食中心為主，估算', items:[
     ['12/31 Alani 早午餐、喜園、一家人甜品、Zam Zam 外帶', S(50)], ['1/1 BINGO、MIURA、328 叻沙、金珠娘惹糕、老巴剎沙爹', S(45)], ['1/1 Jigger & Pony、1/2 Nutmeg & Clove（每人各一杯調酒，約 S$30 × 2）', S(60)],
     ['1/2 Ya Kun 下午茶、Taliwang 椰漿飯晚餐', S(45)], ['1/3 天天雞飯、園區午餐、Baan Kanom Thai 晚餐', S(50)],
-    ['1/4 松發肉骨茶、Mr. Coconut、超市買菜自己煮', S(40)], ['1/5 Ya Kun 早餐、機場', S(25)]]},
+    ['1/4 松發肉骨茶、Mr. Coconut、Rasapura 美食街晚餐', S(45)], ['1/5 Ya Kun 早餐、機場', S(25)]]},
   {name:'雜支：eSIM、旅平險、伴手禮（粗估）', twd:2100, note:'粗估；往返桃園機場的停車與機捷費用另計', items:[
     ['新加坡 eSIM','約 400'], ['往返桃園機場：自駕＋機捷','另計'], ['旅行平安險','約 700'], ['伴手禮：斑蘭蛋糕、咖椰醬、TWG 茶','約 1,000']]}
 ];
@@ -710,7 +718,7 @@ let current='ALL';
 let brief=false; // 摘要模式：只列景點與餐廳
 let altView=false; // 備選清單
 let briefCat='all'; // 摘要分類：all／sight／food
-const FOOD_RE=/(Chomp Chomp|娘惹糕|Rich & Good|Baan Kanom|Murtabak|Baker & Cook|喜園|Nutmeg|Jigger|老巴剎|早餐|午餐|晚餐|早午餐|下午茶|甜品|抹茶|BINGO|Shake Shack|Ya Kun|Coconut|Taliwang|Zam Zam|叻沙|沙爹|肉骨茶|Alani|超市|小販中心|美食)/;
+const FOOD_RE=/(Chomp Chomp|Rasapura|娘惹糕|Rich & Good|Baan Kanom|Murtabak|Baker & Cook|喜園|Nutmeg|Jigger|老巴剎|早餐|午餐|晚餐|早午餐|下午茶|甜品|抹茶|BINGO|Shake Shack|Ya Kun|Coconut|Taliwang|Zam Zam|叻沙|沙爹|肉骨茶|Alani|超市|小販中心|美食)/;
 const isFood = s => FOOD_RE.test(s.name);
 // 備選清單＝行程中標成備選的點（交通備案除外）＋ CANDS
 function candidates(){
