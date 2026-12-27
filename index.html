@@ -141,6 +141,20 @@
     aside{order:2;border-right:none;border-top:1px solid var(--line)}
     #mapwrap{order:1}
   }
+  /* 列印／存成 PDF：只留行程文字，給沒網路時離線看 */
+  .printhint{display:none}
+  @media print{
+    @page{size:A4;margin:12mm}
+    html,body{height:auto;background:#fff}
+    .app{display:block;height:auto}
+    aside{overflow:visible;border:none}
+    #mapwrap,.sticky,.note,.prep-bg,.btoolbar,.links,.seg{display:none!important}
+    .printhint{display:block;font-size:11px;color:#5b6a70;margin-top:4px}
+    .day{break-before:page}
+    .stop,.leg,.day h2{break-inside:avoid}
+    .stop{cursor:auto}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
 </style>
 </head>
 <body>
@@ -150,6 +164,7 @@
       <h1>新加坡六天五夜跨年路線</h1>
       <div class="sub">2026/12/31（四）– 2027/1/5（二）· 酷航 · 住布魯姆公寓式酒店（實龍崗）</div>
       <details class="budget" id="budget"></details>
+      <div class="printhint" id="printhint"></div>
     </header>
     <div class="sticky">
       <div class="search"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="7" cy="7" r="4.8"/><path d="M10.6 10.6 14 14"/></svg>
@@ -778,6 +793,25 @@ function renderTabs(){
   pb.innerHTML=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2.5" width="10" height="12" rx="1.5"/><path d="M6 2.5V1.5h4v1M5.5 7l1.2 1.2L9 6M5.5 11h5"/></svg>行前`;
   pb.onclick=openPrep;
   tabsEl.appendChild(pb);
+  const db=document.createElement('button');
+  db.className='briefbtn'; db.type='button'; db.title='下載 PDF（離線看行程）：在列印畫面選「儲存為 PDF」';
+  db.innerHTML=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.8 7 8 10.2 11.2 7M2.5 12v1.5h11V12"/></svg>PDF`;
+  db.onclick=downloadPDF;
+  tabsEl.appendChild(db);
+}
+// 下載 PDF：暫時切到「全部＋詳細」並展開預算，叫出列印畫面（選「儲存為 PDF」），印完還原
+function downloadPDF(){
+  const keep={current, brief, altView, query, open:document.getElementById('budget').open};
+  current='ALL'; brief=false; altView=false; query='';
+  document.getElementById('budget').open=true;
+  const d=new Date();
+  document.getElementById('printhint').textContent=`離線版行程，產生於 ${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}；最新版請看 https://ntsns98.github.io/singapore-nye-2027/`;
+  renderList();
+  const restore=()=>{ window.removeEventListener('afterprint',restore);
+    current=keep.current; brief=keep.brief; altView=keep.altView; query=keep.query;
+    document.getElementById('budget').open=keep.open; renderTabs(); renderList(); };
+  window.addEventListener('afterprint',restore);
+  setTimeout(()=>window.print(),50);
 }
 function legRow(go, day){
   const row=document.createElement('div'); row.className='leg';
