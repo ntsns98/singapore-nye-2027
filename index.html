@@ -182,7 +182,7 @@
 
   <h4>要先預約的票</h4>
   <div class="ck">
-    <label><input type="checkbox"><span>12/31 吉卜力工作室物語：約 12:00 入場時段</span></label>
+    <label><input type="checkbox"><span>✅ 已買：12/31 吉卜力工作室物語（Klook，3 人共 NT$3,987）</span></label>
     <label><input type="checkbox"><span>1/4 Nowhere Baths：16:15，週一女性專場（平日價），女生同一時段</span></label>
     <label><input type="checkbox"><span>1/3 環球影城（Klook 含 S$20 餐飲券方案）</span></label>
     <label><input type="checkbox"><span>1/2 斜坡滑車、哈利波特（13:00 時段）</span></label>
@@ -295,7 +295,7 @@ const DAYS = [
     st('TA',"11:40",'上車',"往濱海灣花園。", mrt('DT','往 Bukit Panjang 方向',2,'海灣舫站 Bayfront',['DT:Telok Ayer>Bayfront'],4)),
     st('BAYF',"11:45",'下車',"出站後跟著 Gardens by the Bay 指標走。", walk('BAYF-GHIBLI')),
     {time:"12:00", name:"吉卜力工作室物語 The Story of Studio Ghibli", must:true, q:"The Story of Studio Ghibli Gardens by the Bay West Lawn", url:"https://www.gardensbythebay.com.sg", cost:55, lat:1.2838, lng:103.8612,
-      desc:"濱海灣花園西草坪，12 個實景電影世界，建議預約 12:00 左右的入場時段。", go:walk('GHIBLI-BAYF')},
+      desc:"✅ 已買：Klook 電子票，3 人共 NT$3,987（每人 NT$1,329），入場出示 Klook App 裡的 QR Code（建議先截圖）。濱海灣花園西草坪，12 個實景電影世界，每天 10:00–19:00。只含吉卜力展，不含濱海灣花園的花穹、雲霧林；旁邊的擎天樹區免費，看完可以順便走走。", go:walk('GHIBLI-BAYF')},
     st('BAYF',"13:40",'上車',"往武吉士一帶。", mrt('DT','往 Bukit Panjang 方向',2,'武吉士站 Bugis',['DT:Bayfront>Bugis'],4)),
     st('BUG',"13:50",'下車',"", {m:'walk', txt:'沿 North Bridge Road 往南走到 Purvis Street 口，約 10 分鐘。'}),
     {time:"14:00", name:"喜園 YY Kafei Dian 午餐", q:"YY Kafei Dian 37 Beach Road Singapore", map:"https://maps.app.goo.gl/uh9gAyeA31vovuj48", lat:1.29685, lng:103.85545,
@@ -552,8 +552,8 @@ const BUDGET = [
   {name:'住宿 5 晚（布魯姆公寓式酒店 ÷ 3 人）', twd:11466, note:'已訂', items:[
     ['布魯姆公寓式酒店，12/31 – 1/5 共 5 晚',''], ['住宿總價','34,397'], ['每晚約','6,879'],
     ['3 人分攤，每人','11,466']]},
-  {name:'門票 7 項（S$225＋環球影城 NT$1,909）', twd:Math.round(225*RATE)+1909, note:'非居民成人票，依日期與時段可能浮動；美術館、胡姬花園以線上價估算', items:[
-    ['12/31 吉卜力工作室物語（尖峰價）', S(55)], ['1/2 天際線斜坡滑車（2 趟）', S(30)],
+  {name:'門票 7 項（S$170＋環球影城 NT$1,909＋吉卜力 NT$1,329）', twd:Math.round(170*RATE)+1909+1329, note:'非居民成人票，依日期與時段可能浮動；美術館、胡姬花園以線上價估算', items:[
+    ['12/31 吉卜力工作室物語（已買，Klook）', 'NT$1,329'], ['1/2 天際線斜坡滑車（2 趟）', S(30)],
     ['1/2 哈利波特：魔法幻境（起價）', S(59)], ['1/3 環球影城（Klook 1 日門票＋S$20 餐飲券）', 'NT$1,909'],
     ['1/1 國家美術館（線上票）', S(16)], ['1/4 國家胡姬花園（線上票）', S(10)], ['1/4 Nowhere Baths 湯屋 2 小時（週一女性專場，平日價；男生不泡可扣掉）', S(55)]]},
   {name:'當地交通（S$84）', twd:Math.round(84*RATE), note:'估算', items:[
