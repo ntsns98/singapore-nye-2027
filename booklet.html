@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>新加坡跨年之旅 行前手冊</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1d2a2c;--muted:#5d6b6e;--teal:#0f4c4a;--teal2:#16706b;--sand:#f7f1e6;--coral:#e4572e;--gold:#c9952b;--line:#e3dccd}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#d9d4ca;color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .serif{font-family:"Noto Serif TC","PingFang TC",serif}
+  .page{width:210mm;height:297mm;margin:10mm auto;background:#fff;position:relative;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.18);display:flex;flex-direction:column}
+  .pad{padding:16mm 15mm 12mm}
+  .foot{position:absolute;left:15mm;right:15mm;bottom:7mm;display:flex;justify-content:space-between;font-size:7.5pt;color:#9aa3a4;letter-spacing:.08em}
+  h2.sec{font-size:20pt;margin:0 0 2mm;color:var(--teal)}
+  .kicker{font-size:8pt;letter-spacing:.3em;color:var(--coral);font-weight:700;text-transform:uppercase}
+  .rule{height:2px;width:18mm;background:var(--coral);margin:3mm 0 6mm}
+
+  /* 封面 */
+  .cover{background:var(--teal);color:#fff}
+  .cover .top{padding:22mm 18mm 0}
+  .cover .yr{font-size:9pt;letter-spacing:.4em;color:#f2c879;font-weight:700}
+  .cover h1{font-size:44pt;line-height:1.12;margin:6mm 0 4mm;font-weight:900}
+  .cover h1 small{display:block;font-size:17pt;font-weight:600;color:#cfe5e1;margin-top:3mm;letter-spacing:.05em}
+  .cover .meta{display:flex;gap:8mm;margin-top:8mm;font-size:10pt;color:#d6ebe7}
+  .cover .meta b{display:block;font-size:15pt;color:#fff;margin-bottom:1mm}
+  .cover svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto}
+  .cover .tag{position:absolute;right:15mm;top:18mm;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:2mm 4mm;font-size:8.5pt;letter-spacing:.2em}
+
+  /* 總覽 */
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-bottom:7mm}
+  .fact{background:var(--sand);border-radius:3mm;padding:4mm 5mm}
+  .fact h4{margin:0 0 2mm;font-size:8pt;letter-spacing:.2em;color:var(--gold)}
+  .fact p{margin:0;font-size:9.5pt;line-height:1.6}
+  .fact p b{font-size:11pt}
+  .ovgrid{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+  .ov{border:1px solid var(--line);border-radius:3mm;padding:4mm 5mm 4mm;position:relative;overflow:hidden}
+  .ov::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2.2mm;background:var(--c)}
+  .ov .d{font-size:8pt;font-weight:700;color:var(--c);letter-spacing:.15em}
+  .ov h3{margin:1mm 0 2mm;font-size:12.5pt;line-height:1.35}
+  .ov ul{margin:0;padding-left:4mm;font-size:8.8pt;line-height:1.6;color:var(--muted)}
+
+  /* 每日頁 */
+  .dhead{background:var(--c);color:#fff;padding:13mm 15mm 9mm;position:relative}
+  .dhead .num{position:absolute;right:13mm;top:5mm;font-size:72pt;font-weight:900;opacity:.18;line-height:1}
+  .dhead .dt{font-size:9pt;letter-spacing:.3em;font-weight:700;opacity:.9}
+  .dhead h2{margin:2mm 0 3mm;font-size:23pt;line-height:1.25;font-weight:900}
+  .dhead p{margin:0;font-size:9.5pt;line-height:1.7;max-width:150mm;opacity:.95}
+  .dbody{padding:7mm 15mm 0;display:grid;grid-template-columns:1fr 58mm;gap:7mm;flex:1}
+  .lbl{font-size:8pt;letter-spacing:.25em;color:var(--c);font-weight:700;margin:0 0 3mm;display:flex;align-items:center;gap:2mm}
+  .lbl::after{content:"";flex:1;height:1px;background:var(--line)}
+  .hl{display:grid;gap:3.5mm;margin-bottom:6mm}
+  .card{background:var(--sand);border-radius:3mm;padding:4mm 5mm;position:relative}
+  .card .tm{font-size:8pt;font-weight:700;color:var(--c)}
+  .card h4{margin:1mm 0 1.5mm;font-size:11.5pt}
+  .card p{margin:0;font-size:8.8pt;line-height:1.6;color:#3d4a4c}
+  .card .badge{position:absolute;right:4mm;top:4mm;font-size:7.5pt;font-weight:700;padding:.6mm 2.2mm;border-radius:999px;background:#fff;color:var(--c);border:1px solid var(--c)}
+  .tl{list-style:none;margin:0;padding:0;font-size:8.6pt}
+  .tl li{display:grid;grid-template-columns:12mm 1fr;padding:1.4mm 0;border-bottom:1px dotted var(--line);line-height:1.4}
+  .tl li span{color:var(--c);font-weight:700}
+  .tl li.food{color:var(--ink)}
+  .tl li.food::after{content:""}
+  .side .box{border:1px solid var(--line);border-radius:3mm;padding:4mm;margin-bottom:5mm}
+  .dish{display:flex;gap:3mm;align-items:flex-start;padding:2mm 0;border-bottom:1px dotted var(--line)}
+  .dish:last-child{border-bottom:none}
+  .dish i{flex:none;width:7mm;height:7mm;border-radius:50%;background:var(--c);color:#fff;font-style:normal;font-size:8pt;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .dish b{display:block;font-size:9.5pt}
+  .dish small{font-size:8pt;color:var(--muted)}
+  .tips{margin:0;padding-left:4mm;font-size:8.5pt;line-height:1.65;color:#3d4a4c}
+  .tips li{margin-bottom:1.5mm}
+
+  /* 美食頁 */
+  .fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+  .fcard{border-radius:3mm;padding:4.5mm;background:var(--sand);min-height:40mm;display:flex;flex-direction:column}
+  .fcard .ic{width:10mm;height:10mm;border-radius:50%;background:var(--coral);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:11pt;margin-bottom:2.5mm}
+  .fcard h4{margin:0 0 1mm;font-size:12pt}
+  .fcard .en{font-size:7.5pt;color:var(--gold);letter-spacing:.1em;font-weight:700;margin-bottom:2mm}
+  .fcard p{margin:0 0 2mm;font-size:8.5pt;line-height:1.55;color:#3d4a4c;flex:1}
+  .fcard .where{font-size:8pt;font-weight:700;color:var(--teal2)}
+
+  /* 預約與資訊 */
+  table.bk{width:100%;border-collapse:collapse;font-size:8.8pt;margin-bottom:7mm}
+  table.bk th{text-align:left;font-size:7.5pt;letter-spacing:.15em;color:var(--muted);border-bottom:2px solid var(--teal);padding:2mm}
+  table.bk td{padding:2.2mm 2mm;border-bottom:1px solid var(--line);vertical-align:top}
+  .st{display:inline-block;font-size:7.5pt;font-weight:700;padding:.5mm 2mm;border-radius:999px;white-space:nowrap}
+  .st.ok{background:#e1f2ea;color:#1d7a4f}.st.todo{background:#fde9e2;color:#b5401c}
+  .info{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3.5mm}
+  .info div{background:var(--sand);border-radius:3mm;padding:3.5mm 4mm}
+  .info h5{margin:0 0 1.5mm;font-size:9.5pt;color:var(--teal)}
+  .info p{margin:0;font-size:8.2pt;line-height:1.55;color:#3d4a4c}
+
+  /* 工具列（只在畫面上） */
+  .bar{position:fixed;right:16px;bottom:16px;display:flex;gap:8px;z-index:9}
+  .bar a,.bar button{font:inherit;font-size:14px;font-weight:700;border:none;border-radius:999px;padding:12px 18px;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.25);text-decoration:none;display:flex;align-items:center;gap:6px}
+  .bar button{background:var(--coral);color:#fff}
+  .bar a{background:#fff;color:var(--teal)}
+  .bar svg{width:16px;height:16px}
+
+  @media screen and (max-width:820px){
+    .page{zoom:calc(100vw / 220mm)}
+  }
+  @media print{
+    @page{size:A4;margin:0}
+    html,body{background:#fff}
+    .page{margin:0;box-shadow:none;break-after:page}
+    .bar{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <a href="./">← 回路線地圖</a>
+  <button type="button" onclick="window.print()"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.8 7 8 10.2 11.2 7M2.5 12v1.5h11V12"/></svg>下載 PDF</button>
+</div>
+
+<!-- 封面 -->
+<section class="page cover">
+  <div class="tag">TRAVEL GUIDE</div>
+  <div class="top">
+    <div class="yr">SINGAPORE · 2026 → 2027</div>
+    <h1 class="serif">新加坡<br>跨年之旅<small>花園城市的六天五夜</small></h1>
+    <div class="meta">
+      <div><b>12/31 – 1/5</b>2026 – 2027</div>
+      <div><b>6 天 5 夜</b>三人自由行</div>
+      <div><b>實龍崗</b>布魯姆公寓式酒店</div>
+    </div>
+  </div>
+  <svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f4c4a" stop-opacity="0"/><stop offset="1" stop-color="#0a3433"/></linearGradient></defs>
+    <rect width="800" height="520" fill="url(#sky)"/>
+    <!-- 煙火 -->
+    <g stroke="#f2c879" stroke-width="2.5" stroke-linecap="round" opacity=".9">
+      <g transform="translate(600 120)"><path d="M0-46V-20M0 20V46M-46 0H-20M20 0H46M-33-33-15-15M15 15 33 33M-33 33-15 15M15-15 33-33"/></g>
+    </g>
+    <g stroke="#e4572e" stroke-width="2.2" stroke-linecap="round" opacity=".85">
+      <g transform="translate(470 70) scale(.65)"><path d="M0-46V-20M0 20V46M-46 0H-20M20 0H46M-33-33-15-15M15 15 33 33M-33 33-15 15M15-15 33-33"/></g>
+      <g transform="translate(700 210) scale(.5)"><path d="M0-46V-20M0 20V46M-46 0H-20M20 0H46M-33-33-15-15M15 15 33 33M-33 33-15 15M15-15 33-33"/></g>
+    </g>
+    <!-- 三座大樓與頂樓平台 -->
+    <g fill="#e9f1ef">
+      <path d="M420 520 L428 300 L462 300 L470 520Z"/><path d="M490 520 L498 300 L532 300 L540 520Z"/><path d="M560 520 L568 300 L602 300 L610 520Z"/>
+      <path d="M404 292 Q520 278 640 290 L640 300 L404 304Z"/>
+    </g>
+    <!-- 樹形結構 -->
+    <g fill="none" stroke="#7fc4b8" stroke-width="3">
+      <path d="M110 520 L120 360 M120 360 Q80 320 60 300 M120 360 Q120 310 120 290 M120 360 Q160 320 180 300 M60 300 Q120 280 180 300"/>
+      <path d="M230 520 L238 320 M238 320 Q190 270 168 250 M238 320 Q238 260 238 240 M238 320 Q286 270 308 250 M168 250 Q238 226 308 250"/>
+      <path d="M335 520 L341 390 M341 390 Q310 360 296 346 M341 390 Q341 350 341 336 M341 390 Q372 360 386 346 M296 346 Q341 330 386 346"/>
+    </g>
+    <path d="M0 470 Q200 455 400 470 T800 468 V520 H0Z" fill="#082a29"/>
+  </svg>
+</section>
+
+<!-- 旅程一覽 -->
+<section class="page"><div class="pad">
+  <div class="kicker">Overview</div>
+  <h2 class="sec serif">旅程一覽</h2><div class="rule"></div>
+  <div class="facts">
+    <div class="fact"><h4>去程航班</h4><p><b>酷航 TR873</b><br>12/31（四）01:50 桃園 T1 → 06:30 樟宜 T1</p></div>
+    <div class="fact"><h4>回程航班</h4><p><b>酷航 TR872</b><br>1/5（二）12:20 樟宜 T1 → 17:00 桃園 T1</p></div>
+    <div class="fact"><h4>住宿</h4><p><b>布魯姆公寓式酒店 Bloom apart-hotel</b><br>752 Upper Serangoon Road，實龍崗站步行可到</p></div>
+    <div class="fact"><h4>當地交通</h4><p><b>地鐵＋Grab</b><br>地鐵直接刷感應式信用卡進站；跨區或深夜叫 Grab</p></div>
+  </div>
+  <div class="ovgrid" id="ovgrid"></div>
+</div><div class="foot"><span>SINGAPORE NEW YEAR 2027</span><span>02</span></div></section>
+
+<div id="days"></div>
+
+<!-- 必吃美食 -->
+<section class="page"><div class="pad">
+  <div class="kicker">Must Eat</div>
+  <h2 class="sec serif">這趟要吃到的新加坡味道</h2><div class="rule"></div>
+  <div class="fgrid" id="fgrid"></div>
+</div><div class="foot"><span>SINGAPORE NEW YEAR 2027</span><span>09</span></div></section>
+
+<!-- 預約與實用資訊 -->
+<section class="page"><div class="pad">
+  <div class="kicker">Bookings & Tips</div>
+  <h2 class="sec serif">門票預約與實用資訊</h2><div class="rule"></div>
+  <table class="bk">
+    <thead><tr><th>日期</th><th>項目</th><th>方案</th><th>每人</th><th>狀態</th></tr></thead>
+    <tbody id="bk"></tbody>
+  </table>
+  <div class="info">
+    <div><h5>時差與天氣</h5><p>和台灣沒有時差。12–1 月是雨季，約 25–31°C，午後常有陣雨，帶折傘、薄外套（室內冷氣強）。</p></div>
+    <div><h5>貨幣與付款</h5><p>新加坡幣 S$1 ≈ NT$25.5。多數地方可刷卡；熟食中心不少攤位只收現金，身上留一些零錢。</p></div>
+    <div><h5>插座與電壓</h5><p>英式三孔（G 型）、230V。記得帶轉接頭，手機、相機充電器多半不用變壓器。</p></div>
+    <div><h5>餐廳帳單</h5><p>餐廳常加 10% 服務費和 9% 消費稅，不用另外給小費。熟食中心沒有服務費。</p></div>
+    <div><h5>當地規定</h5><p>口香糖禁止販售，也不要帶入境。地鐵上禁止飲食。公共場所多數禁菸，罰款很重。</p></div>
+    <div><h5>緊急電話</h5><p>警察 999，救護車、消防 995。護照影本和旅平險資料放在手機裡備份。</p></div>
+  </div>
+</div><div class="foot"><span>SINGAPORE NEW YEAR 2027</span><span>10</span></div></section>
+
+<script>
+const DAYS = [
+  {c:'#d1495b', d:'DAY 1', date:'12/31（四）', title:'抵達獅城，花園裡等跨年煙火',
+   intro:'清晨落地，先寄放行李，到牛車水附近的頂樓咖啡廳吃早午餐。下午一整段都在濱海灣花園：吉卜力展、雲霧林、花穹、超級樹叢，傍晚外帶漢堡到岸邊卡位，看 2027 年的第一場煙火。',
+   ov:['吉卜力工作室物語','雲霧林＋花穹','濱海灣跨年煙火'],
+   hl:[
+     {tm:'12:00', n:'吉卜力工作室物語', p:'濱海灣花園西草坪的特展，12 個實景電影場景，龍貓、神隱少女都在裡面，邊走邊拍。', b:'已買'},
+     {tm:'14:00', n:'雲霧林＋花穹', p:'35 公尺高的室內瀑布和雲霧山，再到全球最大的玻璃溫室看花。兩館要同一天看完。'},
+     {tm:'18:00', n:'濱海灣跨年', p:'在岸邊走廊卡位，22:30 起分段施放煙火直到跨年後。散場改到濱海灣站搭車，直達飯店。'}],
+   tl:[['06:30','抵達樟宜機場，Grab 到飯店寄放行李'],['10:30','Alani 頂樓早午餐'],['12:00','吉卜力工作室物語'],['14:00','雲霧林'],['15:00','花穹'],['15:45','超級樹叢（17:15 前離開）'],['17:20','Shake Shack 外帶卡位晚餐'],['18:00','濱海灣岸邊卡位跨年'],['00:30','濱海灣站搭車回飯店']],
+   food:[['Alani','希臘風烘焙早午餐、開心果肉桂捲'],['Shake Shack','被植物包圍的花園分店，外帶當跨年晚餐']],
+   tips:['跨年夜越晚人越多，帶水、零食、行動電源、坐墊和輕便雨衣。','聖誕仙境期間，超級樹叢 17:30 後要另外買票，記得提早離開。']},
+  {c:'#2e8b57', d:'DAY 2', date:'1/1（五・元旦）', title:'加東娘惹風情，走到殖民區看夜景',
+   intro:'跨年後睡飽再出門。先到如切、加東看彩色娘惹排屋、逛小店、吃叻沙，下午轉往市中心的殖民建築區，晚上在魚尾獅對岸看光影水舞秀，最後去亞洲 50 大酒吧喝一杯。',
+   ov:['如切彩色排屋與娘惹糕','國家美術館頂樓','魚尾獅＋光影水舞秀'],
+   hl:[
+     {tm:'12:45', n:'龔勝路彩色排屋', p:'粉嫩色系的土生華人排屋，雕花門窗和磁磚很好拍，附近還有抹茶、文創小店。'},
+     {tm:'15:50', n:'國家美術館', p:'舊最高法院與市政廳改建。一定要上 5 樓頂樓花園，看得到整片濱海灣和金沙。'},
+     {tm:'19:45', n:'魚尾獅公園＋光影水舞秀', p:'隔著海灣看金沙的 Spectra 雷射水舞秀，20:00、21:00 都有場次，免費。'},
+     {tm:'22:00', n:'Jigger & Pony', p:'多次入選亞洲 50 大酒吧，以改良經典調酒聞名。', b:'已訂'}],
+   tl:[['12:05','174BINGO 蘋果派、龔勝路彩色排屋'],['13:00','MIURA 抹茶、Heartware 文創店'],['13:45','328 加東叻沙、金珠娘惹糕'],['14:50','喜園咖椰包＋kopi、萊佛士酒店'],['15:50','國家美術館'],['17:00','舊禧街警察局、樹之隧道'],['18:20','老巴剎沙爹街晚餐'],['19:45','魚尾獅公園、光影水舞秀'],['22:00','Jigger & Pony']],
+   food:[['加東叻沙','椰奶咖哩湯麵，麵剪短用湯匙吃'],['娘惹糕','九層糕、斑蘭椰絲捲，當天吃完'],['咖椰牛油包','老派海南咖啡店的下午茶'],['沙爹','傍晚封街的烤肉串攤，配啤酒']],
+   tips:['元旦部分店家可能公休，174BINGO、喜園出發前先看 IG 或 Google 地圖。','晚上地鐵末班約 23:30，喝完酒直接叫 Grab 回飯店。']},
+  {c:'#3b6fd8', d:'DAY 3', date:'1/2（六）', title:'聖淘沙玩樂，烏節路逛街喝調酒',
+   intro:'早上到聖淘沙坐纜車上山，從斜坡滑車一路衝下來；下午進哈利波特沉浸式特展。傍晚回到市區，逛老學校改建的文創聚落和烏節路，晚上用新加坡在地風味調酒收尾。',
+   ov:['天際線斜坡滑車','哈利波特：魔法幻境','Nutmeg & Clove 調酒'],
+   hl:[
+     {tm:'10:00', n:'天際線斜坡滑車', p:'搭空中吊椅上山，再開無動力滑車沿山坡彎道滑下來，一人兩趟。開門就去最不用排。', b:'待買'},
+     {tm:'13:00', n:'哈利波特：魔法幻境', p:'名勝世界的沉浸式光影展，走進魔法世界場景，約 60–90 分鐘。', b:'待買'},
+     {tm:'20:45', n:'Nutmeg & Clove', p:'用斑蘭、香料等在地風味入酒的調酒吧，在 Purvis Street 老店屋裡。', b:'已訂'}],
+   tl:[['10:00','天際線斜坡滑車'],['13:00','哈利波特：魔法幻境'],['16:00','New Bahru 文創聚落'],['17:45','Ya Kun 咖椰吐司下午茶'],['18:20','高島屋 The Editor\'s Market'],['19:30','Taliwang 椰漿飯晚餐'],['20:45','Nutmeg & Clove']],
+   food:[['咖椰吐司','烤吐司夾咖椰醬和牛油，配半熟蛋'],['印尼風椰漿飯','米其林推薦的炸雞椰漿飯'],['在地風味調酒','斑蘭、香料入酒']],
+   tips:['週六聖淘沙人多，滑車和哈利波特都照預約時段進場。','想買罐裝咖椰醬可在 Ya Kun 買，記得放托運。']},
+  {c:'#e08a1e', d:'DAY 4', date:'1/3（日）', title:'環球影城玩一整天',
+   intro:'一早先到麥士威熟食中心吃天天海南雞飯，然後直奔聖淘沙環球影城，從開園玩到傍晚。晚上回程順路買瑞士捲，吃泰式料理和斑蘭小煎餅。',
+   ov:['天天海南雞飯','新加坡環球影城','泰式斑蘭小煎餅'],
+   hl:[
+     {tm:'08:45', n:'天天海南雞飯', p:'麥士威熟食中心的排隊名店，嫩雞配雞油飯和辣椒醬，早上去排隊比較短。'},
+     {tm:'10:00', n:'新加坡環球影城', p:'變形金剛、木乃伊復仇記、侏羅紀公園等七大主題區。票含 S$20 餐飲與商品券。', b:'待買'},
+     {tm:'20:20', n:'Baan Kanom Thai', p:'泰式料理晚餐，招牌是現烤的斑蘭小煎餅。'}],
+   tl:[['08:45','天天海南雞飯（麥士威）'],['10:00','新加坡環球影城'],['19:45','港灣站搭車往花拉公園'],['20:05','Rich & Good 瑞士捲（City Square Mall）'],['20:20','Baan Kanom Thai 晚餐'],['22:00','回飯店']],
+   food:[['海南雞飯','新加坡國民美食，天天是最有名的一家'],['咖椰瑞士捲','Rich & Good 招牌，斑蘭咖椰內餡'],['泰式斑蘭小煎餅','外酥內軟的街頭甜點']],
+   tips:['麥士威很多攤位只收現金。','週日環球影城人多，熱門設施開園先衝，可以用快速通關。']},
+  {c:'#8a5cc2', d:'DAY 5', date:'1/4（一）', title:'武吉士早晨，植物園與湯屋放鬆',
+   intro:'最後一個整天。早上到武吉士逛回教堂和彩色的哈芝巷，買瑞士捲、吃印度煎餅；中午吃肉骨茶，下午走進世界遺產植物園看蘭花，女生去現代湯屋泡湯，晚上在飯店附近的熟食中心吃晚餐。',
+   ov:['哈芝巷與蘇丹回教堂','植物園＋國家蘭花園','Nowhere Baths 湯屋'],
+   hl:[
+     {tm:'10:20', n:'哈芝巷', p:'彩色街屋、壁畫和文創小店，早上人少，最適合拍街景。'},
+     {tm:'13:20', n:'新加坡植物園＋國家蘭花園', p:'新加坡第一個 UNESCO 世界遺產，園裡的國家蘭花園有上千種蘭花。', b:'待買'},
+     {tm:'16:30', n:'Nowhere Baths 湯屋', p:'登普西山上的現代湯屋，熱池、冷池、桑拿，週一是女性專場；男生在 Baker & Cook 休息。', b:'已訂'}],
+   tl:[['10:05','蘇丹回教堂'],['10:20','哈芝巷、阿拉伯街'],['10:40','Rich & Good 本店'],['11:00','Zam Zam 印度煎餅'],['12:00','松發肉骨茶'],['12:45','Mr. Coconut 椰子奶昔'],['13:20','新加坡植物園'],['14:30','新加坡國家蘭花園'],['16:30','Nowhere Baths（女生）／Baker & Cook（男生）'],['19:00','Chomp Chomp 熟食中心晚餐']],
+   food:[['印度煎餅 Murtabak','包肉餡的煎餅配咖哩，百年老店'],['肉骨茶','胡椒味重的潮州式，湯可以續'],['椰子奶昔','整顆椰子打的冰沙'],['熟食中心','蠔煎、炒粿條、烤魔鬼魚、甘蔗汁']],
+   tips:['今天 09:30 就出門，早上先把行李整理好。','湯屋要穿泳衣，記得帶。']},
+  {c:'#6f7d82', d:'DAY 6', date:'1/5（二）', title:'星耀樟宜，帶著伴手禮回家',
+   intro:'早上叫 Grab 到機場，先報到托運，再到星耀樟宜吃最後一份咖椰吐司，看 10:00 開始的室內瀑布，買完伴手禮出關。',
+   ov:['Ya Kun 咖椰吐司','雨漩渦室內瀑布','伴手禮採買'],
+   hl:[
+     {tm:'10:00', n:'星耀樟宜 雨漩渦', p:'40 公尺高的全球最高室內瀑布，周圍是森林谷步道。'},
+     {tm:'10:15', n:'伴手禮', p:'斑蘭蛋糕、TWG 茶葉、Rich & Good 瑞士捲（星耀樟宜 #01-232）。'}],
+   tl:[['08:00','Grab 到樟宜機場 T1'],['08:30','報到、托運行李'],['09:00','Ya Kun 咖椰吐司早餐'],['10:00','雨漩渦室內瀑布'],['10:15','買伴手禮'],['10:45','出關'],['12:20','TR872 起飛，17:00 抵達桃園']],
+   food:[['咖椰吐司','最後一份南洋早餐'],['斑蘭蛋糕','最受歡迎的伴手禮']],
+   tips:['咖椰醬等液狀物要放托運；斑蘭蛋糕和茶葉可以帶上飛機。','最晚 11:00 前出關。']}
+];
+const FOODS = [
+  ['雞','海南雞飯','HAINANESE CHICKEN RICE','嫩雞配雞油香飯、辣椒醬和薑蓉。','1/3 天天海南雞飯'],
+  ['咖','咖椰吐司','KAYA TOAST','烤吐司夾椰子蛋醬和牛油，配半熟蛋和 kopi。','1/2、1/5 Ya Kun・1/1 喜園'],
+  ['叻','加東叻沙','KATONG LAKSA','濃郁椰奶咖哩湯，麵條剪短用湯匙吃。','1/1 328 加東叻沙'],
+  ['骨','肉骨茶','BAK KUT TEH','潮州式胡椒排骨湯，湯可以續，配油條。','1/4 松發肉骨茶'],
+  ['串','沙爹','SATAY','炭烤雞、牛、羊肉串，沾花生醬。','1/1 老巴剎沙爹街'],
+  ['餅','印度煎餅','MURTABAK','包滿肉餡和蛋的煎餅，配咖哩醬。','1/4 Zam Zam'],
+  ['椰','椰漿飯','NASI LEMAK','椰奶煮的米飯配炸雞、參巴辣醬。','1/2 Ayam Taliwang'],
+  ['糕','娘惹糕','NYONYA KUEH','九層糕、斑蘭椰絲捲，土生華人傳統點心。','1/1 金珠娘惹粽'],
+  ['捲','咖椰瑞士捲','KAYA SWISS ROLL','斑蘭蛋糕捲著咖椰內餡，鬆軟不甜膩。','1/3、1/4 Rich & Good'],
+  ['蘭','斑蘭小煎餅','KANOM KROK','泰式椰奶小煎餅，外酥內軟。','1/3 Baan Kanom Thai'],
+  ['攤','熟食中心宵夜','HAWKER FOOD','蠔煎、炒粿條、烤魔鬼魚、甘蔗汁一次吃。','1/4 Chomp Chomp'],
+  ['酒','在地風味調酒','COCKTAILS','亞洲 50 大酒吧，與斑蘭、香料入酒的調酒。','1/1 Jigger & Pony・1/2 Nutmeg & Clove']
+];
+const BK = [
+  ['12/31','吉卜力工作室物語','Klook 電子票','NT$1,329','ok','已買'],
+  ['12/31','濱海灣花園 花穹＋雲霧林','Klook，同一天看完','NT$726','todo','待買'],
+  ['1/1','國家美術館','Klook 普通門票（常設展廳）','NT$350','todo','待買'],
+  ['1/1','Jigger & Pony','22:00，座位 2 小時','—','ok','已訂'],
+  ['1/2','天際線斜坡滑車','Klook 非高峰 10:00，2 次','NT$772','todo','待買'],
+  ['1/2','哈利波特：魔法幻境','Klook 超級尖峰＋S$10 券','NT$1,908','todo','待買'],
+  ['1/2','Nutmeg & Clove','20:45–22:45','—','ok','已訂'],
+  ['1/3','新加坡環球影城','Klook 1 日票＋S$20 券','NT$1,907','todo','待買'],
+  ['1/4','新加坡國家蘭花園','Klook（限外籍旅客）','NT$362','todo','待買'],
+  ['1/4','Nowhere Baths 湯屋','16:30，2 小時（女生）','S$55','ok','已訂']
+];
+const FOOD_RE=/(早午餐|晚餐|午餐|早餐|咖椰|叻沙|娘惹|沙爹|肉骨茶|煎餅|椰|Shake|BINGO|抹茶|雞飯|Baan|Chomp|喜園|瑞士捲|Jigger|Nutmeg)/;
+document.getElementById('ovgrid').innerHTML = DAYS.map(d=>`<div class="ov" style="--c:${d.c}"><div class="d">${d.d} · ${d.date}</div><h3>${d.title}</h3><ul>${d.ov.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+document.getElementById('days').innerHTML = DAYS.map((d,i)=>`
+<section class="page" style="--c:${d.c}">
+  <div class="dhead"><div class="num">0${i+1}</div><div class="dt">${d.d} · ${d.date}</div><h2 class="serif">${d.title}</h2><p>${d.intro}</p></div>
+  <div class="dbody">
+    <div>
+      <div class="lbl">今日亮點</div>
+      <div class="hl">${d.hl.map(h=>`<div class="card">${h.b?`<span class="badge">${h.b}</span>`:''}<div class="tm">${h.tm}</div><h4>${h.n}</h4><p>${h.p}</p></div>`).join('')}</div>
+      <div class="lbl">行程時間表</div>
+      <ul class="tl">${d.tl.map(([t,n])=>`<li><span>${t}</span>${n}</li>`).join('')}</ul>
+    </div>
+    <div class="side">
+      <div class="box"><div class="lbl">今日美食</div>${d.food.map((f,k)=>`<div class="dish"><i>${k+1}</i><div><b>${f[0]}</b><small>${f[1]}</small></div></div>`).join('')}</div>
+      <div class="box"><div class="lbl">小提醒</div><ul class="tips">${d.tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>
+    </div>
+  </div>
+  <div class="foot"><span>SINGAPORE NEW YEAR 2027</span><span>0${i+3}</span></div>
+</section>`).join('');
+document.getElementById('fgrid').innerHTML = FOODS.map(f=>`<div class="fcard"><div class="ic">${f[0]}</div><h4>${f[1]}</h4><div class="en">${f[2]}</div><p>${f[3]}</p><div class="where">${f[4]}</div></div>`).join('');
+document.getElementById('bk').innerHTML = BK.map(b=>`<tr><td>${b[0]}</td><td><b>${b[1]}</b></td><td>${b[2]}</td><td>${b[3]}</td><td><span class="st ${b[4]}">${b[5]}</span></td></tr>`).join('');
+</script>
+</body>
+</html>
