@@ -186,7 +186,7 @@
     <label><input type="checkbox"><span>✅ 已訂：1/4 Nowhere Baths 16:30（每人 S$55）</span></label>
     <label><input type="checkbox"><span>1/3 環球影城（Klook 含 S$20 餐飲券方案）</span></label>
     <label><input type="checkbox"><span>1/2 斜坡滑車、哈利波特（13:00 時段）</span></label>
-    <label><input type="checkbox"><span>線上先買：1/1 國家美術館、1/4 國家胡姬花園、1/4 濱海灣花園雲霧林＋花穹（Klook／KKday 電子票）</span></label>
+    <label><input type="checkbox"><span>線上先買：1/1 國家美術館、1/4 國家胡姬花園、12/31 濱海灣花園「花穹＋雲霧林＋【贈】IMBA」（Klook 每人 NT$720，不可取消）</span></label>
   </div>
 
   <h4>手機 App 與網路</h4>
@@ -233,7 +233,7 @@
 </div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="routes.js?v=17"></script>
+<script src="routes.js?v=18"></script>
 <script>
 const RATE = 25.5; // 1 SGD ≈ NT$25.5
 const T = n => Math.round(n).toLocaleString();
@@ -284,7 +284,7 @@ const grab = txt => ({m:'grab', txt});
 
 // q = Google 地圖搜尋字串，url = 官網，map = 指定的 Google 地圖連結
 const DAYS = [
-  {id:"D1", date:"12/31（四）", theme:"清晨抵達、Alani 早午餐、吉卜力展、喜園、萊佛士酒店、哈芝巷一帶、Zam Zam 外帶、Rich & Good、濱海灣跨年", color:"#d1495b", stops:[
+  {id:"D1", date:"12/31（四）", theme:"清晨抵達、Alani 早午餐、吉卜力展、IMBA、雲霧林、花穹、超級樹叢、Shake Shack 外帶、濱海灣跨年", color:"#d1495b", stops:[
     {time:"06:30", name:"樟宜機場 Changi Airport T1", q:"Changi Airport Terminal 1", url:"https://www.changiairport.com", lat:1.3612, lng:103.9900, desc:"酷航 TR873 01:50 桃園起飛，06:30 抵達。",
       go:grab('約 25 分鐘。入境後到 T1 抵達大廳的 Grab 上車處叫車，3 人加行李可叫 6 人座車型。')},
     H("08:00","布魯姆公寓式酒店 Bloom apart-hotel 寄放行李","先寄放行李，稍作休息，09:40 出門。早餐直接在 10:30 的 Alani 吃。", walk('H-SER')),
@@ -296,26 +296,19 @@ const DAYS = [
     st('TA',"11:40",'上車',"往濱海灣花園。", mrt('DT','往 Bukit Panjang 方向',2,'海灣舫站 Bayfront',['DT:Telok Ayer>Bayfront'],4)),
     st('BAYF',"11:45",'下車',"出站後跟著 Gardens by the Bay 指標走。", walk('BAYF-GHIBLI')),
     {time:"12:00", name:"吉卜力工作室物語 The Story of Studio Ghibli", must:true, q:"The Story of Studio Ghibli Gardens by the Bay West Lawn", url:"https://www.gardensbythebay.com.sg", cost:55, lat:1.2838, lng:103.8612,
-      desc:"✅ 已買：Klook 電子票，3 人共 NT$3,987（每人 NT$1,329），入場出示 Klook App 裡的 QR Code（建議先截圖）。濱海灣花園西草坪，12 個實景電影世界，每天 10:00–19:00。只含吉卜力展，不含濱海灣花園的花穹、雲霧林；旁邊的擎天樹區免費，看完可以順便走走。", go:walk('GHIBLI-BAYF')},
-    st('BAYF',"13:40",'上車',"往武吉士一帶。", mrt('DT','往 Bukit Panjang 方向',2,'武吉士站 Bugis',['DT:Bayfront>Bugis'],4)),
-    st('BUG',"13:50",'下車',"", {m:'walk', txt:'沿 North Bridge Road 往南走到 Purvis Street 口，約 10 分鐘。'}),
-    {time:"14:00", name:"喜園 YY Kafei Dian 午餐", q:"YY Kafei Dian 37 Beach Road Singapore", map:"https://maps.app.goo.gl/uh9gAyeA31vovuj48", lat:1.29685, lng:103.85545,
-      desc:"37 Beach Road #01-01，Purvis Street 口的老派海南咖啡店。朋友推薦海南雞飯和吐司，自家烤的咖椰牛油包也很有名，配一杯 kopi。平日 7:30–19:00、週末 8:00–19:00；12/31 是平日，正常營業。可能只收現金。", go:{m:'walk', txt:'飯後散步到萊佛士酒店，約 3 分鐘。'}},
-    {time:"15:00", name:"新加坡萊佛士酒店 Raffles Singapore", url:"https://www.raffles.com/singapore/", q:"Raffles Singapore 1 Beach Road", map:"https://maps.app.goo.gl/xFPLy9sAGegzETKc9", lat:1.29481, lng:103.85445,
-      desc:"1887 年開幕的百年殖民風格飯店，英國女王、卓別林都住過。白色外觀和門口車道很好拍。飯店大廳只開放住客，一般遊客可以逛萊佛士拱廊（Raffles Arcade）的商店；想喝新加坡司令（Singapore Sling）可以去它的發源地 Long Bar。", go:{m:'walk', txt:'沿 Beach Road 往北走到蘇丹回教堂，約 15 分鐘（約 1.2 公里）。'}},
-    {time:"15:45", name:"(AI)蘇丹回教堂 Sultan Mosque", q:"Sultan Mosque Singapore", url:"https://sultanmosque.sg", lat:1.3020, lng:103.8593, desc:"入內穿著要保守，禮拜時間不開放參觀。", go:{m:'walk', txt:'Zam Zam 就在回教堂對面的 North Bridge Road，約 1 分鐘。'}},
-    {time:"16:05", name:"(AI)Zam Zam 外帶印度煎餅 Murtabak（卡位晚餐）", q:"Zam Zam Restaurant 697 North Bridge Road", lat:1.3023, lng:103.8585,
-      desc:"697 North Bridge Road，百年老店，招牌是包肉餡的印度煎餅 Murtabak（雞肉、羊肉、牛肉可選），附咖哩醬。外帶 1–2 份帶去卡位當晚餐，請店家分開打包咖哩醬比較不會漏。", go:{m:'walk', txt:'往南走到哈芝巷，約 3 分鐘。'}},
-    {time:"16:15", name:"哈芝巷 Haji Lane＆(AI)阿拉伯街 Arab Street", q:"Haji Lane Singapore", lat:1.3004, lng:103.8594, desc:"彩色街屋、壁畫、文創小店、香水店、咖啡廳。", go:{m:'walk', txt:'往北走一條街到 Kandahar Street，約 3 分鐘。'}},
-    {time:"16:35", name:"Rich & Good Cake Shop（Kandahar Street 本店）", q:"Rich & Good Cake Shop 24 Kandahar Street", lat:1.30195, lng:103.8588,
-      desc:"24 Kandahar Street，1999 年起在這排老店屋的瑞士捲名店。招牌咖椰瑞士捲（斑蘭咖椰內餡）、斑蘭起司捲，約 S$12 一條。週二至週六 9:00–17:00、週一 10:30–17:00、週日公休；常常下午就賣完。買一條當點心，晚上卡位時配著吃，不耐放要當天吃完。", go:{m:'walk', txt:'經 North Bridge Road 走到武吉士街，約 10 分鐘。'}},
-    {time:"16:55", name:"(AI)武吉士街 Bugis Street", q:"Bugis Street Singapore", lat:1.3009, lng:103.8549, desc:"逛平價小物，順便買晚上卡位要吃的零食、飲料。", go:walk('BST-FC')},
-    {time:"17:15", name:"一家人甜品 Yat Ka Yan Dessert（Fortune Centre）", url:"https://www.instagram.com/yatkayan/", q:"Yat Ka Yan Dessert Fortune Centre 190 Middle Road", lat:1.30038, lng:103.85226,
-      desc:"190 Middle Road, Fortune Centre #02-08，手工港式、南洋甜品，煎蕊（chendol）、芋泥、楊枝甘露類。下午約 12:30–13:30 開門到晚上，週二公休（12/31 是週四）。", go:walk('FC-BUG')},
-    st('BUG',"17:45",'上車',"回濱海灣。", mrt('DT','往 Expo 方向',2,'海灣舫站 Bayfront',['DT:Bugis>Bayfront'],4)),
-    st('BAYF',"17:55",'下車',"", walk('BAYF-PROM')),
+      desc:"✅ 已買：Klook 電子票，3 人共 NT$3,987（每人 NT$1,329），入場出示 Klook App 裡的 QR Code（建議先截圖）。濱海灣花園西草坪，12 個實景電影世界，每天 10:00–19:00。只含吉卜力展，花穹、雲霧林要另外買（下面的 Klook 套票）。", go:{m:'walk', txt:'IMBA 藝術館就在同一片西草坪、Bayfront Plaza 旁，步行約 3 分鐘。'}},
+    {time:"13:30", name:"IMBA 藝術館 IMBA Theatre", url:"https://www.gardensbythebay.com.sg/en/things-to-do/imba-theatre.html", q:"IMBA Theatre Gardens by the Bay", lat:1.2832, lng:103.8618,
+      desc:"用 Klook「花穹＋雲霧林（侏羅紀世界）＋【贈】IMBA 藝術館兌換憑證」套票裡送的憑證入場，兌換方式看憑證說明或問 Klook 客服。光影、動態的大型沉浸式展覽。週一至週四 10:00–19:00（18:00 最後入場），週五至週日與國定假日到 20:00。", go:{m:'walk', txt:'往花穹、雲霧林方向走到雲霧林入口，約 8 分鐘。'}},
+    {time:"14:15", name:"濱海灣花園 雲霧林 Cloud Forest", must:true, url:"https://www.gardensbythebay.com.sg", q:"Cloud Forest Gardens by the Bay", lat:1.2840, lng:103.8659,
+      desc:"室內 35 公尺高的人造雲霧山和室內瀑布，搭電梯上頂樓再沿空中步道往下走，約 50 分鐘。每天 9:00–21:00。門票：Klook「花穹＋雲霧林（侏羅紀世界）＋【贈】IMBA 藝術館兌換憑證」每人 NT$720，不指定日期、不可取消，花穹和雲霧林要同一天看完，否則票會失效。", go:{m:'walk', txt:'走到隔壁的花穹，約 2 分鐘。'}},
+    {time:"15:15", name:"濱海灣花園 花穹 Flower Dome", url:"https://www.gardensbythebay.com.sg", q:"Flower Dome Gardens by the Bay", lat:1.2843, lng:103.8644,
+      desc:"全球最大的玻璃溫室之一，世界各地的花卉與千年橄欖樹，約 40 分鐘。跟雲霧林同一張套票。", go:{m:'walk', txt:'走到超級樹叢，約 8 分鐘。'}},
+    {time:"16:00", name:"超級樹叢 Supertree Grove（白天，免費）", q:"Supertree Grove Gardens by the Bay", lat:1.2816, lng:103.8636,
+      desc:"18 棵 25–50 公尺高的超級樹，白天免費逛。⚠️ 聖誕仙境期間（到 1/3），超級樹叢和大草坪每天 17:30–23:00 不開放沒買票的人，17:30 前要離開。想走 OCBC 空中步道就現場買票（Klook 套票不含）。這次不看晚上的燈光秀。", go:{m:'walk', txt:'17:15 往回走到花穹前面 The Canopy 的 Shake Shack，約 5 分鐘。'}},
+    {time:"17:20", name:"Shake Shack（濱海灣花園店）外帶卡位晚餐", url:"https://www.gardensbythebay.com.sg/en/things-to-do/dine-and-shop/shake-shack.html", q:"Shake Shack Gardens by the Bay", lat:1.2834, lng:103.8641,
+      desc:"中午吃過 Alani，Shake Shack 留到這裡外帶，帶去卡位當跨年晚餐。在花穹前面 The Canopy（18 Marina Gardens Drive #03-02/03），官網營業時間每天 8:30–21:30。跨年夜可能要排隊，可以先用 Shake Shack App 線上點餐再取。順便買水和飲料。", go:{m:'walk', txt:'經過龍蜓橋（Dragonfly Bridge）、濱海灣金沙購物中心（順路上廁所）走到岸邊走廊，約 20 分鐘。'}},
     {time:"18:00", name:"濱海灣岸邊走廊 Marina Bay Waterfront Promenade 卡位跨年", must:true, q:"濱海灣岸邊走廊 Singapore", map:"https://maps.app.goo.gl/mNZSDa5txZkVcuzZ8", lat:1.2815, lng:103.8573,
-      desc:"傍晚回來卡位。跨年夜人潮越晚越多，想要前排位置就縮短哈芝巷的時間、早點回來。3 人輪流去金沙購物中心上廁所、買吃的。帶水、零食、行動電源、輕便雨衣、坐墊。22:30 起分段放煙火到跨年後。19:00 起可看 Crowd@MarinaBay 即時人潮。", go:walk('PROM-MB')},
+      desc:"傍晚就在附近，直接過來卡位。跨年夜人潮越晚越多，想要前排位置就縮短超級樹叢的時間、早點過來。3 人輪流去金沙購物中心上廁所、買吃的。帶水、零食、行動電源、輕便雨衣、坐墊。22:30 起分段放煙火到跨年後。19:00 起可看 Crowd@MarinaBay 即時人潮。", go:walk('PROM-MB')},
     st('MB',"00:30",'上車',"散場後往南走到濱海灣站，不用轉車直達實龍崗。海灣舫站（Bayfront）雖然最近，但跨年夜通常最擠，還可能過站不停。",
       mrt('CC','往 Bayfront 方向（下一站 Bayfront）',11,'實龍崗站 Serangoon',['CC:Marina Bay>Promenade','CC:Promenade>Serangoon'],30)),
     {kind:'alt', from:'PROM-DT', time:"00:35", name:"(AI)備案：市中心站 Downtown（DT17）上車", q:"Downtown MRT Station Singapore", lat:STN.DT[3], lng:STN.DT[4],
@@ -323,7 +316,7 @@ const DAYS = [
     st('SER',"01:05",'下車',"走回飯店。", walk('SER-H')),
     H("01:15","回 布魯姆公寓式酒店 Bloom apart-hotel 入住","行李早上已寄放，回來再辦入住。")
   ]},
-  {id:"D2", date:"1/1（五，元旦）", theme:"睡飽再出門、如切小店、328 叻沙、娘惹糕、國家美術館、樹之隧道、魚尾獅夜景、Jigger & Pony", color:"#2e8b57", stops:[
+  {id:"D2", date:"1/1（五，元旦）", theme:"睡飽再出門、如切小店、328 叻沙、娘惹糕、喜園、萊佛士酒店、國家美術館、樹之隧道、Jigger & Pony、魚尾獅夜景", color:"#2e8b57", stops:[
     H("11:30","布魯姆公寓式酒店 Bloom apart-hotel 出發","跨年加紅眼班機，早上睡飽再出門。", walk('H-SER')),
     st('SER',"11:40",'上車',"往如切。", mrt('CC','往 Paya Lebar 方向（下一站 Bartley）',4,'巴耶利峇站 Paya Lebar',['CC:Serangoon>Paya Lebar'],8)),
     st('PL',"11:50",'下車',"出站後沿如切路往南走。", walk('PL-BINGO')),
@@ -337,12 +330,16 @@ const DAYS = [
     {time:"13:45", name:"(AI)328 加東叻沙 328 Katong Laksa 午餐", q:"328 Katong Laksa East Coast Road", lat:1.30736, lng:103.90735,
       desc:"加東叻沙名店，椰奶湯頭濃郁，麵剪短了用湯匙吃。附近也有很多娘惹糕點和伴手禮店。", go:{m:'walk', txt:'沿 East Coast Road 走到金珠，約 3 分鐘。'}},
     {time:"14:25", name:"金珠娘惹粽 Kim Choo Kueh Chang（買娘惹糕）", q:"Kim Choo Kueh Chang 111 East Coast Road", lat:1.3052, lng:103.9044,
-      desc:"109/111 East Coast Road，1945 年創立的娘惹老店，店內現做娘惹糕、娘惹粽，只能外帶。推九層糕、Kueh Dadah（斑蘭薄餅包椰糖椰絲）、番薯糕，一盒約 S$2。每天約 9:00–21:00。樓上的 Rumah Kim Choo 有免費的娘惹文化小展間，可以順便看看。娘惹糕不耐放，當天吃完。", go:grab('叫 Grab 到國家美術館約 20 分鐘（3 人分攤）。')},
-    {time:"15:00", name:"新加坡國家美術館 National Gallery Singapore", q:"National Gallery Singapore", url:"https://www.nationalgallery.sg", cost:20, lat:1.2903, lng:103.8515, desc:"門票建議事先在 Klook／KKday 線上買（一般門票約 S$16，比現場便宜，元旦不用排隊；Klook 票 90 天內有效、不能取消）。10:00–19:00，逛約 1 小時 20 分，元旦照常開放（出發前可再確認）。網友推薦：一定要上頂樓天台（5 樓 Ng Teng Fong Roof Garden，免費），可以拍到最美的金沙和濱海灣，而且人不多。館內的娘惹餐廳 National Kitchen by Violet Oon 也很好吃。", go:{m:'walk', txt:'經過國會大廈旁走到舊禧街警察局，約 8 分鐘。'}},
-    {time:"16:25", name:"舊禧街警察局 Old Hill Street Police Station", q:"Old Hill Street Police Station Singapore", lat:1.2904, lng:103.8487,
+      desc:"109/111 East Coast Road，1945 年創立的娘惹老店，店內現做娘惹糕、娘惹粽，只能外帶。推九層糕、Kueh Dadah（斑蘭薄餅包椰糖椰絲）、番薯糕，一盒約 S$2。每天約 9:00–21:00。樓上的 Rumah Kim Choo 有免費的娘惹文化小展間，可以順便看看。娘惹糕不耐放，當天吃完。", go:grab('叫 Grab 到喜園（Beach Road）約 20 分鐘（3 人分攤）。')},
+    {time:"14:50", name:"喜園 YY Kafei Dian 下午茶", q:"YY Kafei Dian 37 Beach Road Singapore", map:"https://maps.app.goo.gl/uh9gAyeA31vovuj48", lat:1.29685, lng:103.85545,
+      desc:"37 Beach Road #01-01，Purvis Street 口的老派海南咖啡店。剛吃過叻沙，這裡點咖椰牛油包、吐司配 kopi 當下午茶就好；朋友推薦的海南雞飯想吃可以 3 人分一份。平日 7:30–19:00、週末 8:00–19:00，⚠️ 元旦是國定假日，有沒有開請先確認。可能只收現金。", go:{m:'walk', txt:'散步到萊佛士酒店，約 3 分鐘。'}},
+    {time:"15:25", name:"新加坡萊佛士酒店 Raffles Singapore", url:"https://www.raffles.com/singapore/", q:"Raffles Singapore 1 Beach Road", map:"https://maps.app.goo.gl/xFPLy9sAGegzETKc9", lat:1.29481, lng:103.85445,
+      desc:"1887 年開幕的百年殖民風格飯店，英國女王、卓別林都住過。白色外觀和門口車道很好拍。飯店大廳只開放住客，一般遊客可以逛萊佛士拱廊（Raffles Arcade）的商店；想喝新加坡司令（Singapore Sling）可以去它的發源地 Long Bar。", go:{m:'walk', txt:'經過聖安德烈座堂、政府大廈走到國家美術館，約 10 分鐘。'}},
+    {time:"15:50", name:"新加坡國家美術館 National Gallery Singapore", q:"National Gallery Singapore", url:"https://www.nationalgallery.sg", cost:20, lat:1.2903, lng:103.8515, desc:"門票建議事先在 Klook／KKday 線上買（一般門票約 S$16，比現場便宜，元旦不用排隊；Klook 票 90 天內有效、不能取消）。10:00–19:00，這次逛約 1 小時，元旦照常開放（出發前可再確認）。網友推薦：一定要上頂樓天台（5 樓 Ng Teng Fong Roof Garden，免費），可以拍到最美的金沙和濱海灣，而且人不多；時間不多就先上頂樓。館內的娘惹餐廳 National Kitchen by Violet Oon 也很好吃。", go:{m:'walk', txt:'經過國會大廈旁走到舊禧街警察局，約 8 分鐘。'}},
+    {time:"17:00", name:"舊禧街警察局 Old Hill Street Police Station", q:"Old Hill Street Police Station Singapore", lat:1.2904, lng:103.8487,
       desc:"140 Hill Street，1934 年的殖民時期警察局，外牆九百多扇彩色窗戶，現在是政府辦公大樓，在外面拍照就好，約 10 分鐘。", go:{m:'walk', txt:'從 Hill Street 上坡進福康寧公園，往西北穿過公園，走到樹之隧道的螺旋樓梯，約 15 分鐘（約 1 公里）。'}},
-    {time:"16:50", name:"福康寧公園 樹之隧道 Fort Canning Tree Tunnel", q:"Fort Canning Tree Tunnel", lat:1.2975, lng:103.8460,
-      desc:"連接 Penang Road 和福康寧公園的地下通道，從螺旋樓梯底部往上拍，像被樹木包圍的圓形隧道。免費、全天開放。週末假日要排隊拍照，元旦下午可能要排一下。", go:{m:'walk', txt:'下樓梯穿過地下通道到 Penang Road，走到多美歌站 B 出口，約 5 分鐘。'}},
+    {time:"17:25", name:"福康寧公園 樹之隧道 Fort Canning Tree Tunnel", q:"Fort Canning Tree Tunnel", lat:1.2975, lng:103.8460,
+      desc:"連接 Penang Road 和福康寧公園的地下通道，從螺旋樓梯底部往上拍，像被樹木包圍的圓形隧道。免費、全天開放。週末假日要排隊拍照，元旦可能要排一下；17:45 前要往多美歌站走，才趕得上 18:30 的 Jigger & Pony。", go:{m:'walk', txt:'下樓梯穿過地下通道到 Penang Road，走到多美歌站 B 出口，約 5 分鐘。'}},
     st('DG',"17:50",'上車',"往丹戎巴葛。", mrt('NE','往 HarbourFront 方向',3,'歐南園站 Outram Park',['NE:Dhoby Ghaut>Outram Park'],6)),
     st('OP',"18:00",'轉乘',"轉東西線（綠）。", mrt('EW','往 Pasir Ris 方向',1,'丹戎巴葛站 Tanjong Pagar',['EW:Outram Park>Tanjong Pagar'],2)),
     st('TP',"18:10",'下車',"", {m:'walk', txt:'走到 Amara 酒店一樓，約 5 分鐘。'}),
@@ -419,43 +416,40 @@ const DAYS = [
     {kind:'alt', time:"", name:"備案：NEX 美食街晚餐 Food Republic（B2）／Food Junction（4 樓）", url:"https://www.nex.com.sg", q:"Food Republic NEX Serangoon", lat:1.3506, lng:103.8722,
       desc:"實龍崗站上面的 NEX 商場有兩個美食街：B2 的 Food Republic 和 4 樓的 Food Junction，都是每天 10:00–22:00，注意 21:30 後有些攤位會先收。太累不想在花拉公園站下車的話，直接搭回實龍崗、出站就能吃。3 人各點各的。吃完可以順便到 B2 的 Bengawan Solo（#B2-69，10:00–22:00）買斑蘭蛋糕當甜點，或到 24 小時的 FairPrice Xtra 補貨。"},
     {kind:'alt', time:"", name:"備案：(AI)Chomp Chomp 熟食中心", q:"Chomp Chomp Food Centre 20 Kensington Park Road", lat:1.36412, lng:103.8664,
-      desc:"還有體力、想吃道地夜間熟食中心的話改去這裡：從 NEX 叫 Grab 約 10 分鐘，晚上 6 點到午夜。福建蝦麵、炒粿條、蠔煎、菜頭粿、烤魔鬼魚、沙爹、甘蔗汁一次補齊。各攤有些隔週公休，多數只收現金。吃完叫 Grab 回飯店約 10 分鐘。"},
+      desc:"1/4 晚餐會去這裡；今晚想先吃也可以：從 NEX 叫 Grab 約 10 分鐘，晚上 6 點到午夜。福建蝦麵、炒粿條、蠔煎、菜頭粿、烤魔鬼魚、沙爹、甘蔗汁一次補齊。各攤有些隔週公休，多數只收現金。吃完叫 Grab 回飯店約 10 分鐘。"},
     H("22:00","回 布魯姆公寓式酒店 Bloom apart-hotel",""),
   ]},
-  {id:"D5", date:"1/4（一）", theme:"睡晚一點、松發肉骨茶、植物園、Nowhere Baths（女生）／Baker & Cook（男生）、濱海灣花園、超級樹燈光秀", color:"#8a5cc2", stops:[
-    {kind:'alt', solo:true, time:"08:00", name:"只有蒂娜：Jal Yoga Kovan 瑜珈（08:00–10:15 之間選一堂）", url:"https://www.jalyoga.com.sg/", map:"https://share.google/SbnaseXq5QIfwzRo5", q:"Jal Yoga Kovan 1F Yio Chu Kang Road Singapore", lat:1.3558, lng:103.8803,
-      desc:"其他人睡晚一點、整理行李。在飯店附近（Kovan 商圈，步行約 3 分鐘；1F Yio Chu Kang Rd），週一至週五 07:30–21:00、週六日 08:00–17:00，WhatsApp 89778049。第一堂免費體驗要先填官網表單（每間分店名額 20 個），課表出發前再到官網訂課系統確認。週一 07:30 開門，選 08:00–10:15 之間的一堂課（週一課表出發前確認），下課走回飯店梳洗，11:00 跟大家一起出發。"},
-    H("11:00","布魯姆公寓式酒店 Bloom apart-hotel 出發","最後一天睡晚一點，早上先整理行李。", walk('H-SER')),
-    st('SER',"11:10",'上車',"不用轉車直達克拉碼頭。", mrt('NE','往 HarbourFront 方向',7,'克拉碼頭站 Clarke Quay',['NE:Serangoon>Clarke Quay'],18)),
-    st('CQ',"11:35",'下車',"", walk('CQ-SF')),
-    {time:"11:45", name:"松發肉骨茶 Song Fa Bak Kut Teh（新橋路總店）午餐", url:"https://songfa.com.sg", q:"Song Fa Bak Kut Teh 11 New Bridge Road", lat:1.28902, lng:103.84771,
+  {id:"D5", date:"1/4（一）", theme:"武吉士一帶（回教堂、哈芝巷、Rich & Good、Zam Zam）、松發肉骨茶、植物園、Nowhere Baths（女生）／Baker & Cook（男生）、Chomp Chomp", color:"#8a5cc2", stops:[
+    {kind:'alt', solo:true, time:"08:00", name:"只有蒂娜：Jal Yoga Kovan 瑜珈（08:00 那堂）", url:"https://www.jalyoga.com.sg/", map:"https://share.google/SbnaseXq5QIfwzRo5", q:"Jal Yoga Kovan 1F Yio Chu Kang Road Singapore", lat:1.3558, lng:103.8803,
+      desc:"其他人在飯店整理行李。在飯店附近（Kovan 商圈，步行約 3 分鐘；1F Yio Chu Kang Rd），週一至週五 07:30–21:00、週六日 08:00–17:00，WhatsApp 89778049。第一堂免費體驗要先填官網表單（每間分店名額 20 個），課表出發前再到官網訂課系統確認。今天 09:30 就要出門，選 08:00 那堂（約 1 小時，週一課表出發前確認），下課走回飯店，09:30 跟大家一起出發。"},
+    H("09:30","布魯姆公寓式酒店 Bloom apart-hotel 出發","最後一天，早上先把行李整理好再出門。", walk('H-SER')),
+    st('SER',"09:35",'上車',"往小印度。", mrt('NE','往 HarbourFront 方向',5,'小印度站 Little India',['NE:Serangoon>Little India'],10)),
+    st('LI',"09:47",'轉乘',"轉濱海市區線（藍）。", mrt('DT','往 Expo 方向',2,'武吉士站 Bugis',['DT:Little India>Bugis'],4)),
+    st('BUG',"09:55",'下車',"", {m:'walk', txt:'沿 North Bridge Road 往北走到蘇丹回教堂，約 10 分鐘。'}),
+    {time:"10:05", name:"(AI)蘇丹回教堂 Sultan Mosque", q:"Sultan Mosque Singapore", url:"https://sultanmosque.sg", lat:1.3020, lng:103.8593, desc:"入內穿著要保守，禮拜時間不開放參觀。", go:{m:'walk', txt:'往南走到哈芝巷，約 3 分鐘。'}},
+    {time:"10:20", name:"哈芝巷 Haji Lane＆(AI)阿拉伯街 Arab Street", q:"Haji Lane Singapore", lat:1.3004, lng:103.8594, desc:"彩色街屋、壁畫、文創小店、香水店。店大多 11 點後才開，早上人少，主要拍街景。", go:{m:'walk', txt:'往北走一條街到 Kandahar Street，約 3 分鐘。'}},
+    {time:"10:40", name:"Rich & Good Cake Shop（Kandahar Street 本店）", q:"Rich & Good Cake Shop 24 Kandahar Street", lat:1.30195, lng:103.8588,
+      desc:"24 Kandahar Street，1999 年起在這排老店屋的瑞士捲名店。招牌咖椰瑞士捲（斑蘭咖椰內餡）、斑蘭起司捲，約 S$12 一條。週一 10:30–17:00、週二至週六 9:00–17:00、週日公休；早上去比較不會賣完。不耐放，當天吃完。", go:{m:'walk', txt:'Zam Zam 在回教堂對面的 North Bridge Road，約 2 分鐘。'}},
+    {time:"11:00", name:"(AI)Zam Zam 印度煎餅 Murtabak", q:"Zam Zam Restaurant 697 North Bridge Road", lat:1.3023, lng:103.8585,
+      desc:"697 North Bridge Road，百年老店，招牌是包肉餡的印度煎餅 Murtabak（雞肉、羊肉、牛肉可選），附咖哩醬。3 人分一份當點心，正餐留給松發。", go:grab('叫 Grab 到松發肉骨茶（新橋路）約 10 分鐘（3 人分攤）。')},
+    {time:"12:00", name:"松發肉骨茶 Song Fa Bak Kut Teh（新橋路總店）午餐", url:"https://songfa.com.sg", q:"Song Fa Bak Kut Teh 11 New Bridge Road", lat:1.28902, lng:103.84771,
       desc:"11 New Bridge Road，米其林必比登推薦的總店，胡椒味重的潮州式肉骨茶，湯可以續。中午常要排隊。", go:{m:'walk', txt:'走到隔壁的 Clarke Quay Central 商場，約 3 分鐘。'}},
-    {time:"12:35", name:"Mr. Coconut（Clarke Quay Central）椰子奶昔", url:"https://mrcoconut.sg", q:"Mr Coconut Clarke Quay Central", lat:1.2888, lng:103.84653,
+    {time:"12:45", name:"Mr. Coconut（Clarke Quay Central）椰子奶昔", url:"https://mrcoconut.sg", q:"Mr Coconut Clarke Quay Central", lat:1.2888, lng:103.84653,
       desc:"Clarke Quay Central #01-37，每天 11:00–21:00。招牌椰子奶昔外帶邊走邊喝。你指定的 Guoco Tower 分店在丹戎巴葛，不在路線上，已放進備選。", go:{m:'walk', txt:'商場地下就是克拉碼頭站，約 2 分鐘。'}},
-    st('CQ',"12:50",'上車',"往植物園。", mrt('NE','往 HarbourFront 方向',2,'歐南園站 Outram Park',['NE:Clarke Quay>Outram Park'],4)),
-    st('OP',"12:55",'轉乘',"轉湯申–東海岸線（棕）。", mrt('TE','往 Woodlands North 方向',5,'納比雅站 Napier',['TE:Outram Park>Napier'],10)),
-    st('NAP',"13:10",'下車',"出站就在植物園東陵門（Tanglin Gate）附近。", walk('NAP-BG')),
-    {time:"13:15", name:"新加坡植物園 Singapore Botanic Gardens（東陵門 Tanglin Gate 入園）", q:"Singapore Botanic Gardens Tanglin Gate", url:"https://www.nparks.gov.sg/sbg", lat:1.30595, lng:103.81565,
+    st('CQ',"12:55",'上車',"往植物園。", mrt('NE','往 HarbourFront 方向',2,'歐南園站 Outram Park',['NE:Clarke Quay>Outram Park'],4)),
+    st('OP',"13:00",'轉乘',"轉湯申–東海岸線（棕）。", mrt('TE','往 Woodlands North 方向',5,'納比雅站 Napier',['TE:Outram Park>Napier'],10)),
+    st('NAP',"13:15",'下車',"出站就在植物園東陵門（Tanglin Gate）附近。", walk('NAP-BG')),
+    {time:"13:20", name:"新加坡植物園 Singapore Botanic Gardens（東陵門 Tanglin Gate 入園）", q:"Singapore Botanic Gardens Tanglin Gate", url:"https://www.nparks.gov.sg/sbg", lat:1.30595, lng:103.81565,
       desc:"UNESCO 世界遺產，免費入園，每天 5:00–24:00。從東陵門往北逛天鵝湖、音樂台、大草坪。", go:walk('BG-NOG')},
     {time:"14:30", name:"(AI)國家胡姬花園 National Orchid Garden", q:"National Orchid Garden Singapore", url:"https://www.nparks.gov.sg/sbg", lat:1.31163, lng:103.81478,
       desc:"植物園裡唯一要買票的區域，8:30–19:00（18:00 最後入場）。建議事先在 Klook／KKday 等平台買電子票，比現場 S$15 便宜（約 S$10），入口掃碼不用排隊。", go:walk('NOG-NWB')},
     {time:"16:30", name:"Nowhere Baths 湯屋（女生）", url:"https://www.nowherebaths.com/", must:true, cost:55, q:"Nowhere Baths 14A Dempsey Road Singapore", map:"https://maps.app.goo.gl/LL25fW8DBeoZbLwk6", lat:1.30548, lng:103.80963,
       desc:"✅ 已訂 1/4 16:30，每人 S$55。登普西山上的現代湯屋，熱池、冷池、桑拿、蒸氣室，一次 2 小時，含毛巾和淋浴。週一整天是女性專場，女生來泡，價格跟平日一樣（2 小時約 S$55），比週末便宜。要穿泳衣（記得帶），須先上官網預約時段。週一 10:00–21:00。", go:{m:'walk', txt:'男生從湯屋走到 Baker & Cook，約 5 分鐘。'}},
     {time:"16:30", name:"Baker & Cook（Dempsey）男生休息", q:"Baker & Cook Dempsey 30C Loewen Road", map:"https://maps.app.goo.gl/U5qGyKj6e36rX3At7", lat:1.30356, lng:103.81229,
-      desc:"30C Loewen Road，登普西山綠樹環繞的烘焙咖啡館，有麵包、甜點、咖啡和簡餐。女生泡湯的 2 小時，男生在這裡坐著休息、吃點東西。週一到週五 08:00–21:30。", go:{m:'walk', txt:'18:30 女生泡完到這裡會合，一起走到納比雅站（約 15 分鐘）去濱海灣花園。'}},
-    st('NAP',"18:50",'上車',"往濱海灣花園，不用轉車。", mrt('TE','往 Bayshore 方向',10,'濱海灣花園站 Gardens by the Bay',['TE:Napier>Gardens by the Bay'],22)),
-    st('GBTB',"19:15",'下車',"往花穹、雲霧林方向出站。", {m:'walk', txt:'經過天橋走到雲霧林入口，約 8 分鐘。'}),
-    {time:"19:25", name:"濱海灣花園 雲霧林 Cloud Forest", url:"https://www.gardensbythebay.com.sg", q:"Cloud Forest Gardens by the Bay", lat:1.2840, lng:103.8659,
-      desc:"室內 35 公尺高的人造雲霧山和室內瀑布，搭電梯上頂樓再沿空中步道往下走，約 40 分鐘。每天 9:00–21:00，最後入場 20:00，一定要在 20:00 前進場。建議事先在 Klook／KKday 買「雲霧林＋花穹」雙館票，入口掃碼。", go:{m:'walk', txt:'走到隔壁的花穹，約 2 分鐘。'}},
-    {time:"20:05", name:"濱海灣花園 花穹 Flower Dome", url:"https://www.gardensbythebay.com.sg", q:"Flower Dome Gardens by the Bay", lat:1.2843, lng:103.8644,
-      desc:"全球最大的玻璃溫室之一，世界各地的花卉與千年橄欖樹，約 30 分鐘。最後入場 20:30。", go:{m:'walk', txt:'走到超級樹叢，約 8 分鐘。'}},
-    {time:"20:45", name:"超級樹叢 Supertree Grove＋燈光音樂秀 Garden Rhapsody", q:"Supertree Grove Gardens by the Bay", lat:1.2816, lng:103.8636,
-      desc:"免費。18 棵 25–50 公尺高的超級樹，每晚 19:45、20:45 兩場燈光音樂秀，每場約 15 分鐘，躺在樹下草地看最舒服。聖誕仙境（Christmas Wonderland）只到 1/3，1/4 超級樹叢恢復免費開放。OCBC 空中步道最後入場 20:30，這次來不及上去。", go:{m:'walk', txt:'經過龍蜓橋（Dragonfly Bridge）走到濱海灣金沙購物中心 B2，約 12 分鐘。'}},
-    {time:"21:15", name:"濱海灣金沙 Rasapura Masters 美食街晚餐", q:"Rasapura Masters Marina Bay Sands", lat:1.2834, lng:103.8590,
-      desc:"The Shoppes at Marina Bay Sands B2 的大型美食街，2025 年翻新後有米其林推薦攤位，部分攤位 24 小時營業，晚上也吃得到；Taliwang 椰漿飯在這裡也有攤位。", go:{m:'walk', txt:'走到海灣舫站，約 3 分鐘。'}},
-    st('BAYF',"22:00",'上車',"回飯店，不用轉車。", mrt('CC','往 HarbourFront 方向（經 Promenade）',10,'實龍崗站 Serangoon',['CC:Bayfront>Promenade','CC:Promenade>Serangoon'],22)),
-    st('SER',"22:25",'下車',"", walk('SER-H')),
-    H("22:35","回 布魯姆公寓式酒店 Bloom apart-hotel","最後一晚，記得整理行李。"),
+      desc:"30C Loewen Road，登普西山綠樹環繞的烘焙咖啡館，有麵包、甜點、咖啡和簡餐。女生泡湯的 2 小時，男生在這裡坐著休息、吃點東西。週一到週五 08:00–21:30。", go:grab('18:30 女生泡完到這裡會合，叫 Grab 到 Chomp Chomp 約 25 分鐘（3 人分攤）。')},
+    {time:"19:00", name:"(AI)Chomp Chomp 熟食中心 晚餐", q:"Chomp Chomp Food Centre 20 Kensington Park Road", lat:1.36412, lng:103.8664,
+      desc:"20 Kensington Park Road，實龍崗花園的夜間熟食中心，離飯店很近。福建蝦麵、炒粿條、蠔煎、菜頭粿、烤魔鬼魚、沙爹、甘蔗汁一次補齊。晚上 6 點到午夜，各攤有些隔週公休，多數只收現金。這間攤位休息太多的話，改去 NEX 美食街。", go:grab('叫 Grab 回飯店約 10 分鐘。')},
+    H("20:30","回 布魯姆公寓式酒店 Bloom apart-hotel","最後一晚早點回來，把剩下的行李整理好。"),
   ]},
   {id:"D6", date:"1/5（二）", theme:"Ya Kun 早餐、星耀樟宜瀑布、伴手禮、返程", color:"#8c959b", stops:[
     H("08:00","布魯姆公寓式酒店 Bloom apart-hotel 退房","前一晚先確認行李，早餐到機場吃 Ya Kun。", grab('約 25 分鐘到樟宜 T1（酷航在第一航廈），3 人加行李可叫 6 人座車型。')),
@@ -560,16 +554,16 @@ const BUDGET = [
   {name:'住宿 5 晚（布魯姆公寓式酒店 ÷ 3 人）', twd:11466, note:'已訂', items:[
     ['布魯姆公寓式酒店，12/31 – 1/5 共 5 晚',''], ['住宿總價','34,397'], ['每晚約','6,879'],
     ['3 人分攤，每人','11,466']]},
-  {name:'門票 8 項（S$220＋環球影城 NT$1,909＋吉卜力 NT$1,329）', twd:Math.round(220*RATE)+1909+1329, note:'非居民成人票，依日期與時段可能浮動；美術館、胡姬花園以線上價估算', items:[
+  {name:'門票 8 項（S$170＋環球影城 NT$1,909＋吉卜力 NT$1,329＋濱海灣花園 NT$720）', twd:Math.round(170*RATE)+1909+1329+720, note:'非居民成人票，依日期與時段可能浮動；美術館、胡姬花園以線上價估算', items:[
     ['12/31 吉卜力工作室物語（已買，Klook）', 'NT$1,329'], ['1/2 天際線斜坡滑車（2 趟）', S(30)],
     ['1/2 哈利波特：魔法幻境（起價）', S(59)], ['1/3 環球影城（Klook 1 日門票＋S$20 餐飲券）', 'NT$1,909'],
-    ['1/1 國家美術館（線上票）', S(16)], ['1/4 國家胡姬花園（線上票）', S(10)], ['1/4 濱海灣花園 雲霧林＋花穹（約）', S(50)], ['1/4 Nowhere Baths 湯屋 2 小時（週一女性專場，平日價；男生不泡可扣掉）', S(55)]]},
-  {name:'當地交通（S$84）', twd:Math.round(84*RATE), note:'估算', items:[
-    ['地鐵、聖淘沙捷運，每天約 S$8 × 6 天', S(48)], ['機場來回 Grab 6 人座（3 人分攤）', S(25)], ['1/1、1/2 Grab 兩趟（3 人分攤）', S(11)]]},
+    ['1/1 國家美術館（線上票）', S(16)], ['1/4 國家胡姬花園（線上票）', S(10)], ['12/31 濱海灣花園 花穹＋雲霧林＋IMBA（Klook）', 'NT$720'], ['1/4 Nowhere Baths 湯屋 2 小時（週一女性專場，平日價；男生不泡可扣掉）', S(55)]]},
+  {name:'當地交通（S$96）', twd:Math.round(96*RATE), note:'估算', items:[
+    ['地鐵、聖淘沙捷運，每天約 S$8 × 6 天', S(48)], ['機場來回 Grab 6 人座（3 人分攤）', S(25)], ['1/1、1/2 Grab 兩趟（3 人分攤）', S(11)], ['1/4 Grab 三趟：Zam Zam→松發、登普西→Chomp Chomp→飯店（3 人分攤）', S(12)]]},
   {name:'餐飲 6 天（S$320）', twd:Math.round(320*RATE), note:'熟食中心為主，估算', items:[
-    ['12/31 Alani 早午餐、喜園、一家人甜品、Zam Zam 外帶', S(50)], ['1/1 BINGO、MIURA、328 叻沙、金珠娘惹糕、老巴剎沙爹', S(45)], ['1/1 Jigger & Pony、1/2 Nutmeg & Clove（每人各一杯調酒，約 S$30 × 2）', S(60)],
+    ['12/31 Alani 早午餐、Shake Shack 外帶卡位晚餐', S(55)], ['1/1 BINGO、MIURA、328 叻沙、金珠娘惹糕、喜園、老巴剎沙爹', S(55)], ['1/1 Jigger & Pony、1/2 Nutmeg & Clove（每人各一杯調酒，約 S$30 × 2）', S(60)],
     ['1/2 Ya Kun 下午茶、Taliwang 椰漿飯晚餐', S(45)], ['1/3 天天雞飯、園區午餐、Baan Kanom Thai 晚餐', S(50)],
-    ['1/4 松發肉骨茶、Mr. Coconut、Rasapura 美食街晚餐', S(45)], ['1/5 Ya Kun 早餐、機場', S(25)]]},
+    ['1/4 Rich & Good、Zam Zam、松發肉骨茶、Mr. Coconut、Chomp Chomp', S(45)], ['1/5 Ya Kun 早餐、機場', S(25)]]},
   {name:'雜支：eSIM、旅平險、伴手禮（粗估）', twd:2100, note:'粗估；往返桃園機場的停車與機捷費用另計', items:[
     ['新加坡 eSIM','約 400'], ['往返桃園機場：自駕＋機捷','另計'], ['旅行平安險','約 700'], ['伴手禮：斑蘭蛋糕、咖椰醬、TWG 茶','約 1,000']]}
 ];
