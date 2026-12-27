@@ -190,7 +190,7 @@
     <label><input type="checkbox"><span><b class="warn">SG Arrival Card（入境卡）</b>：抵達前 3 天內（含當天）免費填寫，12/31 抵達 → 12/29 起可填。只用 ICA 官網或 MyICA App，收費的都是假網站。</span></label>
     <label><input type="checkbox"><span>酷航電子機票（去程 TR873、回程 TR872），12/28 起可以手機報到</span></label>
     <label><input type="checkbox"><span>回程經濟艙的托運行李額度確認，不夠的話先加購</span></label>
-    <label><input type="checkbox"><span>布魯姆公寓式酒店訂房確認；問好鍋具、12/31 早上 8 點能不能寄放行李</span></label>
+    <label><input type="checkbox"><span>✅ 已確認：布魯姆公寓式酒店訂房 OK；12/31 早上 8 點可以寄放行李；廚房有電磁爐和平底鍋，只適合簡單料理（有火災警報器，避免大火快炒、油煙）</span></label>
     <label><input type="checkbox"><span>旅遊平安險</span></label>
     <label><input type="checkbox"><span>感應式信用卡（Visa／Mastercard），可直接刷地鐵；一點新幣現金備用（Maxwell 等小販中心很多攤位只收現金）</span></label>
   </div>
@@ -303,7 +303,7 @@ const DAYS = [
   {id:"D1", date:"12/31（四）", theme:"清晨抵達、Alani 早午餐、吉卜力展、雲霧林、花穹、超級樹叢、Shake Shack 外帶、濱海灣跨年", color:"#d1495b", stops:[
     {time:"06:30", name:"樟宜機場 Changi Airport T1", q:"Changi Airport Terminal 1", url:"https://www.changiairport.com", lat:1.3612, lng:103.9900, desc:"酷航 TR873 01:50 桃園起飛，06:30 抵達。",
       go:grab('約 25 分鐘。入境後到 T1 抵達大廳的 Grab 上車處叫車，3 人加行李可叫 6 人座車型。')},
-    H("08:00","布魯姆公寓式酒店 Bloom apart-hotel 寄放行李","先寄放行李，稍作休息，09:40 出門。早餐直接在 10:30 的 Alani 吃。", walk('H-SER')),
+    H("08:00","布魯姆公寓式酒店 Bloom apart-hotel 寄放行李","✅ 飯店已確認早上 8 點可以寄放行李。先寄放，稍作休息，09:40 出門。早餐直接在 10:30 的 Alani 吃。", walk('H-SER')),
     st('SER',"09:50",'上車',"往直落亞逸。", mrt('NE','往 HarbourFront 方向',8,'牛車水站 Chinatown',['NE:Serangoon>Chinatown'],20)),
     st('CT',"10:10",'轉乘',"轉濱海市區線（藍）。", mrt('DT','往 Bukit Panjang 方向',1,'直落亞逸站 Telok Ayer',['DT:Chinatown>Telok Ayer'],2)),
     st('TA',"10:20",'下車',"", walk('TA-AL')),
