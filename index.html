@@ -246,6 +246,38 @@
     <li>出發前一天再確認：Alani 跨年夜、174BINGO 和 Heartware 元旦的營業時間。</li>
   </ol>
 </div></div>
+<div class="prep-bg" id="wearBg"><div class="prep" role="dialog" aria-label="女生穿搭注意事項">
+  <h3>女生穿搭注意事項<button class="x" id="wearX" type="button" aria-label="關閉">✕</button></h3>
+  <div class="psub">新加坡 12–1 月是雨季：白天約 32–35°C，大多數下午有雷陣雨，有時延續到晚上；室內冷氣很強。</div>
+  <h4>共通原則</h4>
+  <ol>
+    <li><b>衣服</b>：選透氣、快乾、不怕皺的材質（棉麻、排汗衣）。牛仔褲悶熱、淋濕難乾，盡量少帶。</li>
+    <li><b>薄外套</b>：商場、地鐵、雲霧林、餐廳冷氣很強，帶一件薄外套或開襟衫。</li>
+    <li><b>鞋子</b>：每天走很多路，以好走的運動鞋為主；再帶一雙可以泡水的涼鞋，下雨或鞋子濕了可以換。</li>
+    <li><b>包包</b>：斜背小包，空出雙手，人多的地方也比較安全。</li>
+    <li><b>雨具</b>：輕便雨衣奧斯丁有帶；女生再各帶一把折傘，也能當陽傘。</li>
+  </ol>
+  <h4>逐天提醒</h4>
+  <ol>
+    <li><b>12/31 跨年</b>：白天逛濱海灣花園，晚上要在野餐墊上坐好幾個小時，<b>褲裝或長度夠的裙子</b>比較方便；穿好走的鞋，雨衣隨身帶。</li>
+    <li><b>1/1 美術館＋酒吧</b>：晚上 22:00 去 Jigger &amp; Pony，穿白天到晚上都適合的洋裝，或上衣配長裙，加件小外套。酒吧限 18 歲以上，記得帶證件。</li>
+    <li><b>1/2 斜坡滑車＋調酒</b>：<b class="warn">滑車要穿褲裝</b>（座位低、要戴安全帽、坐吊椅上山），長裙、寬鬆長圍巾容易卡到；長髮綁起來。晚上 Nutmeg &amp; Clove 可帶件上衣替換。蒂娜早上瑜珈穿瑜珈服。</li>
+    <li><b>1/3 環球影城</b>：整天排隊、坐雲霄飛車，<b>褲裝＋運動鞋</b>最輕鬆；水上設施會濕，衣服選快乾的，雨衣也用得上。</li>
+    <li><b>1/4 回教堂＋湯屋</b>：<b class="warn">進蘇丹回教堂要遮住肩膀和膝蓋</b>，穿長褲或長裙配有袖上衣，或帶薄外套、披巾。Nowhere Baths <b class="warn">一定要穿泳衣</b>（週一女性專場也一樣），毛巾和盥洗用品館內有。</li>
+    <li><b>1/5 回程</b>：穿舒服的衣服加外套，飛機上冷氣很冷。</li>
+  </ol>
+  <h4>要特別帶的東西</h4>
+  <div class="ck">
+    <label><input type="checkbox"><span>泳衣（1/4 湯屋）</span></label>
+    <label><input type="checkbox"><span>瑜珈服（蒂娜）</span></label>
+    <label><input type="checkbox"><span>可以遮肩、遮膝的衣服或披巾（1/4 回教堂）</span></label>
+    <label><input type="checkbox"><span>薄外套或開襟衫</span></label>
+    <label><input type="checkbox"><span>好走的運動鞋＋可碰水的涼鞋</span></label>
+    <label><input type="checkbox"><span>髮圈（滑車戴安全帽）</span></label>
+    <label><input type="checkbox"><span>折傘</span></label>
+  </div>
+</div></div>
+
 
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="routes.js?v=19"></script>
@@ -793,6 +825,11 @@ function renderTabs(){
   pb.innerHTML=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2.5" width="10" height="12" rx="1.5"/><path d="M6 2.5V1.5h4v1M5.5 7l1.2 1.2L9 6M5.5 11h5"/></svg>行前`;
   pb.onclick=openPrep;
   tabsEl.appendChild(pb);
+  const wb=document.createElement('button');
+  wb.className='briefbtn'; wb.type='button'; wb.title='女生穿搭注意事項';
+  wb.innerHTML=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M6 1.8 Q8 3.4 10 1.8 L13.6 4.4 L12.2 7 L11 6.4 V14.2 H5 V6.4 L3.8 7 L2.4 4.4Z"/></svg>穿搭`;
+  wb.onclick=()=>wearBg.classList.add('open');
+  tabsEl.appendChild(wb);
   const db=document.createElement('button');
   db.className='briefbtn'; db.type='button'; db.title='下載行前手冊 PDF（漫畫版，可離線看）';
   db.innerHTML=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.8 7 8 10.2 11.2 7M2.5 12v1.5h11V12"/></svg>PDF`;
@@ -854,6 +891,10 @@ function renderCands(){
 const prepBg=document.getElementById('prepBg');
 function openPrep(){ prepBg.classList.add('open'); }
 document.getElementById('prepX').onclick=()=>prepBg.classList.remove('open');
+const wearBg=document.getElementById('wearBg');
+document.getElementById('wearX').onclick=()=>wearBg.classList.remove('open');
+wearBg.addEventListener('click',e=>{ if(e.target===wearBg) wearBg.classList.remove('open'); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') wearBg.classList.remove('open'); });
 prepBg.addEventListener('click',e=>{ if(e.target===prepBg) prepBg.classList.remove('open'); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') prepBg.classList.remove('open'); });
 (function(){
@@ -863,6 +904,15 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape') prepBg.classList.r
     b.checked=!!saved[i]; b.parentElement.classList.toggle('done',b.checked);
     b.onchange=()=>{ b.parentElement.classList.toggle('done',b.checked);
       try{ localStorage.setItem('prep-v1',JSON.stringify(boxes.map(x=>x.checked))); }catch(e){} };
+  });
+})();
+(function(){
+  const boxes=[...document.querySelectorAll('#wearBg .ck input')];
+  let saved=[]; try{ saved=JSON.parse(localStorage.getItem('wear-v1')||'[]'); }catch(e){}
+  boxes.forEach((b,i)=>{
+    b.checked=!!saved[i]; b.parentElement.classList.toggle('done',b.checked);
+    b.onchange=()=>{ b.parentElement.classList.toggle('done',b.checked);
+      try{ localStorage.setItem('wear-v1',JSON.stringify(boxes.map(x=>x.checked))); }catch(e){} };
   });
 })();
 
