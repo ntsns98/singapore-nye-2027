@@ -794,9 +794,9 @@ function renderTabs(){
   pb.onclick=openPrep;
   tabsEl.appendChild(pb);
   const db=document.createElement('button');
-  db.className='briefbtn'; db.type='button'; db.title='行前手冊（可下載 PDF 離線看）';
+  db.className='briefbtn'; db.type='button'; db.title='下載行前手冊 PDF（漫畫版，可離線看）';
   db.innerHTML=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.8 7 8 10.2 11.2 7M2.5 12v1.5h11V12"/></svg>PDF`;
-  db.onclick=()=>window.open('booklet.html','_blank');
+  db.onclick=()=>{const l=document.createElement('a');l.href='booklet.pdf';l.download='新加坡跨年之旅 行前手冊.pdf';document.body.appendChild(l);l.click();l.remove();};
   tabsEl.appendChild(db);
 }
 // 下載 PDF：暫時切到「全部＋詳細」並展開預算，叫出列印畫面（選「儲存為 PDF」），印完還原
