@@ -186,7 +186,7 @@
     <label><input type="checkbox"><span>✅ 已訂：1/4 Nowhere Baths 16:30（每人 S$55）</span></label>
     <label><input type="checkbox"><span>1/3 環球影城（Klook 含 S$20 餐飲券方案）</span></label>
     <label><input type="checkbox"><span>1/2 斜坡滑車、哈利波特（13:00 時段）</span></label>
-    <label><input type="checkbox"><span>線上先買：1/1 國家美術館、1/4 國家胡姬花園、12/31 濱海灣花園「花穹＋雲霧林＋【贈】IMBA」（Klook 每人 NT$720，不可取消）</span></label>
+    <label><input type="checkbox"><span>線上先買：1/1 國家美術館、1/4 國家胡姬花園、12/31 濱海灣花園「花穹＋雲霧林（侏羅紀世界）」（Klook 每人 NT$726，不可取消）</span></label>
   </div>
 
   <h4>手機 App 與網路</h4>
@@ -284,7 +284,7 @@ const grab = txt => ({m:'grab', txt});
 
 // q = Google 地圖搜尋字串，url = 官網，map = 指定的 Google 地圖連結
 const DAYS = [
-  {id:"D1", date:"12/31（四）", theme:"清晨抵達、Alani 早午餐、吉卜力展、IMBA、雲霧林、花穹、超級樹叢、Shake Shack 外帶、濱海灣跨年", color:"#d1495b", stops:[
+  {id:"D1", date:"12/31（四）", theme:"清晨抵達、Alani 早午餐、吉卜力展、雲霧林、花穹、超級樹叢、Shake Shack 外帶、濱海灣跨年", color:"#d1495b", stops:[
     {time:"06:30", name:"樟宜機場 Changi Airport T1", q:"Changi Airport Terminal 1", url:"https://www.changiairport.com", lat:1.3612, lng:103.9900, desc:"酷航 TR873 01:50 桃園起飛，06:30 抵達。",
       go:grab('約 25 分鐘。入境後到 T1 抵達大廳的 Grab 上車處叫車，3 人加行李可叫 6 人座車型。')},
     H("08:00","布魯姆公寓式酒店 Bloom apart-hotel 寄放行李","先寄放行李，稍作休息，09:40 出門。早餐直接在 10:30 的 Alani 吃。", walk('H-SER')),
@@ -296,14 +296,12 @@ const DAYS = [
     st('TA',"11:40",'上車',"往濱海灣花園。", mrt('DT','往 Bukit Panjang 方向',2,'海灣舫站 Bayfront',['DT:Telok Ayer>Bayfront'],4)),
     st('BAYF',"11:45",'下車',"出站後跟著 Gardens by the Bay 指標走。", walk('BAYF-GHIBLI')),
     {time:"12:00", name:"吉卜力工作室物語 The Story of Studio Ghibli", must:true, q:"The Story of Studio Ghibli Gardens by the Bay West Lawn", url:"https://www.gardensbythebay.com.sg", cost:55, lat:1.2838, lng:103.8612,
-      desc:"✅ 已買：Klook 電子票，3 人共 NT$3,987（每人 NT$1,329），入場出示 Klook App 裡的 QR Code（建議先截圖）。濱海灣花園西草坪，12 個實景電影世界，每天 10:00–19:00。只含吉卜力展，花穹、雲霧林要另外買（下面的 Klook 套票）。", go:{m:'walk', txt:'IMBA 藝術館就在同一片西草坪、Bayfront Plaza 旁，步行約 3 分鐘。'}},
-    {time:"13:30", name:"IMBA 藝術館 IMBA Theatre（選）", url:"https://www.gardensbythebay.com.sg/en/things-to-do/imba-theatre.html", q:"IMBA Theatre Gardens by the Bay", lat:1.2832, lng:103.8618,
-      desc:"時間來不及就跳過，直接去雲霧林。用 Klook「花穹＋雲霧林（侏羅紀世界）＋【贈】IMBA 藝術館兌換憑證」套票裡送的憑證入場，兌換方式看憑證說明或問 Klook 客服。光影、動態的大型沉浸式展覽。週一至週四 10:00–19:00（18:00 最後入場），週五至週日與國定假日到 20:00。", go:{m:'walk', txt:'往花穹、雲霧林方向走到雲霧林入口，約 8 分鐘。'}},
-    {time:"14:15", name:"濱海灣花園 雲霧林 Cloud Forest", must:true, url:"https://www.gardensbythebay.com.sg", q:"Cloud Forest Gardens by the Bay", lat:1.2840, lng:103.8659,
-      desc:"室內 35 公尺高的人造雲霧山和室內瀑布，搭電梯上頂樓再沿空中步道往下走，約 50 分鐘。每天 9:00–21:00。門票：Klook「花穹＋雲霧林（侏羅紀世界）＋【贈】IMBA 藝術館兌換憑證」每人 NT$720，不指定日期、不可取消，花穹和雲霧林要同一天看完，否則票會失效。", go:{m:'walk', txt:'走到隔壁的花穹，約 2 分鐘。'}},
-    {time:"15:15", name:"濱海灣花園 花穹 Flower Dome", url:"https://www.gardensbythebay.com.sg", q:"Flower Dome Gardens by the Bay", lat:1.2843, lng:103.8644,
+      desc:"✅ 已買：Klook 電子票，3 人共 NT$3,987（每人 NT$1,329），入場出示 Klook App 裡的 QR Code（建議先截圖）。濱海灣花園西草坪，12 個實景電影世界，每天 10:00–19:00。只含吉卜力展，花穹、雲霧林要另外買（下面的 Klook 套票）。", go:{m:'walk', txt:'往花穹、雲霧林方向走到雲霧林入口，約 10 分鐘。'}},
+    {time:"14:00", name:"濱海灣花園 雲霧林 Cloud Forest", must:true, url:"https://www.gardensbythebay.com.sg", q:"Cloud Forest Gardens by the Bay", lat:1.2840, lng:103.8659,
+      desc:"室內 35 公尺高的人造雲霧山和室內瀑布，搭電梯上頂樓再沿空中步道往下走，約 50 分鐘。每天 9:00–21:00。門票：Klook「花穹＋雲霧林（侏羅紀世界）」每人 NT$726，不指定日期、不可取消，花穹和雲霧林要同一天看完，否則票會失效。", go:{m:'walk', txt:'走到隔壁的花穹，約 2 分鐘。'}},
+    {time:"15:00", name:"濱海灣花園 花穹 Flower Dome", url:"https://www.gardensbythebay.com.sg", q:"Flower Dome Gardens by the Bay", lat:1.2843, lng:103.8644,
       desc:"全球最大的玻璃溫室之一，世界各地的花卉與千年橄欖樹，約 40 分鐘。跟雲霧林同一張套票。", go:{m:'walk', txt:'走到超級樹叢，約 8 分鐘。'}},
-    {time:"16:00", name:"超級樹叢 Supertree Grove（白天，免費）", q:"Supertree Grove Gardens by the Bay", lat:1.2816, lng:103.8636,
+    {time:"15:45", name:"超級樹叢 Supertree Grove（白天，免費）", q:"Supertree Grove Gardens by the Bay", lat:1.2816, lng:103.8636,
       desc:"18 棵 25–50 公尺高的超級樹，白天免費逛。⚠️ 聖誕仙境期間（到 1/3），超級樹叢和大草坪每天 17:30–23:00 不開放沒買票的人，17:30 前要離開。想走 OCBC 空中步道就現場買票（Klook 套票不含）。這次不看晚上的燈光秀。", go:{m:'walk', txt:'17:15 往回走到花穹前面 The Canopy 的 Shake Shack，約 5 分鐘。'}},
     {time:"17:20", name:"Shake Shack（濱海灣花園店）外帶卡位晚餐", url:"https://www.gardensbythebay.com.sg/en/things-to-do/dine-and-shop/shake-shack.html", q:"Shake Shack Gardens by the Bay", lat:1.2834, lng:103.8641,
       desc:"中午吃過 Alani，Shake Shack 留到這裡外帶，帶去卡位當跨年晚餐。在花穹前面 The Canopy（18 Marina Gardens Drive #03-02/03），官網營業時間每天 8:30–21:30。跨年夜可能要排隊，可以先用 Shake Shack App 線上點餐再取。順便買水和飲料。", go:{m:'walk', txt:'經過龍蜓橋（Dragonfly Bridge）、濱海灣金沙購物中心（順路上廁所）走到岸邊走廊，約 20 分鐘。'}},
@@ -552,10 +550,10 @@ const BUDGET = [
   {name:'住宿 5 晚（布魯姆公寓式酒店 ÷ 3 人）', twd:11466, note:'已訂', items:[
     ['布魯姆公寓式酒店，12/31 – 1/5 共 5 晚',''], ['住宿總價','34,397'], ['每晚約','6,879'],
     ['3 人分攤，每人','11,466']]},
-  {name:'門票 8 項（S$170＋環球影城 NT$1,909＋吉卜力 NT$1,329＋濱海灣花園 NT$720）', twd:Math.round(170*RATE)+1909+1329+720, note:'非居民成人票，依日期與時段可能浮動；美術館、胡姬花園以線上價估算', items:[
+  {name:'門票 8 項（S$170＋環球影城 NT$1,909＋吉卜力 NT$1,329＋濱海灣花園 NT$726）', twd:Math.round(170*RATE)+1909+1329+726, note:'非居民成人票，依日期與時段可能浮動；美術館、胡姬花園以線上價估算', items:[
     ['12/31 吉卜力工作室物語（已買，Klook）', 'NT$1,329'], ['1/2 天際線斜坡滑車（2 趟）', S(30)],
     ['1/2 哈利波特：魔法幻境（起價）', S(59)], ['1/3 環球影城（Klook 1 日門票＋S$20 餐飲券）', 'NT$1,909'],
-    ['1/1 國家美術館（線上票）', S(16)], ['1/4 國家胡姬花園（線上票）', S(10)], ['12/31 濱海灣花園 花穹＋雲霧林＋IMBA（Klook）', 'NT$720'], ['1/4 Nowhere Baths 湯屋 2 小時（週一女性專場，平日價；男生不泡可扣掉）', S(55)]]},
+    ['1/1 國家美術館（線上票）', S(16)], ['1/4 國家胡姬花園（線上票）', S(10)], ['12/31 濱海灣花園 花穹＋雲霧林（Klook）', 'NT$726'], ['1/4 Nowhere Baths 湯屋 2 小時（週一女性專場，平日價；男生不泡可扣掉）', S(55)]]},
   {name:'當地交通（S$102）', twd:Math.round(102*RATE), note:'估算', items:[
     ['地鐵、聖淘沙捷運，每天約 S$8 × 6 天', S(48)], ['機場來回 Grab 6 人座（3 人分攤）', S(25)], ['1/1、1/2 Grab 三趟，含 1/1 深夜回飯店（3 人分攤）', S(17)], ['1/4 Grab 三趟：Zam Zam→松發、登普西→Chomp Chomp→飯店（3 人分攤）', S(12)]]},
   {name:'餐飲 6 天（S$320）', twd:Math.round(320*RATE), note:'熟食中心為主，估算', items:[
