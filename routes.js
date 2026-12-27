@@ -73,6 +73,8 @@ const WALK = {
 
 // 地鐵行駛路段：sgraildata（OpenStreetMap）軌道線形切出，polyline 精度 1e5
 const RAIL = {
+  "NS:Dhoby Ghaut>City Hall": "mt|FkfyxRn@wC~AqDxOqX`JkGnAr@",
+  "EW:Raffles Place>Tanjong Pagar": "qwyFmnzxR|VdNzUpS",
   "NE:Serangoon>Little India": "isfGaz~xROIdJpGxT`IfF\\bWSxVdBzd@tH|JrCbZ~Sl[jVte@zg@v^`ZvEnC",
   "DT:Little India>Bugis": "ae~FcazxRfHyI|JmOrGuE|FqG",
   "TE:Napier>Gardens by the Bay": "ih~FyctxRtFZfE[dBg@~EkD|B_Er@qGuA{NgAqDaEwEsAsCc@{B@kDx@iDlAiBpS{PxBqA|Cg@vELbM`BjP}Ah[p@|JGrD_@`D}A|FyFzFcN|FmKr@kAz@TPsTjRgc@zE{^bQ_v@we@sg@",

@@ -193,7 +193,7 @@
   <div class="ck">
     <label><input type="checkbox"><span>eSIM 或網卡</span></label>
     <label><input type="checkbox"><span>Grab（叫車）</span></label>
-    <label><input type="checkbox"><span>✅ 已訂：1/1 Jigger & Pony 18:30 Low Table、1/2 Nutmeg & Clove 20:45（3 人；要取消須 24 小時前）</span></label>
+    <label><input type="checkbox"><span>✅ 已訂：1/1 Jigger & Pony 22:00、1/2 Nutmeg & Clove 20:45（3 人；要取消須 24 小時前）</span></label>
     <label><input type="checkbox"><span>蒂娜：Jal Yoga Kovan 填免費體驗表單、用 WhatsApp 確認 1/2、1/4 早上課表</span></label>
     <label><input type="checkbox"><span>Google 地圖：把這份行程網頁加到書籤</span></label>
   </div>
@@ -233,7 +233,7 @@
 </div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="routes.js?v=18"></script>
+<script src="routes.js?v=19"></script>
 <script>
 const RATE = 25.5; // 1 SGD ≈ NT$25.5
 const T = n => Math.round(n).toLocaleString();
@@ -316,7 +316,7 @@ const DAYS = [
     st('SER',"01:05",'下車',"走回飯店。", walk('SER-H')),
     H("01:15","回 布魯姆公寓式酒店 Bloom apart-hotel 入住","行李早上已寄放，回來再辦入住。")
   ]},
-  {id:"D2", date:"1/1（五，元旦）", theme:"睡飽再出門、如切小店、328 叻沙、娘惹糕、喜園、萊佛士酒店、國家美術館、樹之隧道、Jigger & Pony、魚尾獅夜景", color:"#2e8b57", stops:[
+  {id:"D2", date:"1/1（五，元旦）", theme:"睡飽再出門、如切小店、328 叻沙、娘惹糕、喜園、萊佛士酒店、國家美術館、樹之隧道、老巴剎、魚尾獅與光影秀、Jigger & Pony", color:"#2e8b57", stops:[
     H("11:30","布魯姆公寓式酒店 Bloom apart-hotel 出發","跨年加紅眼班機，早上睡飽再出門。", walk('H-SER')),
     st('SER',"11:40",'上車',"往如切。", mrt('CC','往 Paya Lebar 方向（下一站 Bartley）',4,'巴耶利峇站 Paya Lebar',['CC:Serangoon>Paya Lebar'],8)),
     st('PL',"11:50",'下車',"出站後沿如切路往南走。", walk('PL-BINGO')),
@@ -339,26 +339,24 @@ const DAYS = [
     {time:"17:00", name:"舊禧街警察局 Old Hill Street Police Station", q:"Old Hill Street Police Station Singapore", lat:1.2904, lng:103.8487,
       desc:"140 Hill Street，1934 年的殖民時期警察局，外牆九百多扇彩色窗戶，現在是政府辦公大樓，在外面拍照就好，約 10 分鐘。", go:{m:'walk', txt:'從 Hill Street 上坡進福康寧公園，往西北穿過公園，走到樹之隧道的螺旋樓梯，約 15 分鐘（約 1 公里）。'}},
     {time:"17:25", name:"福康寧公園 樹之隧道 Fort Canning Tree Tunnel", q:"Fort Canning Tree Tunnel", lat:1.2975, lng:103.8460,
-      desc:"連接 Penang Road 和福康寧公園的地下通道，從螺旋樓梯底部往上拍，像被樹木包圍的圓形隧道。免費、全天開放。週末假日要排隊拍照，元旦可能要排一下；17:45 前要往多美歌站走，才趕得上 18:30 的 Jigger & Pony。", go:{m:'walk', txt:'下樓梯穿過地下通道到 Penang Road，走到多美歌站 B 出口，約 5 分鐘。'}},
-    st('DG',"17:50",'上車',"往丹戎巴葛。", mrt('NE','往 HarbourFront 方向',3,'歐南園站 Outram Park',['NE:Dhoby Ghaut>Outram Park'],6)),
-    st('OP',"18:00",'轉乘',"轉東西線（綠）。", mrt('EW','往 Pasir Ris 方向',1,'丹戎巴葛站 Tanjong Pagar',['EW:Outram Park>Tanjong Pagar'],2)),
-    st('TP',"18:10",'下車',"", {m:'walk', txt:'走到 Amara 酒店一樓，約 5 分鐘。'}),
-    {time:"18:30", name:"Jigger & Pony 酒吧（蒂娜指定）", must:true, url:"https://www.jiggerandpony.com", q:"Jigger & Pony Amara Singapore 165 Tanjong Pagar Road", map:"https://maps.app.goo.gl/ejy8MS3FmdG2T5XX9", lat:1.27585, lng:103.84327,
-      desc:"✅ 已訂位：1/1（五）18:30，Low Table，3 人（確認信在訂位人信箱）。在 Amara 酒店一樓（165 Tanjong Pagar Road），以改良經典調酒聞名，多次入選亞洲 50 大酒吧。座位保留 2 小時（約到 20:30）；遲到要先打電話給店家，超過 15 分鐘座位可能讓給候位客人。限 18 歲以上入場。取消要在 24 小時前，否則或未到會收 S$50 訂位費（訂位時已預授權信用卡）。週五營業 18:00–02:00。", go:{m:'walk', txt:'沿 Tanjong Pagar Road／Robinson Road 走到老巴剎，約 15 分鐘（約 1.1 公里）。'}},
-    {time:"20:00", name:"(AI)老巴剎 Lau Pa Sat 沙爹街晚餐", q:"Lau Pa Sat Satay Street", lat:1.28068, lng:103.85036,
-      desc:"市中心的維多利亞式老熟食中心。旁邊的 Boon Tat Street 傍晚封街變成沙爹街，一整排烤沙爹攤，配啤酒。沙爹攤約晚上 7 點開始，8 點去正熱鬧，取代原本東海岸潟湖的沙爹晚餐。", go:{m:'walk', txt:'經萊佛士坊、浮爾頓一帶走到魚尾獅公園，約 15 分鐘。'}},
-    {time:"21:00", name:"魚尾獅公園 Merlion Park", q:"Merlion Park Singapore", lat:1.2868, lng:103.85447,
-      desc:"新加坡地標，對岸就是濱海灣金沙，晚上來看夜景，金沙、濱海灣和魚尾獅都打燈。", go:{m:'walk', txt:'走回萊佛士坊站，約 10 分鐘。'}},
-    st('RP',"21:45",'上車',"回飯店。", mrt('NS','往 Jurong East 方向',2,'多美歌站 Dhoby Ghaut',['NS:Raffles Place>City Hall','NS:City Hall>Dhoby Ghaut'],5)),
-    st('DG',"21:55",'轉乘',"轉東北線（紫）。", mrt('NE','往 Punggol 方向',6,'實龍崗站 Serangoon',['NE:Dhoby Ghaut>Serangoon'],15)),
-    st('SER',"22:15",'下車',"", walk('SER-H')),
-    H("22:25","回 布魯姆公寓式酒店 Bloom apart-hotel",""),
+      desc:"連接 Penang Road 和福康寧公園的地下通道，從螺旋樓梯底部往上拍，像被樹木包圍的圓形隧道。免費、全天開放。週末假日要排隊拍照，元旦可能要排一下。", go:{m:'walk', txt:'下樓梯穿過地下通道到 Penang Road，走到多美歌站，約 5 分鐘。'}},
+    st('DG',"18:00",'上車',"往萊佛士坊，不用轉車。", mrt('NS','往 Marina South Pier 方向',2,'萊佛士坊站 Raffles Place',['NS:Dhoby Ghaut>City Hall','NS:City Hall>Raffles Place'],5)),
+    st('RP',"18:10",'下車',"", {m:'walk', txt:'走到老巴剎，約 5 分鐘。'}),
+    {time:"18:20", name:"(AI)老巴剎 Lau Pa Sat 沙爹街晚餐", q:"Lau Pa Sat Satay Street", lat:1.28068, lng:103.85036,
+      desc:"市中心的維多利亞式老熟食中心。旁邊的 Boon Tat Street 傍晚封街變成沙爹街，一整排烤沙爹攤，配啤酒。沙爹攤約晚上 7 點開始，先在熟食中心裡吃別的，7 點再補沙爹。不想吃這裡也可以換別家，晚上有 Jigger & Pony，正餐要吃飽。", go:{m:'walk', txt:'經萊佛士坊、浮爾頓一帶走到魚尾獅公園，約 15 分鐘。'}},
+    {time:"19:45", name:"魚尾獅公園 Merlion Park＋金沙光影水舞秀 Spectra", q:"Merlion Park Singapore", lat:1.2868, lng:103.85447,
+      desc:"新加坡地標，對岸就是濱海灣金沙，晚上金沙、濱海灣和魚尾獅都打燈。從這裡可以隔著海灣看金沙 Event Plaza 的 Spectra 光影水舞秀（免費，每場約 15 分鐘；週五 20:00、21:00、22:00 三場），20:00 和 21:00 都看得到。看完 21:00 那場就往丹戎巴葛走。", go:{m:'walk', txt:'走到萊佛士坊站，約 10 分鐘。'}},
+    st('RP',"21:25",'上車',"往丹戎巴葛。", mrt('EW','往 Tuas Link 方向',1,'丹戎巴葛站 Tanjong Pagar',['EW:Raffles Place>Tanjong Pagar'],2)),
+    st('TP',"21:35",'下車',"", {m:'walk', txt:'走到 Amara 酒店一樓，約 5 分鐘。'}),
+    {time:"22:00", name:"Jigger & Pony 酒吧（蒂娜指定）", must:true, url:"https://www.jiggerandpony.com", q:"Jigger & Pony Amara Singapore 165 Tanjong Pagar Road", map:"https://maps.app.goo.gl/ejy8MS3FmdG2T5XX9", lat:1.27585, lng:103.84327,
+      desc:"✅ 已訂位：1/1（五）22:00，3 人（確認信在訂位人信箱）。在 Amara 酒店一樓（165 Tanjong Pagar Road），以改良經典調酒聞名，多次入選亞洲 50 大酒吧。座位保留 2 小時（約到 24:00）；遲到要先打電話給店家，超過 15 分鐘座位可能讓給候位客人。限 18 歲以上入場。取消要在 24 小時前，否則或未到會收 S$50 訂位費（訂位時已預授權信用卡）。週五營業 18:00–02:00。", go:grab('地鐵末班車約 23:30，喝完直接叫 Grab 回飯店，約 20 分鐘（3 人分攤）。')},
+    H("00:30","回 布魯姆公寓式酒店 Bloom apart-hotel","比較晚回來，隔天 1/2 早上 10:00 有斜坡滑車。"),
     {kind:'alt', from:'TS-OD', time:"", name:"備選：Open Door Store", url:"https://www.instagram.com/open.door.store/", q:"Open Door Store 80 Playfair Road Singapore", map:"https://maps.app.goo.gl/bEVmKcSa1Q7wwkZA8", lat:1.33679, lng:103.88577,
       desc:"本地設計師品牌選物店，在大成站 Tai Seng（CC11）A 出口步行約 6 分鐘的 Kapo Factory Building。就在實龍崗往巴耶利峇的環線上（離飯店 2 站），但大約 11:00 才開門，跟早上的行程對不上。哪天有空檔再順路去。"}
   ]},
   {id:"D3", date:"1/2（六）", theme:"斜坡滑車、哈利波特、New Bahru、Ya Kun、烏節路、Taliwang 椰漿飯、Nutmeg & Clove", color:"#3b6fd8", stops:[
     {kind:'alt', solo:true, time:"08:00", name:"只有蒂娜：Jal Yoga Kovan 瑜珈（Hatha 1 08:00–09:00）", url:"https://www.jalyoga.com.sg/", map:"https://share.google/SbnaseXq5QIfwzRo5", q:"Jal Yoga Kovan 1F Yio Chu Kang Road Singapore", lat:1.3558, lng:103.8803,
-      desc:"其他人照原行程。在飯店附近（Kovan 商圈，步行約 3 分鐘；1F Yio Chu Kang Rd），週一至週五 07:30–21:00、週六日 08:00–17:00，WhatsApp 89778049。第一堂免費體驗要先填官網表單（每間分店名額 20 個），課表出發前再到官網訂課系統確認。週六早上參考課表：08:00 Hatha 1、09:00 Power Yoga、09:15 Yin & Yang、10:15 Yin Yoga，選 08:00 Hatha 1 才趕得上。下課後走到 Kovan 站（NE13），搭東北線往 HarbourFront 不用轉車到港灣站（約 25 分鐘），走進怡豐城 3 樓搭聖淘沙捷運到海灘站，約 09:50 到，跟大家在斜坡滑車會合（10:00）。"},
+      desc:"⚠️ 前一晚 Jigger & Pony 到 24:00，約 00:30 才回飯店，太累就取消這堂，只上 1/4 那堂。其他人照原行程。在飯店附近（Kovan 商圈，步行約 3 分鐘；1F Yio Chu Kang Rd），週一至週五 07:30–21:00、週六日 08:00–17:00，WhatsApp 89778049。第一堂免費體驗要先填官網表單（每間分店名額 20 個），課表出發前再到官網訂課系統確認。週六早上參考課表：08:00 Hatha 1、09:00 Power Yoga、09:15 Yin & Yang、10:15 Yin Yoga，選 08:00 Hatha 1 才趕得上。下課後走到 Kovan 站（NE13），搭東北線往 HarbourFront 不用轉車到港灣站（約 25 分鐘），走進怡豐城 3 樓搭聖淘沙捷運到海灘站，約 09:50 到，跟大家在斜坡滑車會合（10:00）。"},
     H("08:50","布魯姆公寓式酒店 Bloom apart-hotel 出發","", walk('H-SER')),
     st('SER',"09:00",'上車',"往聖淘沙。", mrt('NE','往 HarbourFront 方向',10,'港灣站 HarbourFront',['NE:Serangoon>HarbourFront'],25)),
     st('HBF',"09:25",'下車',"走進怡豐城上 3 樓，入島車資 S$4。", walk('HBF-VSTA')),
@@ -558,8 +556,8 @@ const BUDGET = [
     ['12/31 吉卜力工作室物語（已買，Klook）', 'NT$1,329'], ['1/2 天際線斜坡滑車（2 趟）', S(30)],
     ['1/2 哈利波特：魔法幻境（起價）', S(59)], ['1/3 環球影城（Klook 1 日門票＋S$20 餐飲券）', 'NT$1,909'],
     ['1/1 國家美術館（線上票）', S(16)], ['1/4 國家胡姬花園（線上票）', S(10)], ['12/31 濱海灣花園 花穹＋雲霧林＋IMBA（Klook）', 'NT$720'], ['1/4 Nowhere Baths 湯屋 2 小時（週一女性專場，平日價；男生不泡可扣掉）', S(55)]]},
-  {name:'當地交通（S$96）', twd:Math.round(96*RATE), note:'估算', items:[
-    ['地鐵、聖淘沙捷運，每天約 S$8 × 6 天', S(48)], ['機場來回 Grab 6 人座（3 人分攤）', S(25)], ['1/1、1/2 Grab 兩趟（3 人分攤）', S(11)], ['1/4 Grab 三趟：Zam Zam→松發、登普西→Chomp Chomp→飯店（3 人分攤）', S(12)]]},
+  {name:'當地交通（S$102）', twd:Math.round(102*RATE), note:'估算', items:[
+    ['地鐵、聖淘沙捷運，每天約 S$8 × 6 天', S(48)], ['機場來回 Grab 6 人座（3 人分攤）', S(25)], ['1/1、1/2 Grab 三趟，含 1/1 深夜回飯店（3 人分攤）', S(17)], ['1/4 Grab 三趟：Zam Zam→松發、登普西→Chomp Chomp→飯店（3 人分攤）', S(12)]]},
   {name:'餐飲 6 天（S$320）', twd:Math.round(320*RATE), note:'熟食中心為主，估算', items:[
     ['12/31 Alani 早午餐、Shake Shack 外帶卡位晚餐', S(55)], ['1/1 BINGO、MIURA、328 叻沙、金珠娘惹糕、喜園、老巴剎沙爹', S(55)], ['1/1 Jigger & Pony、1/2 Nutmeg & Clove（每人各一杯調酒，約 S$30 × 2）', S(60)],
     ['1/2 Ya Kun 下午茶、Taliwang 椰漿飯晚餐', S(45)], ['1/3 天天雞飯、園區午餐、Baan Kanom Thai 晚餐', S(50)],
