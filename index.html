@@ -413,8 +413,8 @@ const DAYS = [
     st('HBF',"09:40",'下車',"出站後走進怡豐城，搭手扶梯上 3 樓的聖淘沙捷運站。", walk('HBF-VSTA')),
     st('VC',"09:50",'上車',"入島車資 S$4，刷卡進站。", sx('往 Beach 方向',1,'名勝世界站 Resorts World',3)),
     st('RW',"09:55",'下車',"", walk('RWSST-USS')),
-    {time:"10:00", name:"新加坡環球影城 Universal Studios Singapore", q:"Universal Studios Singapore", url:"https://www.klook.com/zh-TW/activity/117-universal-studios-singapore/", ntd:1907, lat:1.2542, lng:103.82267,
-      desc:"門票在 Klook 買「1日門票＋送SGD 20餐飲券＆商品券」，每人 NT$1,907（3 人 NT$5,721），這個方案只到 1/3。內容是園區內消費 S$10 折扣，加上名勝世界餐飲 S$10 優惠，使用條件以 Klook 方案詳情為準。週日人比較多，開園就入場，熱門設施先玩，建議加購快速通關。玩到閉園，晚餐回飯店簡單煮。", go:walk('USS-RWSST')},
+    {time:"10:00", name:"新加坡環球影城 Universal Studios Singapore", q:"Universal Studios Singapore", url:"https://www.klook.com/zh-TW/activity/117-universal-studios-singapore/", ntd:1807, lat:1.2542, lng:103.82267,
+      desc:"門票在 Klook 買「1日門票＋送SGD 20餐飲券＆商品券」，每人約 NT$1,807（3 人 NT$5,421），這個方案只到 1/3。內容是園區內消費 S$10 折扣，加上名勝世界餐飲 S$10 優惠，使用條件以 Klook 方案詳情為準。週日人比較多，開園就入場，熱門設施先玩，建議加購快速通關。玩到閉園，晚餐回飯店簡單煮。", go:walk('USS-RWSST')},
     st('RW',"19:30",'上車',"", sx('往 VivoCity 方向',1,'怡豐城站 VivoCity',3)),
     st('VC',"19:35",'下車',"", walk('VSTA-HBF')),
     st('HBF',"19:45",'上車',"", mrt('NE','往 Punggol 方向',6,'花拉公園站 Farrer Park',['NE:HarbourFront>Farrer Park'],15)),
@@ -453,8 +453,8 @@ const DAYS = [
     st('NAP',"13:15",'下車',"出站就在植物園東陵門（Tanglin Gate）附近。", walk('NAP-BG')),
     {time:"13:20", name:"新加坡植物園 Singapore Botanic Gardens（東陵門 Tanglin Gate 入園）", q:"Singapore Botanic Gardens Tanglin Gate", url:"https://www.nparks.gov.sg/sbg", lat:1.30595, lng:103.81565,
       desc:"UNESCO 世界遺產，免費入園，每天 5:00–24:00。從東陵門往北逛天鵝湖、音樂台、大草坪。", go:walk('BG-NOG')},
-    {time:"14:30", name:"(AI)新加坡國家蘭花園 National Orchid Garden Singapore", ntd:362, q:"National Orchid Garden Singapore", url:"https://www.nparks.gov.sg/sbg", lat:1.31163, lng:103.81478,
-      desc:"植物園裡唯一要買票的區域，8:30–19:00（18:00 最後入場）。門票：Klook「門票（限外籍旅客）」1/4，每人 NT$362（3 人 NT$1,086），入口掃碼不用排隊。", go:walk('NOG-NWB')},
+    {time:"14:30", name:"(AI)新加坡國家蘭花園 National Orchid Garden Singapore", ntd:200, q:"National Orchid Garden Singapore", url:"https://www.nparks.gov.sg/sbg", lat:1.31163, lng:103.81478,
+      desc:"植物園裡唯一要買票的區域，8:30–19:00（18:00 最後入場）。門票：Klook「門票（限外籍旅客）」1/4，每人 NT$200（3 人 NT$600），入口掃碼不用排隊。", go:walk('NOG-NWB')},
     {time:"16:30", name:"Nowhere Baths 湯屋（女生）", url:"https://www.nowherebaths.com/", must:true, cost:55, q:"Nowhere Baths 14A Dempsey Road Singapore", map:"https://maps.app.goo.gl/LL25fW8DBeoZbLwk6", lat:1.30548, lng:103.80963,
       desc:"✅ 已訂 1/4 16:30，每人 S$55。登普西山上的現代湯屋，熱池、冷池、桑拿、蒸氣室，一次 2 小時，含毛巾和淋浴。週一整天是女性專場，女生來泡，價格跟平日一樣（2 小時約 S$55），比週末便宜。要穿泳衣（記得帶），須先上官網預約時段。週一 10:00–21:00。", go:{m:'walk', txt:'男生從湯屋走到 Baker & Cook，約 5 分鐘。'}},
     {time:"16:30", name:"Baker & Cook（Dempsey）男生休息", q:"Baker & Cook Dempsey 30C Loewen Road", map:"https://maps.app.goo.gl/U5qGyKj6e36rX3At7", lat:1.30356, lng:103.81229,
@@ -566,11 +566,11 @@ const BUDGET = [
   {name:'住宿 5 晚（布魯姆公寓式酒店 ÷ 3 人）', twd:11466, note:'已訂', items:[
     ['布魯姆公寓式酒店，12/31 – 1/5 共 5 晚',''], ['住宿總價','34,397'], ['每晚約','6,879'],
     ['3 人分攤，每人','11,466']]},
-  {name:'門票 8 項（Klook 7 項 NT$7,174＋湯屋 S$55）', twd:1329+726+350+772+1908+1907+362+Math.round(55*RATE), note:'Klook 為購物車價格，每人；湯屋已訂', items:[
+  {name:'門票 8 項（Klook 7 項 NT$7,092＋湯屋 S$55）', twd:1329+726+350+772+1908+1807+200+Math.round(55*RATE), note:'Klook 為購物車價格，每人；湯屋已訂', items:[
     ['12/31 吉卜力工作室物語（已買，Klook）', 'NT$1,329'], ['12/31 濱海灣花園 花穹＋雲霧林（Klook）', 'NT$726'],
     ['1/1 國家美術館 普通門票（Klook）', 'NT$350'], ['1/2 天際線斜坡滑車＋空中吊椅 2 次（Klook，非高峰 10:00）', 'NT$772'],
-    ['1/2 哈利波特：魔法幻境（Klook，超級尖峰＋S$10 券）', 'NT$1,908'], ['1/3 環球影城（Klook 1 日門票＋S$20 餐飲券）', 'NT$1,907'],
-    ['1/4 新加坡國家蘭花園（Klook，限外籍旅客）', 'NT$362'], ['1/4 Nowhere Baths 湯屋 2 小時（已訂；男生不泡可扣掉）', S(55)]]},
+    ['1/2 哈利波特：魔法幻境（Klook，超級尖峰＋S$10 券）', 'NT$1,908'], ['1/3 環球影城（Klook 1 日門票＋S$20 餐飲券）', 'NT$1,807'],
+    ['1/4 新加坡國家蘭花園（Klook，限外籍旅客）', 'NT$200'], ['1/4 Nowhere Baths 湯屋 2 小時（已訂；男生不泡可扣掉）', S(55)]]},
   {name:'當地交通（S$102）', twd:Math.round(102*RATE), note:'估算', items:[
     ['地鐵、聖淘沙捷運，每天約 S$8 × 6 天', S(48)], ['機場來回 Grab 6 人座（3 人分攤）', S(25)], ['1/1、1/2 Grab 三趟，含 1/1 深夜回飯店（3 人分攤）', S(17)], ['1/4 Grab 三趟：Zam Zam→松發、登普西→Chomp Chomp→飯店（3 人分攤）', S(12)]]},
   {name:'餐飲 6 天（S$320）', twd:Math.round(320*RATE), note:'熟食中心為主，估算', items:[
