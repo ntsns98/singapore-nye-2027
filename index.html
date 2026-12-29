@@ -155,6 +155,10 @@
     .stop{cursor:auto}
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   }
+  .wdays{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 4px}
+  .wd{background:#f4f8f9;border:1px solid var(--line);border-radius:10px;padding:7px 8px;font-size:12px;line-height:1.45;text-align:center}
+  .wdt{font-weight:700}.wem{font-size:24px;line-height:1.2}.wtx{color:var(--muted)}.wtp{font-weight:700}.wrn{font-size:11px}.wtip{font-size:11px;color:#b2283a;margin-top:2px}
+  @media (max-width:420px){.wdays{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -248,7 +252,10 @@
 </div></div>
 <div class="prep-bg" id="wearBg"><div class="prep" role="dialog" aria-label="女生穿搭注意事項">
   <h3>女生穿搭注意事項<button class="x" id="wearX" type="button" aria-label="關閉">✕</button></h3>
-  <div class="psub">新加坡 12–1 月是雨季：白天約 32–35°C，大多數下午有雷陣雨，有時延續到晚上；室內冷氣很強。</div>
+  <div class="psub">新加坡 12–1 月是雨季：天氣悶熱、常有雷陣雨，室內冷氣很強。</div>
+  <h4>☀️ 那幾天的天氣預報</h4>
+  <div class="wdays"><div class="wd"><div class="wdt">12/31（四）</div><div class="wem">🌧️</div><div class="wtx">雨</div><div class="wtp">🌡️ 26–30°C</div><div class="wrn">☔ 白天 75%｜🌙 夜 70%</div><div class="wtip">跨年夜可能下雨，雨衣、野餐墊備好</div></div><div class="wd"><div class="wdt">1/1（五）</div><div class="wem">🌦️</div><div class="wtx">毛毛雨</div><div class="wtp">🌡️ 25–28°C</div><div class="wrn">☔ 白天 75%｜🌙 夜 55%</div><div class="wtip">較涼，室內冷氣處帶外套</div></div><div class="wd"><div class="wdt">1/2（六）</div><div class="wem">⛅</div><div class="wtx">多雲</div><div class="wtp">🌡️ 25–30°C</div><div class="wrn">☔ 白天 20%｜🌙 夜 15%</div><div class="wtip">滑車好天氣</div></div><div class="wd"><div class="wdt">1/3（日）</div><div class="wem">⛈️</div><div class="wtx">午後雷雨</div><div class="wtp">🌡️ 26–32°C</div><div class="wrn">☔ 白天 45%｜🌙 夜 15%</div><div class="wtip">最熱的一天，防曬、補水</div></div><div class="wd"><div class="wdt">1/4（一）</div><div class="wem">🌤️</div><div class="wtx">晴時多雲</div><div class="wtp">🌡️ 26–31°C</div><div class="wrn">☔ 白天 25%｜🌙 夜 35%</div><div class="wtip">晚上可能有雷雨</div></div><div class="wd"><div class="wdt">1/5（二）</div><div class="wem">⛈️</div><div class="wtx">雷陣雨</div><div class="wtp">🌡️ 26–30°C</div><div class="wrn">☔ 白天 55%｜🌙 夜 55%</div><div class="wtip">去機場預留塞車時間</div></div></div>
+  <div class="psub">預報取自 12/29，越接近出發越準；出發前再看新加坡氣象局 weather.gov.sg 或 myENV App。🌡️ 低溫約清晨、高溫約午後。</div>
   <h4>共通原則</h4>
   <ol>
     <li><b>衣服</b>：選透氣、快乾、不怕皺的材質（棉麻、排汗衣）。牛仔褲悶熱、淋濕難乾，盡量少帶。</li>
