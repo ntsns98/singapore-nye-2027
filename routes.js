@@ -73,6 +73,7 @@ const WALK = {
 
 // 地鐵行駛路段：sgraildata（OpenStreetMap）軌道線形切出，polyline 精度 1e5
 const RAIL = {
+  "DT:Little India>Rochor": "ae~FcazxR|F{JlGuG",
   "NS:Dhoby Ghaut>City Hall": "mt|FkfyxRn@wC~AqDxOqX`JkGnAr@",
   "EW:Raffles Place>Tanjong Pagar": "qwyFmnzxR|VdNzUpS",
   "NE:Serangoon>Little India": "isfGaz~xROIdJpGxT`IfF\\bWSxVdBzd@tH|JrCbZ~Sl[jVte@zg@v^`ZvEnC",
