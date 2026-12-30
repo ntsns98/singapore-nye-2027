@@ -356,7 +356,7 @@ const RATE = 25.5; // 1 SGD ≈ NT$25.5
 const T = n => Math.round(n).toLocaleString();
 const S = sgd => `S$${sgd} ≈ NT$${T(sgd*RATE)}`;
 const C = s => s.ntd ? `NT$${T(s.ntd)}` : S(s.cost); // 門票標籤：Klook 台幣價優先
-const HOTEL = {name:"布魯姆公寓式酒店 Bloom apart-hotel（住宿）", q:"Bloom Apartment Hotel, 752 Upper Serangoon Road, Singapore 534623", lat:1.3540, lng:103.8786};
+const HOTEL = {name:"布魯姆公寓式酒店 Bloom apart-hotel（住宿）", q:"Bloom Apartment Hotel, 756 Upper Serangoon Road, Singapore 534626", lat:1.3540, lng:103.8786};
 
 /* ---------- 地鐵線、車站 ---------- */
 const LINE = {
@@ -763,7 +763,7 @@ function popupHtml(day,s){
 new maplibregl.Marker({element:pinEl('#1f2a2e','宿',30)})
   .setLngLat([HOTEL.lng,HOTEL.lat])
   .setPopup(new maplibregl.Popup({offset:16}).setHTML(`<div class="pop-name">${HOTEL.name}</div>
-    <div class="pop-desc">752 Upper Serangoon Road, 534623 · 實龍崗站（東北線 NE12／環線 CC13）步行約 8 分鐘<br>12/31–1/5 共 5 晚 NT$34,397</div>${linksHtml(HOTEL)}`))
+    <div class="pop-desc"><b>給司機看：756 Upper Serangoon Rd, #01-01 (along Sireh Pl), Singapore 534626</b><br>（飯店指定的地址，Grab 輸入 534626）· 實龍崗站（東北線 NE12／環線 CC13）步行約 8 分鐘<br>12/31–1/5 共 5 晚 NT$34,397</div>${linksHtml(HOTEL)}`))
   .addTo(map);
 
 // 編號只給景點；飯店用「宿」圖釘，不重複畫
