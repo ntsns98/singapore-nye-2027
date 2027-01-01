@@ -942,11 +942,6 @@ function renderTabs(){
   db.innerHTML=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.8 7 8 10.2 11.2 7M2.5 12v1.5h11V12"/></svg>PDF`;
   db.onclick=()=>{const l=document.createElement('a');l.href='booklet.pdf';l.download='新加坡跨年之旅 行前手冊.pdf';document.body.appendChild(l);l.click();l.remove();};
   tabsEl.appendChild(db);
-  const ob=document.createElement('button');
-  ob.className='briefbtn'; ob.type='button'; ob.title='下載離線版網頁（HTML，沒網路也能在手機開）';
-  ob.innerHTML=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5M9 3 7 13"/></svg>離線 HTML`;
-  ob.onclick=()=>{const l=document.createElement('a');l.href='offline.html?v='+Date.now();l.download='新加坡跨年之旅 離線版.html';document.body.appendChild(l);l.click();l.remove();};
-  tabsEl.appendChild(ob);
 }
 // 下載 PDF：暫時切到「全部＋詳細」並展開預算，叫出列印畫面（選「儲存為 PDF」），印完還原
 function downloadPDF(){
