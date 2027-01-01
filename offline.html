@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新加坡六天五夜跨年路線地圖 2026–2027</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
+<style>
+  :root{--ink:#1f2a2e;--muted:#6b7a80;--line:#e4e8ea;--bg:#f7f8f8;--panel:#fff;--link:#2a62c9}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg)}
+  .app{display:grid;grid-template-columns:380px 1fr;height:100vh}
+  /* 整個左欄一起捲動 */
+  aside{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;min-height:0;scrollbar-width:thin}
+  header{padding:12px 16px 8px}
+  h1{font-size:16px;margin:0}
+  .sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+
+  /* 預算：預設收合成一行 */
+  .budget{margin-top:8px;background:#f3f6f7;border-radius:10px;font-size:12px;line-height:1.55}
+  .budget > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:8px 12px;user-select:none}
+  .budget > summary::-webkit-details-marker{display:none}
+  .budget > summary b{font-size:14px}
+  .budget > summary .hint{margin-left:auto;color:var(--muted);font-size:11px}
+  .budget[open] > summary .chev{transform:rotate(90deg)}
+  .bbody{padding:0 12px 10px}
+  .btoolbar{display:flex;justify-content:flex-end;margin-bottom:2px}
+  .btoggle{border:1px solid var(--line);background:#fff;border-radius:999px;font-size:11px;padding:2px 9px;cursor:pointer;color:var(--ink)}
+  .chev{display:inline-block;width:12px;color:var(--muted);transition:transform .15s}
+  .bitem summary{list-style:none;display:flex;align-items:center;gap:4px;cursor:pointer;padding:3px 0;user-select:none}
+  .bitem summary::-webkit-details-marker{display:none}
+  .bitem[open] .chev{transform:rotate(90deg)}
+  .bname{flex:1}
+  .bval{font-variant-numeric:tabular-nums}
+  .bitem summary:hover .bname{text-decoration:underline}
+  .bdetail{margin:2px 0 6px 16px;padding:6px 8px;background:#fff;border-radius:8px;border:1px solid var(--line)}
+  .brow{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;padding:1px 0}
+  .brow span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .bnote{font-size:11px;color:var(--muted);margin-top:3px}
+  .btot{display:flex;justify-content:space-between;border-top:1px solid var(--line);font-weight:700;padding:4px 0 0 16px;margin-top:2px}
+  .bfoot{color:var(--muted);margin-top:4px;font-size:11px}
+
+  /* 日期按鈕固定在上方 */
+  .sticky{position:sticky;top:0;z-index:5;background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .tabs{display:flex;flex-wrap:wrap;gap:5px;padding:4px 16px 8px}
+  .search{position:relative;padding:8px 16px 2px}
+  .search input{width:100%;border:1px solid var(--line);border-radius:999px;padding:6px 30px 6px 30px;font:inherit;font-size:13px;outline:none;background:#f7f8f8}
+  .search input:focus{border-color:#9aa5aa;background:#fff}
+  .search .ico{position:absolute;left:27px;top:15px;width:14px;height:14px;color:var(--muted);pointer-events:none}
+  .search .clr{position:absolute;right:24px;top:12px;border:0;background:none;font-size:15px;line-height:1;color:var(--muted);cursor:pointer;display:none;padding:2px 4px}
+  .hit{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px;margin-top:3px;color:#fff}
+  .nohit{font-size:13px;color:var(--muted);padding:8px 12px;line-height:1.6}
+  mark{background:#fff1a8;color:inherit;padding:0}
+  .tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 9px;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:5px;color:var(--ink)}
+  .tab .dot{width:8px;height:8px;border-radius:50%}
+  .tab.active{border-color:var(--ink);background:var(--ink);color:#fff}
+  .briefbtn{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 9px;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:4px;color:var(--ink)}
+  .briefbtn svg{width:14px;height:14px}
+  .briefbtn.on{border-color:var(--ink);background:var(--ink);color:#fff}
+  .briefbtn + .briefbtn{margin-left:0}
+  .cand .near{display:inline-block;font-size:11px;color:#5b6a70;background:#eef1f2;border-radius:999px;padding:1px 7px;margin-top:3px}
+  .candhead{font-size:12px;color:var(--muted);margin:4px 0 6px 12px;line-height:1.5}
+  /* 摘要模式 */
+  .seg{display:flex;gap:4px;margin:6px 16px 2px;background:#eef1f2;border-radius:999px;padding:3px;width:max-content}
+  .seg button{border:0;background:none;border-radius:999px;padding:3px 12px;font:inherit;font-size:12px;cursor:pointer;color:var(--ink)}
+  .seg button.on{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.15);font-weight:700}
+  .prep-bg{position:fixed;inset:0;background:rgba(20,28,31,.45);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+  .prep-bg.open{display:flex}
+  .prep{background:#fff;border-radius:14px;max-width:560px;width:100%;max-height:86vh;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.3);padding:16px 18px 18px}
+  .prep h3{margin:0;font-size:17px;display:flex;align-items:center;gap:8px}
+  .prep .x{margin-left:auto;border:0;background:#eef1f2;border-radius:50%;width:28px;height:28px;font-size:15px;cursor:pointer}
+  .prep .psub{font-size:12px;color:var(--muted);margin:4px 0 6px}
+  .prep h4{font-size:14px;margin:14px 0 4px;padding-top:10px;border-top:1px solid var(--line)}
+  .prep label{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.5;padding:3px 0;cursor:pointer}
+  .prep label input{margin-top:3px;flex:none}
+  .prep label.done span{color:#9aa5aa;text-decoration:line-through}
+  .prep ol{margin:4px 0 0 0;padding-left:20px;font-size:13px;line-height:1.55}
+  .prep ol li{margin:3px 0}
+  .prep ol ul{margin:2px 0 4px;padding-left:16px}
+  .prep b.warn{color:#b2283a}
+  .stop.brief{grid-template-columns:22px 52px 1fr;gap:6px;padding:4px 8px;align-items:center}
+  .stop.brief .num{width:20px;height:20px;font-size:11px;margin:0}
+  .stop.brief .t{font-size:12px;font-variant-numeric:tabular-nums}
+  .stop.brief .n{font-size:13.5px}
+
+  .list{padding:4px 0 8px}
+  .day{padding:8px 16px 2px}
+  .day h2{font-size:14px;margin:6px 0 2px;display:flex;align-items:center;gap:8px}
+  .day h2 .bar{width:4px;height:16px;border-radius:2px}
+  .day .theme{font-size:12px;color:var(--muted);margin:0 0 2px 12px}
+  .daytotal{font-size:12px;color:var(--muted);margin:0 0 4px 12px}
+  .stop{display:grid;grid-template-columns:26px 1fr;gap:8px;padding:7px 8px;border-radius:8px;cursor:pointer}
+  .stop:hover{background:#f1f4f5}
+  .num{width:22px;height:22px;border-radius:50%;color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .stop .t{font-size:12px;color:var(--muted)}
+  .stop .n{font-size:14px;font-weight:600;line-height:1.3}
+  .stop .d{font-size:12px;color:var(--muted);line-height:1.4;margin-top:2px}
+  /* 地鐵站：小一號 */
+  .stop.st{padding:4px 8px}
+  .stop.st .num{width:18px;height:18px;font-size:10px;margin:2px 0 0 2px;border:2px solid #fff;box-shadow:0 0 0 1px #c9d1d4}
+  .stop.st .n{font-size:13px}
+  .stop.alt{border:1px dashed #c9d1d4;margin:4px 0}
+  .alttag{display:inline-block;margin-left:4px;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:999px;background:#eef1f2;color:#5b6a70;vertical-align:1px}
+  /* 點與點之間的交通方式 */
+  .leg{display:grid;grid-template-columns:26px 1fr;gap:8px;padding:0 8px;font-size:11.5px;color:#4a585d;line-height:1.4}
+  .leg .rail{justify-self:center;width:0;border-left:3px solid;margin:0 0 0 1px;min-height:22px}
+  .leg .rail.walk{border-left-style:dotted}
+  .leg .txt{padding:3px 0}
+  .leg .mode{display:inline-block;font-size:10.5px;font-weight:700;color:#fff;border-radius:4px;padding:0 5px;margin-right:5px}
+  .links{margin-top:4px;display:flex;gap:10px;font-size:12px}
+  .links a{color:var(--link);text-decoration:none}
+  .links a:hover{text-decoration:underline}
+  .cost{display:inline-block;margin-left:6px;font-size:11px;font-weight:600;padding:1px 6px;border-radius:999px;background:#fff4e0;color:#9a5b00;vertical-align:1px}
+  .must{display:inline-block;margin-left:4px;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:999px;background:#fde8ea;color:#b2283a;vertical-align:1px}
+  .note{font-size:11px;color:var(--muted);padding:10px 16px 16px;border-top:1px solid var(--line);line-height:1.5}
+  .note .k{display:inline-block;width:18px;height:0;vertical-align:middle;margin:0 3px 0 0}
+
+  #mapwrap{position:relative}
+  #map{height:100%;width:100%;background:#dfe7ea}
+  #maperr{display:none;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:14px;padding:20px}
+  .mrtctl{background:#fff;border-radius:8px;box-shadow:0 0 0 2px rgba(0,0,0,.1);padding:6px 8px;font-size:11.5px;line-height:1.5;max-width:170px}
+  .mrtctl label{display:flex;align-items:center;gap:6px;font-weight:700;cursor:pointer}
+  .mrtctl .lg{display:flex;align-items:center;gap:6px;margin-top:2px;color:var(--ink)}
+  .mrtctl .sw{width:14px;height:4px;border-radius:2px;flex:none}
+  .mrtctl .lgwrap{margin-top:4px}
+  @media (max-width:800px){.mrtctl{font-size:11px;padding:4px 6px}.mrtctl .lgwrap{display:none!important}}
+  .resetctl button{width:34px;height:34px;display:flex;align-items:center;justify-content:center}
+  .resetctl svg{width:22px;height:22px;transition:transform .1s linear}
+  .resetctl button.tilted{background:#fff4e0}
+  .pin{border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .pin.alt{border:2px dashed #fff;opacity:.85}
+  .maplibregl-popup-content{padding:10px 12px;font-family:inherit;border-radius:8px}
+  .pop-day{font-size:11px;font-weight:700}
+  .pop-name{font-size:14px;font-weight:700;margin:2px 0}
+  .pop-time{font-size:12px;color:var(--muted)}
+  .pop-desc{font-size:12px;margin-top:4px;line-height:1.45}
+  .pop-leg{font-size:12px;margin-top:6px;padding-top:6px;border-top:1px solid var(--line);line-height:1.45}
+  @media (max-width:800px){
+    .app{grid-template-columns:1fr;grid-template-rows:45vh 55vh}
+    aside{order:2;border-right:none;border-top:1px solid var(--line)}
+    #mapwrap{order:1}
+  }
+  /* 列印／存成 PDF：只留行程文字，給沒網路時離線看 */
+  .printhint{display:none}
+  @media print{
+    @page{size:A4;margin:12mm}
+    html,body{height:auto;background:#fff}
+    .app{display:block;height:auto}
+    aside{overflow:visible;border:none}
+    #mapwrap,.sticky,.note,.prep-bg,.btoolbar,.links,.seg{display:none!important}
+    .printhint{display:block;font-size:11px;color:#5b6a70;margin-top:4px}
+    .day{break-before:page}
+    .stop,.leg,.day h2{break-inside:avoid}
+    .stop{cursor:auto}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+  .wdays{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 4px}
+  .wd{background:#f4f8f9;border:1px solid var(--line);border-radius:10px;padding:7px 8px;font-size:12px;line-height:1.45;text-align:center}
+  .wdt{font-weight:700}.wem{font-size:24px;line-height:1.2}.wtx{color:var(--muted)}.wtp{font-weight:700}.wrn{font-size:11px}.wtip{font-size:11px;color:#b2283a;margin-top:2px}
+  @media (max-width:420px){.wdays{grid-template-columns:repeat(2,1fr)}}
+</style>
+<style>
+  .app{display:block;height:auto}
+  aside{overflow:visible;border:none;max-width:760px;margin:0 auto}
+  .sticky,.note,.btoolbar,.prep .x,#maperr{display:none!important}
+  .prep-bg{position:static!important;display:block!important;background:none;padding:8px 10px 0}
+  .prep{max-height:none;box-shadow:none;border:1px solid var(--line);max-width:760px;margin:0 auto}
+  .offbar{background:#1f2a2e;color:#fff;font-size:12px;padding:8px 12px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="offbar">離線版（2027/01/01 16:05 更新）：沒有地圖，其他內容都在。要看地圖或最新版請連網開 ntsns98.github.io/singapore-nye-2027</div>
+<div class="app">
+  <aside>
+    <header>
+      <h1>新加坡六天五夜跨年路線</h1>
+      <div class="sub">2026/12/31（四）– 2027/1/5（二）· 酷航 · 住布魯姆公寓式酒店（實龍崗）</div>
+      <details class="budget" id="budget">
+    <summary><span class="chev">▸</span>每人預算約 <b>NT$53,311</b>（3 人）<span class="hint">點開看明細</span></summary>
+    <div class="bbody">
+      <div class="btoolbar"><button class="btoggle" id="btoggle" type="button">全部展開</button></div>
+      
+        <details class="bitem">
+          <summary><span class="chev">▸</span><span class="bname">機票（酷航來回）</span><span class="bval">18,780</span></summary>
+          <div class="bdetail"><div class="brow"><span>去程 TR873 12/31 01:50 桃園 T1 → 06:30 樟宜 T1</span><span>酷航 PLUS</span></div><div class="brow"><span>回程 TR872 1/5 12:20 樟宜 T1 → 17:00 桃園 T1</span><span>經濟艙</span></div><div class="brow"><span>來回總價</span><span>18,780</span></div><div class="brow"><span>回程經濟艙的托運行李額度請在訂位紀錄確認</span><span></span></div>
+            <div class="bnote">已訂票價</div></div>
+        </details>
+        <details class="bitem">
+          <summary><span class="chev">▸</span><span class="bname">住宿 5 晚（布魯姆公寓式酒店 ÷ 3 人）</span><span class="bval">11,466</span></summary>
+          <div class="bdetail"><div class="brow"><span>布魯姆公寓式酒店，12/31 – 1/5 共 5 晚</span><span></span></div><div class="brow"><span>住宿總價</span><span>34,397</span></div><div class="brow"><span>每晚約</span><span>6,879</span></div><div class="brow"><span>3 人分攤，每人</span><span>11,466</span></div>
+            <div class="bnote">已訂</div></div>
+        </details>
+        <details class="bitem">
+          <summary><span class="chev">▸</span><span class="bname">門票 8 項（線上 7 項 NT$7,092＋湯屋 S$55）</span><span class="bval">8,495</span></summary>
+          <div class="bdetail"><div class="brow"><span>12/31 吉卜力工作室物語（已買，Klook）</span><span>NT$1,329</span></div><div class="brow"><span>12/31 濱海灣花園 花穹＋雲霧林（Klook）</span><span>NT$726</span></div><div class="brow"><span>1/1 國家美術館 普通門票（Klook）</span><span>NT$350</span></div><div class="brow"><span>1/2 天際線斜坡滑車＋空中吊椅 2 次（Klook，非高峰 10:00）</span><span>NT$772</span></div><div class="brow"><span>1/2 哈利波特：魔法幻境（Klook，超級尖峰＋S$10 券）</span><span>NT$1,908</span></div><div class="brow"><span>1/3 環球影城（Klook 1 日門票＋S$20 餐飲券）</span><span>NT$1,807</span></div><div class="brow"><span>1/4 新加坡國家蘭花園（Trip.com，限外籍旅客）</span><span>NT$200</span></div><div class="brow"><span>1/4 Nowhere Baths 湯屋 2 小時（已訂；男生不泡可扣掉）</span><span>S$55 ≈ NT$1,403</span></div>
+            <div class="bnote">每人；Klook 門票全部已買，湯屋已訂</div></div>
+        </details>
+        <details class="bitem">
+          <summary><span class="chev">▸</span><span class="bname">當地交通（S$106）</span><span class="bval">2,703</span></summary>
+          <div class="bdetail"><div class="brow"><span>地鐵、聖淘沙捷運，每天約 S$8 × 6 天</span><span>S$48 ≈ NT$1,224</span></div><div class="brow"><span>機場來回 Grab 6 人座（3 人分攤）</span><span>S$25 ≈ NT$638</span></div><div class="brow"><span>1/1、1/2 Grab 四趟，含 1/1 深夜回飯店、1/2 烏節路到 Beach Road（3 人分攤）</span><span>S$21 ≈ NT$536</span></div><div class="brow"><span>1/4 Grab 三趟：Zam Zam→松發、登普西→Chomp Chomp→飯店（3 人分攤）</span><span>S$12 ≈ NT$306</span></div>
+            <div class="bnote">估算</div></div>
+        </details>
+        <details class="bitem">
+          <summary><span class="chev">▸</span><span class="bname">餐飲 6 天（S$383）</span><span class="bval">9,767</span></summary>
+          <div class="bdetail"><div class="brow"><span>12/31 Alani 早午餐、Shake Shack 外帶卡位晚餐</span><span>S$55 ≈ NT$1,403</span></div><div class="brow"><span>1/1 BINGO、MIURA、328 叻沙、gelato、金珠娘惹糕、喜園、Alchemist、老巴剎沙爹</span><span>S$68 ≈ NT$1,734</span></div><div class="brow"><span>1/1 Jigger &amp; Pony、1/2 Nutmeg &amp; Clove（每人各一杯調酒，約 S$30 × 2）</span><span>S$60 ≈ NT$1,530</span></div><div class="brow"><span>1/2 Chin Mee Chin 早餐、Ya Kun 下午茶、Alchemist、The Coconut Club 晚餐、gelato</span><span>S$78 ≈ NT$1,989</span></div><div class="brow"><span>1/3 天天雞飯、Nylon 咖啡、園區午餐、Baan Kanom Thai 晚餐</span><span>S$57 ≈ NT$1,454</span></div><div class="brow"><span>1/4 Apartment Coffee、Rich &amp; Good、Zam Zam、松發肉骨茶、Mr. Coconut、Chomp Chomp</span><span>S$55 ≈ NT$1,403</span></div><div class="brow"><span>1/5 Ya Kun 早餐、機場</span><span>S$25 ≈ NT$638</span></div>
+            <div class="bnote">熟食中心為主，估算</div></div>
+        </details>
+        <details class="bitem">
+          <summary><span class="chev">▸</span><span class="bname">雜支：eSIM、旅平險、伴手禮（粗估）</span><span class="bval">2,100</span></summary>
+          <div class="bdetail"><div class="brow"><span>新加坡 eSIM</span><span>約 400</span></div><div class="brow"><span>往返桃園機場：自駕＋機捷</span><span>另計</span></div><div class="brow"><span>旅行平安險</span><span>約 700</span></div><div class="brow"><span>伴手禮：斑蘭蛋糕、咖椰醬、TWG 茶</span><span>約 1,000</span></div>
+            <div class="bnote">粗估；往返桃園機場的停車與機捷費用另計</div></div>
+        </details>
+      <div class="btot"><span>合計（3 人同行）</span><span>53,311</span></div>
+      <div class="bfoot">以 3 人同行計算。不含購物、伴手禮、快速通關。匯率 1 SGD ≈ NT$25.5。</div>
+    </div></details>
+      <div class="printhint" id="printhint"></div>
+    </header>
+    <div class="sticky">
+      <div class="search"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="7" cy="7" r="4.8"></circle><path d="M10.6 10.6 14 14"></path></svg>
+        <input id="q" type="search" placeholder="搜尋景點、餐廳，確認有沒有排入…" autocomplete="off"><button class="clr" id="qclr" type="button" aria-label="清除">✕</button></div>
+      <div class="tabs" id="tabs"><button class="tab active"><span class="dot" style="background:#1f2a2e"></span>全部</button><button class="tab"><span class="dot" style="background:#d1495b"></span>D1 12/31 (四)</button><button class="tab"><span class="dot" style="background:#2e8b57"></span>D2 1/1 (五)</button><button class="tab"><span class="dot" style="background:#3b6fd8"></span>D3 1/2 (六)</button><button class="tab"><span class="dot" style="background:#e08a1e"></span>D4 1/3 (日)</button><button class="tab"><span class="dot" style="background:#8a5cc2"></span>D5 1/4 (一)</button><button class="tab"><span class="dot" style="background:#8c959b"></span>D6 1/5 (二)</button><button class="briefbtn" type="button" title="只看景點與餐廳摘要" aria-pressed="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 3.5h1M5.5 3.5H14M2 8h1M5.5 8H14M2 12.5h1M5.5 12.5H14"></path></svg>摘要</button><button class="briefbtn" type="button" title="看候補景點與餐廳" aria-pressed="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"></path></svg>備選</button><button class="briefbtn" type="button" title="行前準備與注意事項"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2.5" width="10" height="12" rx="1.5"></rect><path d="M6 2.5V1.5h4v1M5.5 7l1.2 1.2L9 6M5.5 11h5"></path></svg>行前</button><button class="briefbtn" type="button" title="女生穿搭注意事項"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M6 1.8 Q8 3.4 10 1.8 L13.6 4.4 L12.2 7 L11 6.4 V14.2 H5 V6.4 L3.8 7 L2.4 4.4Z"></path></svg>穿搭</button><button class="briefbtn" type="button" title="1/3 環球影城攻略"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="6.2"></circle><ellipse cx="8" cy="8" rx="2.8" ry="6.2"></ellipse><path d="M2 8h12M3 4.8h10M3 11.2h10"></path></svg>環球</button><button class="briefbtn" type="button" title="下載行前手冊 PDF（漫畫版，可離線看）"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.8 7 8 10.2 11.2 7M2.5 12v1.5h11V12"></path></svg>PDF</button><button class="briefbtn" type="button" title="下載離線版網頁（HTML，沒網路也能在手機開）"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5M9 3 7 13"></path></svg>離線 HTML</button></div>
+    </div>
+    <div class="list" id="list"><div class="day"><h2><span class="bar" style="background:#7a8a8f"></span>台灣段 12/30（三）晚上</h2>
+    <div class="theme">前往桃園機場第一航廈，搭 12/31 01:50 的 TR873（不畫在地圖上）</div>
+    <div class="stop" style="cursor:default"><div class="num" style="background:#7a8a8f">A</div>
+    <div><div class="n">自駕＋機捷</div><div class="d">開車到 A16 橫山站轉乘停車場（青峰段平面停車場），再搭機場捷運到 A12 機場第一航廈站。<br>末班車：A16 橫山站 → A12 機場第一航廈站 00:11～00:23</div></div></div>
+    <div class="stop" style="cursor:default"><div class="num" style="background:#7a8a8f">B</div>
+    <div><div class="n">從台北車站搭機捷</div><div class="d">末班車：A1 台北車站 → A12 機場第一航廈站 23:38～00:27</div></div></div>
+    <div class="stop" style="cursor:default"><div></div><div class="d">班機前 3 小時到機場最保險，不要搭末班車。時刻以官網為準：<a href="https://www.tymetro.com.tw/tymetro-new/tw/_pages/travel-guide/timetable-search.php" target="_blank" rel="noopener">桃園捷運 乘車指南 票價與時刻表查詢</a></div></div></div><div class="day"><h2><span class="bar" style="background:#d1495b"></span>D1 12/31（四）</h2>
+      <div class="theme">清晨抵達、Alani 早午餐、吉卜力展、雲霧林、花穹、超級樹叢、Shake Shack 外帶、濱海灣跨年</div><div class="daytotal">當日門票每人約 NT$2,055</div><div class="stop"><div class="num" style="background:#d1495b">1</div>
+        <div><div class="t">06:30</div>
+        <div class="n">樟宜機場 Changi Airport T1</div>
+        <div class="d">酷航 TR873 01:50 桃園起飛，06:30 抵達。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Changi%20Airport%20Terminal%201" target="_blank" rel="noopener">地圖</a><a href="https://www.changiairport.com" target="_blank" rel="noopener">官網</a></div></div></div><div class="leg"><div class="rail" style="border-color:#8c959b"></div><div class="txt"><span class="mode" style="background:#6b7a80">Grab</span>約 25 分鐘。入境後到 T1 抵達大廳的 Grab 上車處叫車，3 人加行李可叫 6 人座車型。</div></div><div class="stop"><div class="num" style="background:#1f2a2e">宿</div>
+        <div><div class="t">08:00</div>
+        <div class="n">布魯姆公寓式酒店 Bloom apart-hotel 寄放行李</div>
+        <div class="d">✅ 飯店已確認早上 8 點可以寄放行李。先寄放，稍作休息，09:40 出門。早餐直接在 10:30 的 Alani 吃。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bloom%20Apartment%20Hotel%2C%20756%20Upper%20Serangoon%20Road%2C%20Singapore%20534626" target="_blank" rel="noopener">地圖</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#d1495b"></div><div class="txt"><span class="mode" style="background:#d1495b">步行</span>約 8 分鐘（0.7 公里），從 D 出口進站</div></div><div class="stop st"><div class="num" style="background:#9900aa">M</div>
+        <div><div class="t">09:50</div>
+        <div class="n">實龍崗站 Serangoon（NE12/CC13）上車</div>
+        <div class="d">往直落亞逸。</div></div></div><div class="leg"><div class="rail" style="border-color:#9900aa"></div><div class="txt"><span class="mode" style="background:#9900aa">地鐵</span>東北線（紫） 往 HarbourFront 方向，坐 8 站到牛車水站 Chinatown，約 20 分鐘</div></div><div class="stop st"><div class="num" style="background:#005ec4">M</div>
+        <div><div class="t">10:10</div>
+        <div class="n">牛車水站 Chinatown（NE4/DT19）轉乘</div>
+        <div class="d">轉濱海市區線（藍）。</div></div></div><div class="leg"><div class="rail" style="border-color:#005ec4"></div><div class="txt"><span class="mode" style="background:#005ec4">地鐵</span>濱海市區線（藍） 往 Bukit Panjang 方向，坐 1 站到直落亞逸站 Telok Ayer，約 2 分鐘</div></div><div class="stop st"><div class="num" style="background:#005ec4">M</div>
+        <div><div class="t">10:20</div>
+        <div class="n">直落亞逸站 Telok Ayer（DT18）下車</div>
+        </div></div><div class="leg"><div class="rail walk" style="border-color:#d1495b"></div><div class="txt"><span class="mode" style="background:#d1495b">步行</span>約 7 分鐘（0.5 公里），從 E 出口出站</div></div><div class="stop"><div class="num" style="background:#d1495b">2</div>
+        <div><div class="t">10:30</div>
+        <div class="n">Alani（KADA 頂樓）早午餐</div>
+        <div class="d">今天的第一餐。5 Kadayanallur St, KADA 4 樓頂樓的希臘／地中海烘焙咖啡廳，酸種麵包、起司派、開心果肉桂捲。營業：週三至週五 10:30–15:00、週六 9:00–16:00、週日 9:00–15:30，週一、二公休。開門就進去，頂樓座位早上比較涼、人也少。旁邊就是 Maxwell 熟食中心。</div><div class="links"><a href="https://maps.app.goo.gl/gKGMwW5ZtYSNQLeX8" target="_blank" rel="noopener">地圖</a><a href="https://thepotatoheroes.com" target="_blank" rel="noopener">官網</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#d1495b"></div><div class="txt"><span class="mode" style="background:#d1495b">步行</span>約 6 分鐘（0.5 公里），從 E 出口進站</div></div><div class="stop st"><div class="num" style="background:#005ec4">M</div>
+        <div><div class="t">11:40</div>
+        <div class="n">直落亞逸站 Telok Ayer（DT18）上車</div>
+        <div class="d">往濱海灣花園。</div></div></div><div class="leg"><div class="rail" style="border-color:#005ec4"></div><div class="txt"><span class="mode" style="background:#005ec4">地鐵</span>濱海市區線（藍） 往 Bukit Panjang 方向，坐 2 站到海灣舫站 Bayfront，約 4 分鐘</div></div><div class="stop st"><div class="num" style="background:#005ec4">M</div>
+        <div><div class="t">11:45</div>
+        <div class="n">海灣舫站 Bayfront（CC34/DT16）下車</div>
+        <div class="d">出站後跟著 Gardens by the Bay 指標走。</div></div></div><div class="leg"><div class="rail walk" style="border-color:#d1495b"></div><div class="txt"><span class="mode" style="background:#d1495b">步行</span>約 6 分鐘（0.47 公里），從 B 出口出站</div></div><div class="stop"><div class="num" style="background:#d1495b">3</div>
+        <div><div class="t">12:00</div>
+        <div class="n">吉卜力工作室物語 The Story of Studio Ghibli<span class="must">必去</span><span class="cost">NT$1,329</span></div>
+        <div class="d">✅ 已買：Klook 電子票，3 人共 NT$3,987（每人 NT$1,329），入場出示 Klook App 裡的 QR Code（建議先截圖）。濱海灣花園西草坪，12 個實景電影世界，每天 10:00–19:00。只含吉卜力展，花穹、雲霧林要另外買（下面的 Klook 套票）。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=The%20Story%20of%20Studio%20Ghibli%20Gardens%20by%20the%20Bay%20West%20Lawn" target="_blank" rel="noopener">地圖</a><a href="https://www.gardensbythebay.com.sg" target="_blank" rel="noopener">官網</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#d1495b"></div><div class="txt"><span class="mode" style="background:#d1495b">步行</span>往花穹、雲霧林方向走到雲霧林入口，約 10 分鐘。</div></div><div class="stop"><div class="num" style="background:#d1495b">4</div>
+        <div><div class="t">14:00</div>
+        <div class="n">濱海灣花園 雲霧林 Cloud Forest<span class="must">必去</span><span class="cost">NT$726</span></div>
+        <div class="d">室內 35 公尺高的人造雲霧山和室內瀑布，搭電梯上頂樓再沿空中步道往下走，約 50 分鐘。每天 9:00–21:00。✅ 已買：Klook「花穹＋雲霧林（侏羅紀世界）」12/31，每人 NT$726（3 人 NT$2,178），不指定日期、不可取消，花穹和雲霧林要同一天看完，否則票會失效。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Cloud%20Forest%20Gardens%20by%20the%20Bay" target="_blank" rel="noopener">地圖</a><a href="https://www.gardensbythebay.com.sg" target="_blank" rel="noopener">官網</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#d1495b"></div><div class="txt"><span class="mode" style="background:#d1495b">步行</span>走到隔壁的花穹，約 2 分鐘。</div></div><div class="stop"><div class="num" style="background:#d1495b">5</div>
+        <div><div class="t">15:00</div>
+        <div class="n">濱海灣花園 花穹 Flower Dome</div>
+        <div class="d">全球最大的玻璃溫室之一，世界各地的花卉與千年橄欖樹，約 40 分鐘。跟雲霧林同一張套票。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Flower%20Dome%20Gardens%20by%20the%20Bay" target="_blank" rel="noopener">地圖</a><a href="https://www.gardensbythebay.com.sg" target="_blank" rel="noopener">官網</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#d1495b"></div><div class="txt"><span class="mode" style="background:#d1495b">步行</span>走到超級樹叢，約 8 分鐘。</div></div><div class="stop"><div class="num" style="background:#d1495b">6</div>
+        <div><div class="t">15:45</div>
+        <div class="n">超級樹叢 Supertree Grove（白天，免費）</div>
+        <div class="d">18 棵 25–50 公尺高的超級樹，白天免費逛。⚠️ 聖誕仙境期間（到 1/3），超級樹叢和大草坪每天 17:30–23:00 不開放沒買票的人，17:30 前要離開。想走 OCBC 空中步道就現場買票（Klook 套票不含）。這次不看晚上的燈光秀。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Supertree%20Grove%20Gardens%20by%20the%20Bay" target="_blank" rel="noopener">地圖</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#d1495b"></div><div class="txt"><span class="mode" style="background:#d1495b">步行</span>17:15 往回走到花穹前面 The Canopy 的 Shake Shack，約 5 分鐘。</div></div><div class="stop"><div class="num" style="background:#d1495b">7</div>
+        <div><div class="t">17:20</div>
+        <div class="n">Shake Shack（濱海灣花園店）外帶卡位晚餐</div>
+        <div class="d">中午吃過 Alani，Shake Shack 留到這裡外帶，帶去卡位當跨年晚餐。在花穹前面 The Canopy（18 Marina Gardens Drive #03-02/03），官網營業時間每天 8:30–21:30。跨年夜可能要排隊，可以先用 Shake Shack App 線上點餐再取。順便買水和飲料。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Shake%20Shack%20Gardens%20by%20the%20Bay" target="_blank" rel="noopener">地圖</a><a href="https://www.gardensbythebay.com.sg/en/things-to-do/dine-and-shop/shake-shack.html" target="_blank" rel="noopener">官網</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#d1495b"></div><div class="txt"><span class="mode" style="background:#d1495b">步行</span>經過龍蜓橋（Dragonfly Bridge）、濱海灣金沙購物中心（順路上廁所）走到岸邊走廊，約 20 分鐘。</div></div><div class="stop"><div class="num" style="background:#d1495b">8</div>
+        <div><div class="t">18:00</div>
+        <div class="n">濱海灣岸邊走廊 Marina Bay Waterfront Promenade 卡位跨年<span class="must">必去</span></div>
+        <div class="d">傍晚就在附近，直接過來卡位。跨年夜人潮越晚越多，想要前排位置就縮短超級樹叢的時間、早點過來。3 人輪流去金沙購物中心上廁所、買吃的。帶水、零食、行動電源、輕便雨衣、坐墊。22:30 起分段放煙火到跨年後。19:00 起可看 Crowd@MarinaBay 即時人潮。</div><div class="links"><a href="https://maps.app.goo.gl/mNZSDa5txZkVcuzZ8" target="_blank" rel="noopener">地圖</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#d1495b"></div><div class="txt"><span class="mode" style="background:#d1495b">步行</span>約 12 分鐘（0.94 公里），從 1 號出口進站</div></div><div class="stop st"><div class="num" style="background:#fa9e0d">M</div>
+        <div><div class="t">00:30</div>
+        <div class="n">濱海灣站 Marina Bay（NS27/CC33/TE20）上車</div>
+        <div class="d">散場後往南走到濱海灣站，不用轉車直達實龍崗。海灣舫站（Bayfront）雖然最近，但跨年夜通常最擠，還可能過站不停。</div></div></div><div class="leg"><div class="rail" style="border-color:#fa9e0d"></div><div class="txt"><span class="mode" style="background:#fa9e0d">地鐵</span>環線（橘） 往 Bayfront 方向（下一站 Bayfront），坐 11 站到實龍崗站 Serangoon，約 30 分鐘</div></div><div class="stop alt"><div class="num" style="background:#d1495b">備</div>
+        <div><div class="t">00:35</div>
+        <div class="n">(AI)備案：市中心站 Downtown（DT17）上車<span class="alttag">備選</span></div>
+        <div class="d">濱海灣站排太久時改走這裡（從跨年地點走約 13 分鐘，C 出口進站）。搭濱海市區線（藍）往 Bukit Panjang 方向 2 站到寶門廊站 Promenade，轉環線（橘）往 Nicoll Highway 方向坐 9 站到實龍崗。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Downtown%20MRT%20Station%20Singapore" target="_blank" rel="noopener">地圖</a></div></div></div><div class="stop st"><div class="num" style="background:#fa9e0d">M</div>
+        <div><div class="t">01:05</div>
+        <div class="n">實龍崗站 Serangoon（NE12/CC13）下車</div>
+        <div class="d">走回飯店。</div></div></div><div class="leg"><div class="rail walk" style="border-color:#d1495b"></div><div class="txt"><span class="mode" style="background:#d1495b">步行</span>約 9 分鐘（0.69 公里），從 D 出口出站</div></div><div class="stop"><div class="num" style="background:#1f2a2e">宿</div>
+        <div><div class="t">01:15</div>
+        <div class="n">回 布魯姆公寓式酒店 Bloom apart-hotel 入住</div>
+        <div class="d">行李早上已寄放，回來再辦入住。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bloom%20Apartment%20Hotel%2C%20756%20Upper%20Serangoon%20Road%2C%20Singapore%20534626" target="_blank" rel="noopener">地圖</a></div></div></div></div><div class="day"><h2><span class="bar" style="background:#2e8b57"></span>D2 1/1（五，元旦）</h2>
+      <div class="theme">睡飽再出門、如切小店、Cat Socrates、328 叻沙、Birds of Paradise gelato、娘惹糕、喜園、Alchemist 咖啡、萊佛士酒店、國家美術館、樹之隧道、老巴剎、魚尾獅與光影秀、Jigger &amp; Pony</div><div class="daytotal">當日門票每人約 NT$350</div><div class="stop"><div class="num" style="background:#1f2a2e">宿</div>
+        <div><div class="t">11:30</div>
+        <div class="n">布魯姆公寓式酒店 Bloom apart-hotel 出發</div>
+        <div class="d">跨年加紅眼班機，早上睡飽再出門。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bloom%20Apartment%20Hotel%2C%20756%20Upper%20Serangoon%20Road%2C%20Singapore%20534626" target="_blank" rel="noopener">地圖</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#2e8b57"></div><div class="txt"><span class="mode" style="background:#2e8b57">步行</span>約 8 分鐘（0.7 公里），從 D 出口進站</div></div><div class="stop st"><div class="num" style="background:#fa9e0d">M</div>
+        <div><div class="t">11:40</div>
+        <div class="n">實龍崗站 Serangoon（NE12/CC13）上車</div>
+        <div class="d">往如切。</div></div></div><div class="leg"><div class="rail" style="border-color:#fa9e0d"></div><div class="txt"><span class="mode" style="background:#fa9e0d">地鐵</span>環線（橘） 往 Paya Lebar 方向（下一站 Bartley），坐 4 站到巴耶利峇站 Paya Lebar，約 8 分鐘</div></div><div class="stop st"><div class="num" style="background:#fa9e0d">M</div>
+        <div><div class="t">11:50</div>
+        <div class="n">巴耶利峇站 Paya Lebar（EW8/CC9）下車</div>
+        <div class="d">出站後沿如切路往南走。</div></div></div><div class="leg"><div class="rail walk" style="border-color:#2e8b57"></div><div class="txt"><span class="mode" style="background:#2e8b57">步行</span>約 14 分鐘（1.19 公里），從 F 出口出站</div></div><div class="stop"><div class="num" style="background:#2e8b57">1</div>
+        <div><div class="t">12:05</div>
+        <div class="n">174BINGO</div>
+        <div class="d">推蘋果派，氣氛很好但通常人很多、要排隊，熱門品項會賣完。週三至週日 8:30 開門（週一、二公休）。元旦有沒有開請先看 IG @174bingo。</div><div class="links"><a href="https://maps.app.goo.gl/x3XQsv183BDDNBjBA" target="_blank" rel="noopener">地圖</a><a href="https://www.instagram.com/174bingo/" target="_blank" rel="noopener">IG</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#2e8b57"></div><div class="txt"><span class="mode" style="background:#2e8b57">步行</span>約 6 分鐘（0.55 公里）</div></div><div class="stop"><div class="num" style="background:#2e8b57">2</div>
+        <div><div class="t">12:45</div>
+        <div class="n">(AI)龔勝路彩色排屋 Koon Seng Road</div>
+        <div class="d">粉嫩色系的土生華人排屋，拍照必去。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Koon%20Seng%20Road%20Shophouses" target="_blank" rel="noopener">地圖</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#2e8b57"></div><div class="txt"><span class="mode" style="background:#2e8b57">步行</span>約 4 分鐘（0.28 公里）</div></div><div class="stop"><div class="num" style="background:#2e8b57">3</div>
+        <div><div class="t">13:00</div>
+        <div class="n">MIURA 抹茶</div>
+        <div class="d">藏在服飾店 In Good Company（316 Joo Chiat Rd）裡的日式茶攤。抹茶、烏龍茶冷泡、和菓子。週二至週日 11:00–19:00，以外帶為主，有小露台座位。</div><div class="links"><a href="https://maps.app.goo.gl/geBB72RAnxTmVeAd8" target="_blank" rel="noopener">地圖</a><a href="https://www.instagram.com/miura.sg/" target="_blank" rel="noopener">IG</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#2e8b57"></div><div class="txt"><span class="mode" style="background:#2e8b57">步行</span>約 1 分鐘（0.09 公里）</div></div><div class="stop"><div class="num" style="background:#2e8b57">4</div>
+        <div><div class="t">13:30</div>
+        <div class="n">Heartware Store and Gallery</div>
+        <div class="d">可愛搞怪的文藝店＋小藝廊，可買記事本、貼紙，也可拍照，免費入場。在 350B Joo Chiat Rd 樓上。平日 10:30–18:00、週末 12:00–20:00，元旦可能照週末時間。</div><div class="links"><a href="https://maps.app.goo.gl/geWxUr45DUfHgTWQ7" target="_blank" rel="noopener">地圖</a><a href="https://www.instagram.com/heartware.store/" target="_blank" rel="noopener">IG</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#2e8b57"></div><div class="txt"><span class="mode" style="background:#2e8b57">步行</span>沿 Joo Chiat Road 往南走到 448 號，約 5 分鐘。</div></div><div class="stop"><div class="num" style="background:#2e8b57">5</div>
+        <div><div class="t">13:45</div>
+        <div class="n">Cat Socrates 貓店長雜貨店（Ed 推薦）</div>
+        <div class="d">448 Joo Chiat Road，本地設計小物、文具、書和貓咪周邊的雜貨店，有貓店長 Zoo-zoo 坐鎮（不在門口的話，可能在窗邊吊床睡覺）。約 11:00–20:00（Google 地圖顯示 10:00 開門）。逛 10–15 分鐘。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Cat%20Socrates%20448%20Joo%20Chiat%20Road%20Singapore" target="_blank" rel="noopener">地圖</a><a href="https://cat-socrates.myshopify.com" target="_blank" rel="noopener">官網</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#2e8b57"></div><div class="txt"><span class="mode" style="background:#2e8b57">步行</span>走到 East Coast Road 的 328 加東叻沙，約 4 分鐘。</div></div><div class="stop"><div class="num" style="background:#2e8b57">6</div>
+        <div><div class="t">14:00</div>
+        <div class="n">(AI)328 加東叻沙 328 Katong Laksa 午餐</div>
+        <div class="d">加東叻沙名店，椰奶湯頭濃郁，麵剪短了用湯匙吃。附近也有很多娘惹糕點和伴手禮店。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=328%20Katong%20Laksa%20East%20Coast%20Road" target="_blank" rel="noopener">地圖</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#2e8b57"></div><div class="txt"><span class="mode" style="background:#2e8b57">步行</span>沿 East Coast Road 走到隔壁的 Birds of Paradise，約 2 分鐘。</div></div><div class="stop"><div class="num" style="background:#2e8b57">7</div>
+        <div><div class="t">14:35</div>
+        <div class="n">Birds of Paradise 花草 gelato（加東店）（Ed 推薦）</div>
+        <div class="d">63 East Coast Road #01-05，米其林推薦的植物系 gelato，用花、香草、香料入味。人氣口味：白菊花（White Chrysanthemum）、荔枝覆盆子；可以加 S$1 換百里香脆筒。每天約 12:00–22:00。店很小，多半站著吃。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Birds%20of%20Paradise%20Gelato%20Boutique%2063%20East%20Coast%20Road" target="_blank" rel="noopener">地圖</a><a href="https://birdsofparadise.sg" target="_blank" rel="noopener">官網</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#2e8b57"></div><div class="txt"><span class="mode" style="background:#2e8b57">步行</span>沿 East Coast Road 走到金珠，約 3 分鐘。</div></div><div class="stop"><div class="num" style="background:#2e8b57">8</div>
+        <div><div class="t">14:50</div>
+        <div class="n">金珠娘惹粽 Kim Choo Kueh Chang（買娘惹糕）</div>
+        <div class="d">109/111 East Coast Road，1945 年創立的娘惹老店，店內現做娘惹糕、娘惹粽，只能外帶。推九層糕、Kueh Dadah（斑蘭薄餅包椰糖椰絲）、番薯糕，一盒約 S$2。每天約 9:00–21:00。樓上的 Rumah Kim Choo 有免費的娘惹文化小展間，可以順便看看。娘惹糕不耐放，當天吃完。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Kim%20Choo%20Kueh%20Chang%20111%20East%20Coast%20Road" target="_blank" rel="noopener">地圖</a></div></div></div><div class="leg"><div class="rail" style="border-color:#8c959b"></div><div class="txt"><span class="mode" style="background:#6b7a80">Grab</span>叫 Grab 到喜園（Beach Road）約 20 分鐘（3 人分攤）。</div></div><div class="stop"><div class="num" style="background:#2e8b57">9</div>
+        <div><div class="t">15:25</div>
+        <div class="n">喜園 YY Kafei Dian 下午茶</div>
+        <div class="d">37 Beach Road #01-01，Purvis Street 口的老派海南咖啡店。剛吃過叻沙和 gelato，這裡點咖椰牛油包配 kopi 當點心就好（約 20 分鐘；時間不夠可以跳過）；朋友推薦的海南雞飯想吃可以 3 人分一份。平日 7:30–19:00、週末 8:00–19:00，⚠️ 元旦是國定假日，有沒有開請先確認。可能只收現金。</div><div class="links"><a href="https://maps.app.goo.gl/uh9gAyeA31vovuj48" target="_blank" rel="noopener">地圖</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#2e8b57"></div><div class="txt"><span class="mode" style="background:#2e8b57">步行</span>散步到萊佛士酒店，約 3 分鐘。</div></div><div class="stop"><div class="num" style="background:#2e8b57">10</div>
+        <div><div class="t">15:50</div>
+        <div class="n">新加坡萊佛士酒店 Raffles Singapore</div>
+        <div class="d">1887 年開幕的百年殖民風格飯店，英國女王、卓別林都住過。白色外觀和門口車道很好拍。飯店大廳只開放住客，一般遊客可以逛萊佛士拱廊（Raffles Arcade）的商店；想喝新加坡司令（Singapore Sling）可以去它的發源地 Long Bar。</div><div class="links"><a href="https://maps.app.goo.gl/xFPLy9sAGegzETKc9" target="_blank" rel="noopener">地圖</a><a href="https://www.raffles.com/singapore/" target="_blank" rel="noopener">官網</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#2e8b57"></div><div class="txt"><span class="mode" style="background:#2e8b57">步行</span>經過聖安德烈座堂走到 Funan 商場，約 8 分鐘。</div></div><div class="stop"><div class="num" style="background:#2e8b57">11</div>
+        <div><div class="t">16:05</div>
+        <div class="n">Alchemist（Funan 店）咖啡外帶（Ed 推薦）</div>
+        <div class="d">Funan #01-01（107 North Bridge Road），2026 亞太百大咖啡店上榜品牌，自家烘焙單品豆。每天 10:00–19:00。外帶一杯邊走去美術館；旗艦店在大成的康元餅乾舊工廠，不順路，放備選。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Alchemist%20Funan%20107%20North%20Bridge%20Road" target="_blank" rel="noopener">地圖</a><a href="https://www.instagram.com/alchemist.sg/" target="_blank" rel="noopener">IG</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#2e8b57"></div><div class="txt"><span class="mode" style="background:#2e8b57">步行</span>走到國家美術館，約 5 分鐘。</div></div><div class="stop"><div class="num" style="background:#2e8b57">12</div>
+        <div><div class="t">16:15</div>
+        <div class="n">新加坡國家美術館 National Gallery Singapore<span class="cost">NT$350</span></div>
+        <div class="d">✅ 已買：Klook「普通門票（常設展廳）」每人 NT$350（3 人 NT$1,050），元旦不用排隊（Klook 票 90 天內有效、不能取消）。10:00–19:00，這次逛約 55 分鐘，元旦照常開放（出發前可再確認）。網友推薦：一定要上頂樓天台（5 樓 Ng Teng Fong Roof Garden，免費），可以拍到最美的金沙和濱海灣，而且人不多；時間不多就先上頂樓。館內的娘惹餐廳 National Kitchen by Violet Oon 也很好吃。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=National%20Gallery%20Singapore" target="_blank" rel="noopener">地圖</a><a href="https://www.nationalgallery.sg" target="_blank" rel="noopener">官網</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#2e8b57"></div><div class="txt"><span class="mode" style="background:#2e8b57">步行</span>經過國會大廈旁走到舊禧街警察局，約 8 分鐘。</div></div><div class="stop"><div class="num" style="background:#2e8b57">13</div>
+        <div><div class="t">17:15</div>
+        <div class="n">舊禧街警察局 Old Hill Street Police Station</div>
+        <div class="d">140 Hill Street，1934 年的殖民時期警察局，外牆九百多扇彩色窗戶，現在是政府辦公大樓，在外面拍照就好，約 10 分鐘。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Old%20Hill%20Street%20Police%20Station%20Singapore" target="_blank" rel="noopener">地圖</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#2e8b57"></div><div class="txt"><span class="mode" style="background:#2e8b57">步行</span>從 Hill Street 上坡進福康寧公園，往西北穿過公園，走到樹之隧道的螺旋樓梯，約 15 分鐘（約 1 公里）。</div></div><div class="stop"><div class="num" style="background:#2e8b57">14</div>
+        <div><div class="t">17:40</div>
+        <div class="n">福康寧公園 樹之隧道 Fort Canning Tree Tunnel</div>
+        <div class="d">連接 Penang Road 和福康寧公園的地下通道，從螺旋樓梯底部往上拍，像被樹木包圍的圓形隧道。免費、全天開放。週末假日要排隊拍照，元旦可能要排一下。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Fort%20Canning%20Tree%20Tunnel" target="_blank" rel="noopener">地圖</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#2e8b57"></div><div class="txt"><span class="mode" style="background:#2e8b57">步行</span>下樓梯穿過地下通道到 Penang Road，走到多美歌站，約 5 分鐘。</div></div><div class="stop st"><div class="num" style="background:#d42e12">M</div>
+        <div><div class="t">18:05</div>
+        <div class="n">多美歌站 Dhoby Ghaut（NS24/NE6/CC1）上車</div>
+        <div class="d">往萊佛士坊，不用轉車。</div></div></div><div class="leg"><div class="rail" style="border-color:#d42e12"></div><div class="txt"><span class="mode" style="background:#d42e12">地鐵</span>南北線（紅） 往 Marina South Pier 方向，坐 2 站到萊佛士坊站 Raffles Place，約 5 分鐘</div></div><div class="stop st"><div class="num" style="background:#d42e12">M</div>
+        <div><div class="t">18:15</div>
+        <div class="n">萊佛士坊站 Raffles Place（NS26/EW14）下車</div>
+        </div></div><div class="leg"><div class="rail walk" style="border-color:#2e8b57"></div><div class="txt"><span class="mode" style="background:#2e8b57">步行</span>走到老巴剎，約 5 分鐘。</div></div><div class="stop"><div class="num" style="background:#2e8b57">15</div>
+        <div><div class="t">18:25</div>
+        <div class="n">(AI)老巴剎 Lau Pa Sat 沙爹街晚餐</div>
+        <div class="d">市中心的維多利亞式老熟食中心。旁邊的 Boon Tat Street 傍晚封街變成沙爹街，一整排烤沙爹攤，配啤酒。沙爹攤約晚上 7 點開始，先在熟食中心裡吃別的，7 點再補沙爹。不想吃這裡也可以換別家，晚上有 Jigger &amp; Pony，正餐要吃飽。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Lau%20Pa%20Sat%20Satay%20Street" target="_blank" rel="noopener">地圖</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#2e8b57"></div><div class="txt"><span class="mode" style="background:#2e8b57">步行</span>經萊佛士坊、浮爾頓一帶走到魚尾獅公園，約 15 分鐘。</div></div><div class="stop"><div class="num" style="background:#2e8b57">16</div>
+        <div><div class="t">19:45</div>
+        <div class="n">魚尾獅公園 Merlion Park＋金沙光影水舞秀 Spectra</div>
+        <div class="d">新加坡地標，對岸就是濱海灣金沙，晚上金沙、濱海灣和魚尾獅都打燈。從這裡可以隔著海灣看金沙 Event Plaza 的 Spectra 光影水舞秀（免費，每場約 15 分鐘；週五 20:00、21:00、22:00 三場），20:00 和 21:00 都看得到。看完 21:00 那場就往丹戎巴葛走。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Merlion%20Park%20Singapore" target="_blank" rel="noopener">地圖</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#2e8b57"></div><div class="txt"><span class="mode" style="background:#2e8b57">步行</span>走到萊佛士坊站，約 10 分鐘。</div></div><div class="stop st"><div class="num" style="background:#009645">M</div>
+        <div><div class="t">21:25</div>
+        <div class="n">萊佛士坊站 Raffles Place（NS26/EW14）上車</div>
+        <div class="d">往丹戎巴葛。</div></div></div><div class="leg"><div class="rail" style="border-color:#009645"></div><div class="txt"><span class="mode" style="background:#009645">地鐵</span>東西線（綠） 往 Tuas Link 方向，坐 1 站到丹戎巴葛站 Tanjong Pagar，約 2 分鐘</div></div><div class="stop st"><div class="num" style="background:#009645">M</div>
+        <div><div class="t">21:35</div>
+        <div class="n">丹戎巴葛站 Tanjong Pagar（EW15）下車</div>
+        </div></div><div class="leg"><div class="rail walk" style="border-color:#2e8b57"></div><div class="txt"><span class="mode" style="background:#2e8b57">步行</span>走到 Amara 酒店一樓，約 5 分鐘。</div></div><div class="stop"><div class="num" style="background:#2e8b57">17</div>
+        <div><div class="t">22:00</div>
+        <div class="n">Jigger &amp; Pony 酒吧（蒂娜指定）<span class="must">必去</span></div>
+        <div class="d">✅ 已訂位：1/1（五）22:00，3 人（確認信在訂位人信箱）。在 Amara 酒店一樓（165 Tanjong Pagar Road），以改良經典調酒聞名，多次入選亞洲 50 大酒吧。座位保留 2 小時（約到 24:00）；遲到要先打電話給店家，超過 15 分鐘座位可能讓給候位客人。限 18 歲以上入場。取消要在 24 小時前，否則或未到會收 S$50 訂位費（訂位時已預授權信用卡）。週五營業 18:00–02:00。</div><div class="links"><a href="https://maps.app.goo.gl/ejy8MS3FmdG2T5XX9" target="_blank" rel="noopener">地圖</a><a href="https://www.jiggerandpony.com" target="_blank" rel="noopener">官網</a></div></div></div><div class="leg"><div class="rail" style="border-color:#8c959b"></div><div class="txt"><span class="mode" style="background:#6b7a80">Grab</span>地鐵末班車約 23:30，喝完直接叫 Grab 回飯店，約 20 分鐘（3 人分攤）。</div></div><div class="stop"><div class="num" style="background:#1f2a2e">宿</div>
+        <div><div class="t">00:30</div>
+        <div class="n">回 布魯姆公寓式酒店 Bloom apart-hotel</div>
+        <div class="d">比較晚回來，隔天 1/2 早上 10:00 有斜坡滑車。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bloom%20Apartment%20Hotel%2C%20756%20Upper%20Serangoon%20Road%2C%20Singapore%20534626" target="_blank" rel="noopener">地圖</a></div></div></div><div class="stop alt"><div class="num" style="background:#2e8b57">備</div>
+        <div>
+        <div class="n">備選：Open Door Store<span class="alttag">備選</span></div>
+        <div class="d">本地設計師品牌選物店，在大成站 Tai Seng（CC11）A 出口步行約 6 分鐘的 Kapo Factory Building。就在實龍崗往巴耶利峇的環線上（離飯店 2 站），但大約 11:00 才開門，跟早上的行程對不上。哪天有空檔再順路去。</div><div class="links"><a href="https://maps.app.goo.gl/bEVmKcSa1Q7wwkZA8" target="_blank" rel="noopener">地圖</a><a href="https://www.instagram.com/open.door.store/" target="_blank" rel="noopener">IG</a></div></div></div></div><div class="day"><h2><span class="bar" style="background:#3b6fd8"></span>D3 1/2（六）</h2>
+      <div class="theme">Chin Mee Chin 早餐、斜坡滑車、哈利波特、New Bahru、Ya Kun、烏節路、Alchemist 咖啡、The Coconut Club 椰漿飯、Birds of Paradise、Nutmeg &amp; Clove</div><div class="daytotal">當日門票每人約 NT$2,680</div><div class="stop alt"><div class="num" style="background:#3b6fd8">蒂</div>
+        <div><div class="t">08:00</div>
+        <div class="n">只有蒂娜：Jal Yoga Kovan 瑜珈（Hatha 1 08:00–09:00）<span class="alttag">只有蒂娜</span></div>
+        <div class="d">⚠️ 前一晚 Jigger &amp; Pony 到 24:00，約 00:30 才回飯店，太累就取消這堂，只上 1/4 那堂。其他人照原行程。在飯店附近（Kovan 商圈，步行約 3 分鐘；1F Yio Chu Kang Rd），週一至週五 07:30–21:00、週六日 08:00–17:00，WhatsApp 89778049。第一堂免費體驗要先填官網表單（每間分店名額 20 個），課表出發前再到官網訂課系統確認。週六早上參考課表：08:00 Hatha 1、09:00 Power Yoga、09:15 Yin &amp; Yang、10:15 Yin Yoga，選 08:00 Hatha 1 才趕得上。下課後走到 Kovan 站（NE13），搭東北線往 HarbourFront 不用轉車到港灣站（約 25 分鐘），走進怡豐城 3 樓搭聖淘沙捷運到海灘站，約 09:50 到，跟大家在斜坡滑車會合（10:00）。</div><div class="links"><a href="https://share.google/SbnaseXq5QIfwzRo5" target="_blank" rel="noopener">地圖</a><a href="https://www.jalyoga.com.sg/" target="_blank" rel="noopener">官網</a></div></div></div><div class="stop"><div class="num" style="background:#1f2a2e">宿</div>
+        <div><div class="t">08:15</div>
+        <div class="n">布魯姆公寓式酒店 Bloom apart-hotel 出發</div>
+        <div class="d">先去實龍崗站樓上的 NEX 吃早餐。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bloom%20Apartment%20Hotel%2C%20756%20Upper%20Serangoon%20Road%2C%20Singapore%20534626" target="_blank" rel="noopener">地圖</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#3b6fd8"></div><div class="txt"><span class="mode" style="background:#3b6fd8">步行</span>約 8 分鐘（0.7 公里），從 D 出口進站</div></div><div class="stop"><div class="num" style="background:#3b6fd8">1</div>
+        <div><div class="t">08:20</div>
+        <div class="n">真美珍 Chin Mee Chin Confectionery（NEX 店）早餐</div>
+        <div class="d">23 Serangoon Central, NEX #B2-60/61，1925 年創立的加東百年老字號，2026 年 8 月開的第一間分店，每天 8:00–21:30。點炭烤咖椰吐司配半熟蛋、襪子濾布沖的 kopi，另外推奶油角（cream horn）、sugee 蛋糕、午餐肉麵包；分店還有咖椰法式吐司。內用約 30 分鐘。蒂娜在上瑜珈，可以幫她外帶一份帶去港灣站。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Chin%20Mee%20Chin%20Confectionery%20NEX%2023%20Serangoon%20Central" target="_blank" rel="noopener">地圖</a><a href="https://chinmeechin.sg" target="_blank" rel="noopener">官網</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#3b6fd8"></div><div class="txt"><span class="mode" style="background:#3b6fd8">步行</span>NEX 地下樓層直接連通實龍崗站，約 3 分鐘。</div></div><div class="stop alt"><div class="num" style="background:#3b6fd8">備</div>
+        <div><div class="t">09:00</div>
+        <div class="n">早餐備案：Three Nuts Baker（Space@Kovan）<span class="alttag">備選</span></div>
+        <div class="d">9 Yio Chu Kang Rd #01-14 Space@Kovan，在飯店和蒂娜上瑜珈那一帶，墨爾本風格烘焙咖啡店。招牌是黏呼呼的肉桂捲（約 S$5），還有 bomboloni、大份三明治、香蕉巧克力磅蛋糕；咖啡約 S$7 起。以外帶為主，座位很少。⚠️ 09:00 才開門，要吃這間得把出發延到約 09:20，或請蒂娜下課後買好帶去港灣站。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Three%20Nuts%20Baker%209%20Yio%20Chu%20Kang%20Road%20Singapore" target="_blank" rel="noopener">地圖</a><a href="https://www.instagram.com/threenutsbaker/" target="_blank" rel="noopener">IG</a></div></div></div><div class="stop alt"><div class="num" style="background:#3b6fd8">備</div>
+        <div><div class="t">10:00</div>
+        <div class="n">備案：Flour.Artisanal（Space@Kovan）<span class="alttag">備選</span></div>
+        <div class="d">9 Yio Chu Kang Rd #01-01 Space@Kovan，和 Three Nuts Baker 同一棟。主廚曾在 Yamazaki 和 Konditori 做了二十幾年，小批量手作。必點鹽可頌 shio pan（S$3.20 起）、開心果可頌、香蕉巧克力肉桂捲，還有大熱狗捲、蒜香法國麵包。⚠️ 週二至週日 10:00–15:00（週一 1/4 公休），常常下午就賣完。1/2 早上 10:00 才開門，大家已經在聖淘沙，當早餐來不及；行程有空檔、在飯店附近時再來買。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Flour%20Artisanal%209%20Yio%20Chu%20Kang%20Road%20Singapore" target="_blank" rel="noopener">地圖</a><a href="https://linktr.ee/flour.artisanal" target="_blank" rel="noopener">官網</a></div></div></div><div class="stop st"><div class="num" style="background:#9900aa">M</div>
+        <div><div class="t">09:00</div>
+        <div class="n">實龍崗站 Serangoon（NE12/CC13）上車</div>
+        <div class="d">往聖淘沙。</div></div></div><div class="leg"><div class="rail" style="border-color:#9900aa"></div><div class="txt"><span class="mode" style="background:#9900aa">地鐵</span>東北線（紫） 往 HarbourFront 方向，坐 10 站到港灣站 HarbourFront，約 25 分鐘</div></div><div class="stop st"><div class="num" style="background:#9900aa">M</div>
+        <div><div class="t">09:25</div>
+        <div class="n">港灣站 HarbourFront（NE1/CC29）下車</div>
+        <div class="d">走進怡豐城上 3 樓，入島車資 S$4。</div></div></div><div class="leg"><div class="rail walk" style="border-color:#3b6fd8"></div><div class="txt"><span class="mode" style="background:#3b6fd8">步行</span>約 9 分鐘（0.71 公里），從 A 出口出站</div></div><div class="stop alt"><div class="num" style="background:#3b6fd8">備</div>
+        <div>
+        <div class="n">順路外帶：Tiong Hoe Specialty Coffee（VivoCity 店）（Ed 推薦）<span class="alttag">備選</span></div>
+        <div class="d">1963 年起家的本地咖啡老牌，全島 11 間分店。VivoCity 這間在 NTUC FairPrice Xtra 超市裡，去聖淘沙前經過可以外帶一杯（營業時間出發前再確認）。1/3 去環球影城時也會經過。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Tiong%20Hoe%20Specialty%20Coffee%20VivoCity" target="_blank" rel="noopener">地圖</a></div></div></div><div class="stop st"><div class="num" style="background:#0aa2c0">S</div>
+        <div><div class="t">09:35</div>
+        <div class="n">怡豐城站 VivoCity（聖淘沙捷運）上車</div>
+        </div></div><div class="leg"><div class="rail" style="border-color:#0aa2c0"></div><div class="txt"><span class="mode" style="background:#0aa2c0">捷運</span>聖淘沙捷運 往 Beach 方向，坐 3 站到海灘站 Beach，約 8 分鐘</div></div><div class="stop st"><div class="num" style="background:#0aa2c0">S</div>
+        <div><div class="t">09:45</div>
+        <div class="n">海灘站 Beach（聖淘沙捷運）下車</div>
+        </div></div><div class="leg"><div class="rail walk" style="border-color:#3b6fd8"></div><div class="txt"><span class="mode" style="background:#3b6fd8">步行</span>約 11 分鐘（0.81 公里）</div></div><div class="stop"><div class="num" style="background:#3b6fd8">2</div>
+        <div><div class="t">10:00</div>
+        <div class="n">天際線斜坡滑車 Skyline Luge<span class="cost">NT$772</span></div>
+        <div class="d">✅ 已買：Klook「非高峰時段－斜坡滑車＆空中吊椅（2 次）＋斜坡滑車品牌商品」1/2 10:00 場，每人 NT$772（3 人 NT$2,316）。週六 10:00 開門，一開門就去人最少。🛷 我們的 2 趟這樣滑：第 1 趟 Jungle Trail（粉紅色，最古老的賽道，有髮夾彎和長直道，新手友善，先熟悉怎麼煞車）；第 2 趟 Dragon Trail（綠色，最長的賽道，坡更陡、彎更急，比較有挑戰）。賽道在山上起點分岔，照指示牌顏色走。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Skyline%20Luge%20Sentosa" target="_blank" rel="noopener">地圖</a><a href="https://www.skylineluge.com" target="_blank" rel="noopener">官網</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#3b6fd8"></div><div class="txt"><span class="mode" style="background:#3b6fd8">步行</span>約 2 分鐘（0.13 公里）</div></div><div class="stop st"><div class="num" style="background:#0aa2c0">S</div>
+        <div><div class="t">12:40</div>
+        <div class="n">英比奧站 Imbiah（聖淘沙捷運）上車</div>
+        </div></div><div class="leg"><div class="rail" style="border-color:#0aa2c0"></div><div class="txt"><span class="mode" style="background:#0aa2c0">捷運</span>聖淘沙捷運 往 VivoCity 方向，坐 1 站到名勝世界站 Resorts World，約 3 分鐘</div></div><div class="stop st"><div class="num" style="background:#0aa2c0">S</div>
+        <div><div class="t">12:45</div>
+        <div class="n">名勝世界站 Resorts World（聖淘沙捷運）下車</div>
+        </div></div><div class="leg"><div class="rail walk" style="border-color:#3b6fd8"></div><div class="txt"><span class="mode" style="background:#3b6fd8">步行</span>約 1 分鐘（0.12 公里）</div></div><div class="stop"><div class="num" style="background:#3b6fd8">3</div>
+        <div><div class="t">13:00</div>
+        <div class="n">哈利波特：魔法幻境 Harry Potter: Visions of Magic<span class="must">必去</span><span class="cost">NT$1,908</span></div>
+        <div class="d">✅ 已買：Klook「【超級尖峰時段】門票＋SGD 10 餐飲／商品券」1/2，每人 NT$1,908（3 人 NT$5,724）。WEAVE B1，約 60–90 分鐘。🍺 每人一張 SGD 10 餐飲／商品券，二選一：① 兌換 1 杯奶油啤酒（換完為止，想喝就早點換）；② 在「哈利波特：魔法幻境」裡買商品或餐飲折 S$10。只能在哈利波特展內用，不能拿到環球影城或名勝世界其他店；結帳時出示 Klook 憑證。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Harry%20Potter%20Visions%20of%20Magic%20WEAVE%20Resorts%20World%20Sentosa" target="_blank" rel="noopener">地圖</a><a href="https://www.rwsentosa.com/en/events/harry-potter-visions-of-magic" target="_blank" rel="noopener">官網</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#3b6fd8"></div><div class="txt"><span class="mode" style="background:#3b6fd8">步行</span>約 2 分鐘（0.12 公里）</div></div><div class="stop st"><div class="num" style="background:#0aa2c0">S</div>
+        <div><div class="t">15:00</div>
+        <div class="n">名勝世界站 Resorts World（聖淘沙捷運）上車</div>
+        </div></div><div class="leg"><div class="rail" style="border-color:#0aa2c0"></div><div class="txt"><span class="mode" style="background:#0aa2c0">捷運</span>聖淘沙捷運 往 VivoCity 方向，坐 1 站到怡豐城站 VivoCity，約 3 分鐘</div></div><div class="stop st"><div class="num" style="background:#0aa2c0">S</div>
+        <div><div class="t">15:05</div>
+        <div class="n">怡豐城站 VivoCity（聖淘沙捷運）下車</div>
+        </div></div><div class="leg"><div class="rail walk" style="border-color:#3b6fd8"></div><div class="txt"><span class="mode" style="background:#3b6fd8">步行</span>約 9 分鐘（0.71 公里），從 A 出口進站</div></div><div class="stop st"><div class="num" style="background:#9900aa">M</div>
+        <div><div class="t">15:15</div>
+        <div class="n">港灣站 HarbourFront（NE1/CC29）上車</div>
+        </div></div><div class="leg"><div class="rail" style="border-color:#9900aa"></div><div class="txt"><span class="mode" style="background:#9900aa">地鐵</span>東北線（紫） 往 Punggol 方向，坐 1 站到歐南園站 Outram Park，約 3 分鐘</div></div><div class="stop st"><div class="num" style="background:#9d5b25">M</div>
+        <div><div class="t">15:20</div>
+        <div class="n">歐南園站 Outram Park（EW16/NE3/TE17）轉乘</div>
+        <div class="d">轉湯申–東海岸線（棕）。</div></div></div><div class="leg"><div class="rail" style="border-color:#9d5b25"></div><div class="txt"><span class="mode" style="background:#9d5b25">地鐵</span>湯申–東海岸線（棕） 往 Woodlands North 方向，坐 2 站到大世界站 Great World，約 5 分鐘</div></div><div class="stop st"><div class="num" style="background:#9d5b25">M</div>
+        <div><div class="t">15:30</div>
+        <div class="n">大世界站 Great World（TE15）下車</div>
+        </div></div><div class="leg"><div class="rail walk" style="border-color:#3b6fd8"></div><div class="txt"><span class="mode" style="background:#3b6fd8">步行</span>約 14 分鐘（1.02 公里），從 1 號出口出站</div></div><div class="stop"><div class="num" style="background:#3b6fd8">4</div>
+        <div><div class="t">16:00</div>
+        <div class="n">New Bahru</div>
+        <div class="d">舊南僑中學改建的文創聚落，在地品牌小店、咖啡、餐廳，10:00–22:00。逛到傍晚再去烏節路。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=New%20Bahru%2046%20Kim%20Yam%20Road%20Singapore" target="_blank" rel="noopener">地圖</a><a href="https://www.newbahru.com" target="_blank" rel="noopener">官網</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#3b6fd8"></div><div class="txt"><span class="mode" style="background:#3b6fd8">步行</span>約 13 分鐘（1.02 公里），從 1 號出口進站</div></div><div class="stop st"><div class="num" style="background:#9d5b25">M</div>
+        <div><div class="t">17:30</div>
+        <div class="n">大世界站 Great World（TE15）上車</div>
+        </div></div><div class="leg"><div class="rail" style="border-color:#9d5b25"></div><div class="txt"><span class="mode" style="background:#9d5b25">地鐵</span>湯申–東海岸線（棕） 往 Woodlands North 方向，坐 1 站到烏節站 Orchard，約 3 分鐘</div></div><div class="stop st"><div class="num" style="background:#9d5b25">M</div>
+        <div><div class="t">17:40</div>
+        <div class="n">烏節站 Orchard（NS22/TE14）下車</div>
+        </div></div><div class="leg"><div class="rail walk" style="border-color:#3b6fd8"></div><div class="txt"><span class="mode" style="background:#3b6fd8">步行</span>烏節站直接連通 ION Orchard 地下樓層，約 3 分鐘。</div></div><div class="stop"><div class="num" style="background:#3b6fd8">5</div>
+        <div><div class="t">17:45</div>
+        <div class="n">亞坤咖椰吐司 Ya Kun Kaya Toast（ION Orchard）下午茶</div>
+        <div class="d">ION Orchard #B4-49，每天 07:30–22:00。逛 New Bahru 後來份咖椰吐司配咖啡，再去高島屋。(AI)可以在這裡買罐裝咖椰醬當伴手禮：咖椰醬算膏狀物，超過 100ml 不能帶上飛機，要放托運行李（1/5 早上就要托運）。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Ya%20Kun%20Kaya%20Toast%20ION%20Orchard" target="_blank" rel="noopener">地圖</a><a href="https://ionorchard.com/en/dine/ya-kun-kaya-toast.html" target="_blank" rel="noopener">官網</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#3b6fd8"></div><div class="txt"><span class="mode" style="background:#3b6fd8">步行</span>約 6 分鐘（0.33 公里），從 3 號出口出站</div></div><div class="stop"><div class="num" style="background:#3b6fd8">6</div>
+        <div><div class="t">18:20</div>
+        <div class="n">The Editor's Market（高島屋 B1）</div>
+        <div class="d">小紅書推薦的本地女裝品牌旗艦店，在高島屋購物中心 B1，店裡還有咖啡廳 Found。高島屋 10:00–21:30。</div><div class="links"><a href="https://maps.app.goo.gl/WrikmUPaLM2Wq6JZ8" target="_blank" rel="noopener">地圖</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#3b6fd8"></div><div class="txt"><span class="mode" style="background:#3b6fd8">步行</span>沿烏節路往東走到 The Heeren，約 5 分鐘。</div></div><div class="stop"><div class="num" style="background:#3b6fd8">7</div>
+        <div><div class="t">18:50</div>
+        <div class="n">Alchemist（The Heeren 店）咖啡（Ed 推薦）</div>
+        <div class="d">The Heeren #01（260 Orchard Road），2026 亞太百大咖啡店上榜品牌，自家烘焙單品豆。每天 9:00–21:00。外帶一杯，再叫 Grab 去吃晚餐。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Alchemist%20The%20Heeren%20260%20Orchard%20Road" target="_blank" rel="noopener">地圖</a><a href="https://www.instagram.com/alchemist.sg/" target="_blank" rel="noopener">IG</a></div></div></div><div class="leg"><div class="rail" style="border-color:#8c959b"></div><div class="txt"><span class="mode" style="background:#6b7a80">Grab</span>叫 Grab 到 Beach Road 的 The Coconut Club，約 15 分鐘（3 人分攤）。</div></div><div class="stop alt"><div class="num" style="background:#3b6fd8">備</div>
+        <div>
+        <div class="n">備案：The Community Coffee（Far East Plaza）（Ed 推薦）<span class="alttag">備選</span></div>
+        <div class="d">14 Scotts Road #02-94 Far East Plaza，2026 亞太百大上榜的社區型自烘咖啡，2017 年開的第一間店。約 9:30–18:30（資料較舊，出發前再確認），要在 18:30 前到。在 Alchemist 對面的 Scotts Road 上，走路約 8 分鐘。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=The%20Community%20Coffee%20Far%20East%20Plaza%2014%20Scotts%20Road" target="_blank" rel="noopener">地圖</a></div></div></div><div class="stop"><div class="num" style="background:#3b6fd8">8</div>
+        <div><div class="t">19:10</div>
+        <div class="n">The Coconut Club 晚餐：椰漿飯（Ed 推薦）</div>
+        <div class="d">269 Beach Road，米其林必比登推薦的椰漿飯名店，冷壓椰奶煮的椰漿飯配香料炸雞（Ayam Goreng Berempah）、參巴辣醬，招牌是 Nasi Lemak 套餐；也可以加點 otak-otak（烤魚漿）、椰子奶昔。週六 11:00–22:30，週一公休。週六晚上可能排隊，可以先在官網或米其林頁面訂位。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=The%20Coconut%20Club%20269%20Beach%20Road%20Singapore" target="_blank" rel="noopener">地圖</a><a href="https://thecoconutclub.sg" target="_blank" rel="noopener">官網</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#3b6fd8"></div><div class="txt"><span class="mode" style="background:#3b6fd8">步行</span>隔幾間就是 Birds of Paradise，約 1 分鐘。</div></div><div class="stop"><div class="num" style="background:#3b6fd8">9</div>
+        <div><div class="t">20:15</div>
+        <div class="n">Birds of Paradise 花草 gelato（Beach Road 店）（Ed 推薦）</div>
+        <div class="d">263 Beach Road，就在 The Coconut Club 隔幾間，週二至週日 12:00–22:00。1/1 已經去過加東店的話，可以換別的口味；吃不下就跳過。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Birds%20of%20Paradise%20Gelato%20Boutique%20263%20Beach%20Road" target="_blank" rel="noopener">地圖</a><a href="https://birdsofparadise.sg" target="_blank" rel="noopener">官網</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#3b6fd8"></div><div class="txt"><span class="mode" style="background:#3b6fd8">步行</span>沿 Beach Road、Purvis Street 走到 Nutmeg &amp; Clove，約 12 分鐘。</div></div><div class="stop alt"><div class="num" style="background:#3b6fd8">備</div>
+        <div>
+        <div class="n">備選：Nasi Lemak Ayam Taliwang（Plaza Singapura）椰漿飯<span class="alttag">備選</span></div>
+        <div class="d">68 Orchard Road, Plaza Singapura 6 樓 Kopitiam 美食廣場（#06-15/16/17）。2021 年起入選米其林指南的印尼風椰漿飯，招牌是 Taliwang 烤雞腿配三種辣椒醬。營業約 9:00–21:30，晚餐別太晚到。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Nasi%20Lemak%20Ayam%20Taliwang%20Plaza%20Singapura" target="_blank" rel="noopener">地圖</a><a href="https://www.taliwang.sg" target="_blank" rel="noopener">官網</a></div></div></div><div class="stop"><div class="num" style="background:#3b6fd8">10</div>
+        <div><div class="t">20:45</div>
+        <div class="n">Nutmeg &amp; Clove 酒吧（蒂娜指定）<span class="must">必去</span></div>
+        <div class="d">✅ 已訂位：1/2（六）20:45–22:45，3 人（確認信在訂位人信箱）。8 Purvis Street，以新加坡在地風味入酒的調酒吧，也有在地口味的下酒菜。座位保留 2 小時；只保留 15 分鐘，晚到要先打電話給店家。取消或改期要在 24 小時前，否則或未到會從登記的信用卡收費。每天 17:00–24:00，最後點餐 23:30。</div><div class="links"><a href="https://maps.app.goo.gl/rvfSS8BHaCJNeH1s5" target="_blank" rel="noopener">地圖</a></div></div></div><div class="leg"><div class="rail" style="border-color:#8c959b"></div><div class="txt"><span class="mode" style="background:#6b7a80">Grab</span>叫 Grab 回飯店約 20 分鐘。</div></div><div class="stop alt"><div class="num" style="background:#3b6fd8">備</div>
+        <div>
+        <div class="n">備選宵夜：梁記（巴生）肉骨茶 Leong Kee (Klang) Bak Kut Teh（Ed 推薦）<span class="alttag">備選</span></div>
+        <div class="d">251 Geylang Road，主打乾肉骨茶（Dry Bak Kut Teh）的馬來西亞巴生式肉骨茶，湯是濃郁的藥材湯，和松發的胡椒清湯完全不同。營業到凌晨約 1–2 點。喝完酒還有胃口的話，回飯店前叫 Grab 繞過去，多花約 10–15 分鐘。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Leong%20Kee%20Klang%20Bak%20Kut%20Teh%20251%20Geylang%20Road" target="_blank" rel="noopener">地圖</a></div></div></div><div class="stop"><div class="num" style="background:#1f2a2e">宿</div>
+        <div><div class="t">22:45</div>
+        <div class="n">回 布魯姆公寓式酒店 Bloom apart-hotel</div>
+        <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bloom%20Apartment%20Hotel%2C%20756%20Upper%20Serangoon%20Road%2C%20Singapore%20534626" target="_blank" rel="noopener">地圖</a></div></div></div></div><div class="day"><h2><span class="bar" style="background:#e08a1e"></span>D4 1/3（日）</h2>
+      <div class="theme">天天雞飯、Nylon 咖啡、環球影城、Baan Kanom Thai 泰式晚餐、Rich &amp; Good</div><div class="daytotal">當日門票每人約 NT$1,807</div><div class="stop"><div class="num" style="background:#1f2a2e">宿</div>
+        <div><div class="t">08:00</div>
+        <div class="n">布魯姆公寓式酒店 Bloom apart-hotel 出發</div>
+        <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bloom%20Apartment%20Hotel%2C%20756%20Upper%20Serangoon%20Road%2C%20Singapore%20534626" target="_blank" rel="noopener">地圖</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#e08a1e"></div><div class="txt"><span class="mode" style="background:#e08a1e">步行</span>約 8 分鐘（0.7 公里），從 D 出口進站</div></div><div class="stop st"><div class="num" style="background:#9900aa">M</div>
+        <div><div class="t">08:10</div>
+        <div class="n">實龍崗站 Serangoon（NE12/CC13）上車</div>
+        <div class="d">先去吃天天雞飯。</div></div></div><div class="leg"><div class="rail" style="border-color:#9900aa"></div><div class="txt"><span class="mode" style="background:#9900aa">地鐵</span>東北線（紫） 往 HarbourFront 方向，坐 9 站到歐南園站 Outram Park，約 22 分鐘</div></div><div class="stop st"><div class="num" style="background:#9d5b25">M</div>
+        <div><div class="t">08:35</div>
+        <div class="n">歐南園站 Outram Park（EW16/NE3/TE17）轉乘</div>
+        <div class="d">轉湯申–東海岸線（棕）。</div></div></div><div class="leg"><div class="rail" style="border-color:#9d5b25"></div><div class="txt"><span class="mode" style="background:#9d5b25">地鐵</span>湯申–東海岸線（棕） 往 Bayshore 方向，坐 1 站到麥士威站 Maxwell，約 2 分鐘</div></div><div class="stop st"><div class="num" style="background:#9d5b25">M</div>
+        <div><div class="t">08:40</div>
+        <div class="n">麥士威站 Maxwell（TE18）下車</div>
+        </div></div><div class="leg"><div class="rail walk" style="border-color:#e08a1e"></div><div class="txt"><span class="mode" style="background:#e08a1e">步行</span>出站就是 Maxwell 熟食中心，約 2 分鐘。</div></div><div class="stop"><div class="num" style="background:#e08a1e">1</div>
+        <div><div class="t">08:45</div>
+        <div class="n">天天海南雞飯 Tian Tian Hainanese Chicken Rice（Maxwell 總店）早餐</div>
+        <div class="d">Maxwell Food Centre #01-10/11，米其林必比登推薦。Google 地圖顯示 08:30–20:00，一早去排隊人最少；週一公休、只收現金。Maxwell 熟食中心很多攤位都只收現金，記得先準備新幣零錢。可以點半隻雞三人分著吃。</div><div class="links"><a href="https://maps.app.goo.gl/98ow2iU8BvzQD1re9" target="_blank" rel="noopener">地圖</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#e08a1e"></div><div class="txt"><span class="mode" style="background:#e08a1e">步行</span>往 Everton Park 走到 Nylon Coffee，約 10 分鐘。</div></div><div class="stop"><div class="num" style="background:#e08a1e">2</div>
+        <div><div class="t">09:10</div>
+        <div class="n">Nylon Coffee Roasters 咖啡外帶（Ed 推薦）</div>
+        <div class="d">4 Everton Park #01-40，組屋樓下的自烘咖啡老牌（2012 年開），曾入選亞洲 50 大咖啡店。店很小、以外帶和站著喝為主。週日 9:00 開門，外帶一杯帶去環球影城。週二公休。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Nylon%20Coffee%20Roasters%204%20Everton%20Park" target="_blank" rel="noopener">地圖</a><a href="https://nyloncoffee.sg" target="_blank" rel="noopener">官網</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#e08a1e"></div><div class="txt"><span class="mode" style="background:#e08a1e">步行</span>走到歐南園站，約 9 分鐘。</div></div><div class="stop st"><div class="num" style="background:#9900aa">M</div>
+        <div><div class="t">09:25</div>
+        <div class="n">歐南園站 Outram Park（EW16/NE3/TE17）上車</div>
+        <div class="d">往港灣站。</div></div></div><div class="leg"><div class="rail" style="border-color:#9900aa"></div><div class="txt"><span class="mode" style="background:#9900aa">地鐵</span>東北線（紫） 往 HarbourFront 方向，坐 1 站到港灣站 HarbourFront，約 3 分鐘</div></div><div class="stop st"><div class="num" style="background:#9900aa">M</div>
+        <div><div class="t">09:40</div>
+        <div class="n">港灣站 HarbourFront（NE1/CC29）下車</div>
+        <div class="d">出站後走進怡豐城，搭手扶梯上 3 樓的聖淘沙捷運站。</div></div></div><div class="leg"><div class="rail walk" style="border-color:#e08a1e"></div><div class="txt"><span class="mode" style="background:#e08a1e">步行</span>約 9 分鐘（0.71 公里），從 A 出口出站</div></div><div class="stop st"><div class="num" style="background:#0aa2c0">S</div>
+        <div><div class="t">09:50</div>
+        <div class="n">怡豐城站 VivoCity（聖淘沙捷運）上車</div>
+        <div class="d">入島車資 S$4，刷卡進站。</div></div></div><div class="leg"><div class="rail" style="border-color:#0aa2c0"></div><div class="txt"><span class="mode" style="background:#0aa2c0">捷運</span>聖淘沙捷運 往 Beach 方向，坐 1 站到名勝世界站 Resorts World，約 3 分鐘</div></div><div class="stop st"><div class="num" style="background:#0aa2c0">S</div>
+        <div><div class="t">09:55</div>
+        <div class="n">名勝世界站 Resorts World（聖淘沙捷運）下車</div>
+        </div></div><div class="leg"><div class="rail walk" style="border-color:#e08a1e"></div><div class="txt"><span class="mode" style="background:#e08a1e">步行</span>約 11 分鐘（0.72 公里）</div></div><div class="stop"><div class="num" style="background:#e08a1e">3</div>
+        <div><div class="t">10:00</div>
+        <div class="n">新加坡環球影城 Universal Studios Singapore<span class="cost">NT$1,807</span></div>
+        <div class="d">✅ 已買：Klook「1日門票＋送SGD 20餐飲券＆商品券」，每人約 NT$1,807（3 人 NT$5,421），這個方案只到 1/3。每人 2 張券：① 環球影城 S$10 餐飲／商品券，無最低消費、一筆可用多張，園區餐廳、餐車、商店都能用（星巴克、Oasis Spice Café、流動攤位、遊戲攤除外），閉園前 30 分鐘截止，出園前用掉；建議折小小兵辣椒蟹饅頭、Shrek 鬆餅或紀念品。② 名勝世界合作餐廳 S$10 券，單筆滿 S$50、一筆限 1 張，例如出園後去 Pierre Hermé 買馬卡龍，用不到也沒關係。結帳時出示 Klook 電子憑證。週日人比較多，開園就入場，熱門設施先玩，建議加購快速通關。玩法、設施暫停和必吃見上方「環球」按鈕。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Universal%20Studios%20Singapore" target="_blank" rel="noopener">地圖</a><a href="https://www.klook.com/zh-TW/activity/117-universal-studios-singapore/" target="_blank" rel="noopener">官網</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#e08a1e"></div><div class="txt"><span class="mode" style="background:#e08a1e">步行</span>約 10 分鐘（0.72 公里）</div></div><div class="stop st"><div class="num" style="background:#0aa2c0">S</div>
+        <div><div class="t">19:30</div>
+        <div class="n">名勝世界站 Resorts World（聖淘沙捷運）上車</div>
+        </div></div><div class="leg"><div class="rail" style="border-color:#0aa2c0"></div><div class="txt"><span class="mode" style="background:#0aa2c0">捷運</span>聖淘沙捷運 往 VivoCity 方向，坐 1 站到怡豐城站 VivoCity，約 3 分鐘</div></div><div class="stop st"><div class="num" style="background:#0aa2c0">S</div>
+        <div><div class="t">19:35</div>
+        <div class="n">怡豐城站 VivoCity（聖淘沙捷運）下車</div>
+        </div></div><div class="leg"><div class="rail walk" style="border-color:#e08a1e"></div><div class="txt"><span class="mode" style="background:#e08a1e">步行</span>約 9 分鐘（0.71 公里），從 A 出口進站</div></div><div class="stop st"><div class="num" style="background:#9900aa">M</div>
+        <div><div class="t">19:45</div>
+        <div class="n">港灣站 HarbourFront（NE1/CC29）上車</div>
+        </div></div><div class="leg"><div class="rail" style="border-color:#9900aa"></div><div class="txt"><span class="mode" style="background:#9900aa">地鐵</span>東北線（紫） 往 Punggol 方向，坐 6 站到花拉公園站 Farrer Park，約 15 分鐘</div></div><div class="stop st"><div class="num" style="background:#9900aa">M</div>
+        <div><div class="t">20:00</div>
+        <div class="n">花拉公園站 Farrer Park（NE8）下車</div>
+        </div></div><div class="leg"><div class="rail walk" style="border-color:#e08a1e"></div><div class="txt"><span class="mode" style="background:#e08a1e">步行</span>出站直通 City Square Mall B2。</div></div><div class="stop"><div class="num" style="background:#e08a1e">4</div>
+        <div><div class="t">20:05</div>
+        <div class="n">Rich &amp; Good Cake Shop（City Square Mall）</div>
+        <div class="d">180 Kitchener Road, City Square Mall B2，Rich &amp; Good 的第三家分店，就在花拉公園站樓上。營業時間我查不到確切資料，商場一般開到 22:00，晚上熱門口味可能已賣完，有就買來當宵夜。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Rich%20%26%20Good%20Cake%20Shop%20City%20Square%20Mall" target="_blank" rel="noopener">地圖</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#e08a1e"></div><div class="txt"><span class="mode" style="background:#e08a1e">步行</span>沿 Kitchener Road 往東走到 Jalan Besar 的 ARC380，約 12 分鐘（約 0.9 公里）。</div></div><div class="stop"><div class="num" style="background:#e08a1e">5</div>
+        <div><div class="t">20:20</div>
+        <div class="n">Baan Kanom Thai @ ARC380 泰式晚餐＋斑蘭小煎餅</div>
+        <div class="d">380 Jalan Besar, ARC380 #01-15，泰國夫妻開的小店。招牌是泰式斑蘭小煎餅 kanom krok bai toey（用自家斑蘭汁、花朵模具煎，10 個約 S$5.50），也有泰式脆煎餅、打拋豬飯、蟹肉蛋包炒飯、冬蔭功。週二至週日 11:00–15:00、16:00–22:00，週一公休；晚上 10 點打烊，別太晚點餐。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Baan%20Kanom%20Thai%20ARC380%20380%20Jalan%20Besar" target="_blank" rel="noopener">地圖</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#e08a1e"></div><div class="txt"><span class="mode" style="background:#e08a1e">步行</span>走回花拉公園站，約 12 分鐘。</div></div><div class="stop alt"><div class="num" style="background:#e08a1e">備</div>
+        <div>
+        <div class="n">備選：黃亞細肉骨茶 NG AH SIO Bak Kut Teh（Rangoon Road）（Ed 推薦）<span class="alttag">備選</span></div>
+        <div class="d">208 Rangoon Road，1955 年創立的潮州式胡椒肉骨茶老字號，從花拉公園站走路約 8 分鐘。營業時間說法不一（約 9:00–21:00 或 7:00–22:00）。1/4 中午已經排了松發，想換一間吃再來。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=NG%20AH%20SIO%20Bak%20Kut%20Teh%20208%20Rangoon%20Road" target="_blank" rel="noopener">地圖</a></div></div></div><div class="stop alt"><div class="num" style="background:#e08a1e">備</div>
+        <div>
+        <div class="n">備選：發傳人肉骨茶 Legendary Bak Kut Teh（Rangoon Road 本店）（Ed 推薦）<span class="alttag">備選</span></div>
+        <div class="d">154 Rangoon Road，跟黃亞細在同一條路上，牆上貼滿明星合照。約 11:00–22:00，週三公休。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Legendary%20Bak%20Kut%20Teh%20154%20Rangoon%20Road" target="_blank" rel="noopener">地圖</a></div></div></div><div class="stop st"><div class="num" style="background:#9900aa">M</div>
+        <div><div class="t">21:35</div>
+        <div class="n">花拉公園站 Farrer Park（NE8）上車</div>
+        <div class="d">回飯店。</div></div></div><div class="leg"><div class="rail" style="border-color:#9900aa"></div><div class="txt"><span class="mode" style="background:#9900aa">地鐵</span>東北線（紫） 往 Punggol 方向，坐 4 站到實龍崗站 Serangoon，約 10 分鐘</div></div><div class="stop st"><div class="num" style="background:#9900aa">M</div>
+        <div><div class="t">21:50</div>
+        <div class="n">實龍崗站 Serangoon（NE12/CC13）下車</div>
+        </div></div><div class="leg"><div class="rail walk" style="border-color:#e08a1e"></div><div class="txt"><span class="mode" style="background:#e08a1e">步行</span>約 9 分鐘（0.69 公里），從 D 出口出站</div></div><div class="stop alt"><div class="num" style="background:#e08a1e">備</div>
+        <div>
+        <div class="n">備案：NEX 美食街晚餐 Food Republic（B2）／Food Junction（4 樓）<span class="alttag">備選</span></div>
+        <div class="d">實龍崗站上面的 NEX 商場有兩個美食街：B2 的 Food Republic 和 4 樓的 Food Junction，都是每天 10:00–22:00，注意 21:30 後有些攤位會先收。太累不想在花拉公園站下車的話，直接搭回實龍崗、出站就能吃。3 人各點各的。吃完可以順便到 B2 的 Bengawan Solo（#B2-69，10:00–22:00）買斑蘭蛋糕當甜點，或到 24 小時的 FairPrice Xtra 補貨。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Food%20Republic%20NEX%20Serangoon" target="_blank" rel="noopener">地圖</a><a href="https://www.nex.com.sg" target="_blank" rel="noopener">官網</a></div></div></div><div class="stop alt"><div class="num" style="background:#e08a1e">備</div>
+        <div>
+        <div class="n">備案：(AI)Chomp Chomp 熟食中心<span class="alttag">備選</span></div>
+        <div class="d">1/4 晚餐會去這裡；今晚想先吃也可以：從 NEX 叫 Grab 約 10 分鐘，晚上 6 點到午夜。福建蝦麵、炒粿條、蠔煎、菜頭粿、烤魔鬼魚、沙爹、甘蔗汁一次補齊。各攤有些隔週公休，多數只收現金。吃完叫 Grab 回飯店約 10 分鐘。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Chomp%20Chomp%20Food%20Centre%2020%20Kensington%20Park%20Road" target="_blank" rel="noopener">地圖</a></div></div></div><div class="stop"><div class="num" style="background:#1f2a2e">宿</div>
+        <div><div class="t">22:00</div>
+        <div class="n">回 布魯姆公寓式酒店 Bloom apart-hotel</div>
+        <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bloom%20Apartment%20Hotel%2C%20756%20Upper%20Serangoon%20Road%2C%20Singapore%20534626" target="_blank" rel="noopener">地圖</a></div></div></div></div><div class="day"><h2><span class="bar" style="background:#8a5cc2"></span>D5 1/4（一）</h2>
+      <div class="theme">Apartment Coffee、武吉士一帶（回教堂、哈芝巷、Rich &amp; Good、Zam Zam）、松發肉骨茶、植物園、Nowhere Baths（女生）／Baker &amp; Cook（男生）、Chomp Chomp</div><div class="daytotal">當日門票每人約 NT$1,603</div><div class="stop alt"><div class="num" style="background:#8a5cc2">蒂</div>
+        <div><div class="t">08:00</div>
+        <div class="n">只有蒂娜：Jal Yoga Kovan 瑜珈（08:00 那堂）<span class="alttag">只有蒂娜</span></div>
+        <div class="d">其他人在飯店整理行李。在飯店附近（Kovan 商圈，步行約 3 分鐘；1F Yio Chu Kang Rd），週一至週五 07:30–21:00、週六日 08:00–17:00，WhatsApp 89778049。第一堂免費體驗要先填官網表單（每間分店名額 20 個），課表出發前再到官網訂課系統確認。今天 09:30 就要出門，選 08:00 那堂（約 1 小時，週一課表出發前確認），下課走回飯店，09:30 跟大家一起出發。</div><div class="links"><a href="https://share.google/SbnaseXq5QIfwzRo5" target="_blank" rel="noopener">地圖</a><a href="https://www.jalyoga.com.sg/" target="_blank" rel="noopener">官網</a></div></div></div><div class="stop"><div class="num" style="background:#1f2a2e">宿</div>
+        <div><div class="t">09:30</div>
+        <div class="n">布魯姆公寓式酒店 Bloom apart-hotel 出發</div>
+        <div class="d">最後一天，早上先把行李整理好再出門。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bloom%20Apartment%20Hotel%2C%20756%20Upper%20Serangoon%20Road%2C%20Singapore%20534626" target="_blank" rel="noopener">地圖</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#8a5cc2"></div><div class="txt"><span class="mode" style="background:#8a5cc2">步行</span>約 8 分鐘（0.7 公里），從 D 出口進站</div></div><div class="stop st"><div class="num" style="background:#9900aa">M</div>
+        <div><div class="t">09:35</div>
+        <div class="n">實龍崗站 Serangoon（NE12/CC13）上車</div>
+        <div class="d">往小印度。</div></div></div><div class="leg"><div class="rail" style="border-color:#9900aa"></div><div class="txt"><span class="mode" style="background:#9900aa">地鐵</span>東北線（紫） 往 HarbourFront 方向，坐 5 站到小印度站 Little India，約 10 分鐘</div></div><div class="stop st"><div class="num" style="background:#9900aa">M</div>
+        <div><div class="t">09:47</div>
+        <div class="n">小印度站 Little India（NE7/DT12）下車</div>
+        <div class="d">不用轉車，出站走過去。</div></div></div><div class="leg"><div class="rail walk" style="border-color:#8a5cc2"></div><div class="txt"><span class="mode" style="background:#8a5cc2">步行</span>從小印度站沿 Selegie Road 往南走到 Apartment Coffee，約 9 分鐘。</div></div><div class="stop"><div class="num" style="background:#8a5cc2">1</div>
+        <div><div class="t">10:00</div>
+        <div class="n">Apartment Coffee 手沖咖啡（Ed 推薦）</div>
+        <div class="d">139 Selegie Road #01-01，2026 世界百大咖啡店第 6 名、亞太第 1 名，主理人曾拿下世界沖煮大賽第 6 名。極簡白色空間，主打自家烘焙單品手沖，以內用為主。10:00 開門，坐約 35 分鐘。營業時間說法不一（有寫週四公休），而且年底 Google 地圖顯示 1/2 才開，出發前請先看 IG 確認 1/4 有開。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Apartment%20Coffee%20139%20Selegie%20Road" target="_blank" rel="noopener">地圖</a><a href="https://apartmentcoffee.co" target="_blank" rel="noopener">官網</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#8a5cc2"></div><div class="txt"><span class="mode" style="background:#8a5cc2">步行</span>沿 Selegie Road、Rochor Road 走到蘇丹回教堂，約 12 分鐘。</div></div><div class="stop"><div class="num" style="background:#8a5cc2">2</div>
+        <div><div class="t">10:50</div>
+        <div class="n">(AI)蘇丹回教堂 Sultan Mosque</div>
+        <div class="d">入內穿著要保守，禮拜時間不開放參觀。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Sultan%20Mosque%20Singapore" target="_blank" rel="noopener">地圖</a><a href="https://sultanmosque.sg" target="_blank" rel="noopener">官網</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#8a5cc2"></div><div class="txt"><span class="mode" style="background:#8a5cc2">步行</span>往南走到哈芝巷，約 3 分鐘。</div></div><div class="stop"><div class="num" style="background:#8a5cc2">3</div>
+        <div><div class="t">11:05</div>
+        <div class="n">哈芝巷 Haji Lane＆(AI)阿拉伯街 Arab Street</div>
+        <div class="d">彩色街屋、壁畫、文創小店、香水店。店大多 11 點後才開，早上人少，主要拍街景。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Haji%20Lane%20Singapore" target="_blank" rel="noopener">地圖</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#8a5cc2"></div><div class="txt"><span class="mode" style="background:#8a5cc2">步行</span>往北走一條街到 Kandahar Street，約 3 分鐘。</div></div><div class="stop"><div class="num" style="background:#8a5cc2">4</div>
+        <div><div class="t">11:20</div>
+        <div class="n">Rich &amp; Good Cake Shop（Kandahar Street 本店）</div>
+        <div class="d">24 Kandahar Street，1999 年起在這排老店屋的瑞士捲名店。招牌咖椰瑞士捲（斑蘭咖椰內餡）、斑蘭起司捲，約 S$12 一條。週一 10:30–17:00、週二至週六 9:00–17:00、週日公休；早上去比較不會賣完。不耐放，當天吃完。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Rich%20%26%20Good%20Cake%20Shop%2024%20Kandahar%20Street" target="_blank" rel="noopener">地圖</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#8a5cc2"></div><div class="txt"><span class="mode" style="background:#8a5cc2">步行</span>Zam Zam 在回教堂對面的 North Bridge Road，約 2 分鐘。</div></div><div class="stop"><div class="num" style="background:#8a5cc2">5</div>
+        <div><div class="t">11:35</div>
+        <div class="n">(AI)Zam Zam 印度煎餅 Murtabak</div>
+        <div class="d">697 North Bridge Road，百年老店，招牌是包肉餡的印度煎餅 Murtabak（雞肉、羊肉、牛肉可選），附咖哩醬。3 人分一份當點心，正餐留給松發。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Zam%20Zam%20Restaurant%20697%20North%20Bridge%20Road" target="_blank" rel="noopener">地圖</a></div></div></div><div class="leg"><div class="rail" style="border-color:#8c959b"></div><div class="txt"><span class="mode" style="background:#6b7a80">Grab</span>叫 Grab 到松發肉骨茶（新橋路）約 10 分鐘（3 人分攤）。</div></div><div class="stop"><div class="num" style="background:#8a5cc2">6</div>
+        <div><div class="t">12:15</div>
+        <div class="n">松發肉骨茶 Song Fa Bak Kut Teh（新橋路總店）午餐</div>
+        <div class="d">11 New Bridge Road，米其林必比登推薦的總店，胡椒味重的潮州式肉骨茶，湯可以續。中午常要排隊。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Song%20Fa%20Bak%20Kut%20Teh%2011%20New%20Bridge%20Road" target="_blank" rel="noopener">地圖</a><a href="https://songfa.com.sg" target="_blank" rel="noopener">官網</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#8a5cc2"></div><div class="txt"><span class="mode" style="background:#8a5cc2">步行</span>走到隔壁的 Clarke Quay Central 商場，約 3 分鐘。</div></div><div class="stop alt"><div class="num" style="background:#8a5cc2">備</div>
+        <div>
+        <div class="n">備案：發傳人肉骨茶 Legendary Bak Kut Teh（South Bridge Road 店）（Ed 推薦）<span class="alttag">備選</span></div>
+        <div class="d">46 South Bridge Road，Rangoon Road 老店的分店，就在松發附近，路線不用改。松發排太久可以改來這裡。營業時間說法不一（平日約 11:00–16:00、18:00–21:00），週一中午有開。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Legendary%20Bak%20Kut%20Teh%2046%20South%20Bridge%20Road" target="_blank" rel="noopener">地圖</a></div></div></div><div class="stop"><div class="num" style="background:#8a5cc2">7</div>
+        <div><div class="t">13:00</div>
+        <div class="n">Mr. Coconut（Clarke Quay Central）椰子奶昔</div>
+        <div class="d">Clarke Quay Central #01-37，每天 11:00–21:00。招牌椰子奶昔外帶邊走邊喝。你指定的 Guoco Tower 分店在丹戎巴葛，不在路線上，已放進備選。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Mr%20Coconut%20Clarke%20Quay%20Central" target="_blank" rel="noopener">地圖</a><a href="https://mrcoconut.sg" target="_blank" rel="noopener">官網</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#8a5cc2"></div><div class="txt"><span class="mode" style="background:#8a5cc2">步行</span>商場地下就是克拉碼頭站，約 2 分鐘。</div></div><div class="stop st"><div class="num" style="background:#9900aa">M</div>
+        <div><div class="t">13:10</div>
+        <div class="n">克拉碼頭站 Clarke Quay（NE5）上車</div>
+        <div class="d">往植物園。</div></div></div><div class="leg"><div class="rail" style="border-color:#9900aa"></div><div class="txt"><span class="mode" style="background:#9900aa">地鐵</span>東北線（紫） 往 HarbourFront 方向，坐 2 站到歐南園站 Outram Park，約 4 分鐘</div></div><div class="stop st"><div class="num" style="background:#9d5b25">M</div>
+        <div><div class="t">13:15</div>
+        <div class="n">歐南園站 Outram Park（EW16/NE3/TE17）轉乘</div>
+        <div class="d">轉湯申–東海岸線（棕）。</div></div></div><div class="leg"><div class="rail" style="border-color:#9d5b25"></div><div class="txt"><span class="mode" style="background:#9d5b25">地鐵</span>湯申–東海岸線（棕） 往 Woodlands North 方向，坐 5 站到納比雅站 Napier，約 10 分鐘</div></div><div class="stop st"><div class="num" style="background:#9d5b25">M</div>
+        <div><div class="t">13:30</div>
+        <div class="n">納比雅站 Napier（TE12）下車</div>
+        <div class="d">出站就在植物園東陵門（Tanglin Gate）附近。</div></div></div><div class="leg"><div class="rail walk" style="border-color:#8a5cc2"></div><div class="txt"><span class="mode" style="background:#8a5cc2">步行</span>約 7 分鐘（0.51 公里），從 2 號出口出站</div></div><div class="stop"><div class="num" style="background:#8a5cc2">8</div>
+        <div><div class="t">13:35</div>
+        <div class="n">新加坡植物園 Singapore Botanic Gardens（東陵門 Tanglin Gate 入園）</div>
+        <div class="d">UNESCO 世界遺產，免費入園，每天 5:00–24:00。從東陵門往北逛天鵝湖、音樂台、大草坪。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Singapore%20Botanic%20Gardens%20Tanglin%20Gate" target="_blank" rel="noopener">地圖</a><a href="https://www.nparks.gov.sg/sbg" target="_blank" rel="noopener">官網</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#8a5cc2"></div><div class="txt"><span class="mode" style="background:#8a5cc2">步行</span>約 17 分鐘（1.26 公里）</div></div><div class="stop"><div class="num" style="background:#8a5cc2">9</div>
+        <div><div class="t">14:30</div>
+        <div class="n">(AI)新加坡國家蘭花園 National Orchid Garden Singapore<span class="cost">NT$200</span></div>
+        <div class="d">植物園裡唯一要買票的區域，8:30–19:00（18:00 最後入場）。✅ 已買：Trip.com「門票（限外籍旅客）」1/4，每人 NT$200（3 人 NT$600），入口掃碼不用排隊。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=National%20Orchid%20Garden%20Singapore" target="_blank" rel="noopener">地圖</a><a href="https://www.nparks.gov.sg/sbg" target="_blank" rel="noopener">官網</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#8a5cc2"></div><div class="txt"><span class="mode" style="background:#8a5cc2">步行</span>約 27 分鐘（1.86 公里）</div></div><div class="stop"><div class="num" style="background:#8a5cc2">10</div>
+        <div><div class="t">16:30</div>
+        <div class="n">Nowhere Baths 湯屋（女生）<span class="must">必去</span><span class="cost">S$55 ≈ NT$1,403</span></div>
+        <div class="d">✅ 已訂 1/4 16:30，每人 S$55。登普西山上的現代湯屋，熱池、冷池、桑拿、蒸氣室，一次 2 小時，含毛巾和淋浴。週一整天是女性專場，女生來泡，價格跟平日一樣（2 小時約 S$55），比週末便宜。要穿泳衣（記得帶），須先上官網預約時段。週一 10:00–21:00。</div><div class="links"><a href="https://maps.app.goo.gl/LL25fW8DBeoZbLwk6" target="_blank" rel="noopener">地圖</a><a href="https://www.nowherebaths.com/" target="_blank" rel="noopener">官網</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#8a5cc2"></div><div class="txt"><span class="mode" style="background:#8a5cc2">步行</span>男生從湯屋走到 Baker &amp; Cook，約 5 分鐘。</div></div><div class="stop"><div class="num" style="background:#8a5cc2">11</div>
+        <div><div class="t">16:30</div>
+        <div class="n">Baker &amp; Cook（Dempsey）男生休息</div>
+        <div class="d">30C Loewen Road，登普西山綠樹環繞的烘焙咖啡館，有麵包、甜點、咖啡和簡餐。女生泡湯的 2 小時，男生在這裡坐著休息、吃點東西。週一到週五 08:00–21:30。</div><div class="links"><a href="https://maps.app.goo.gl/U5qGyKj6e36rX3At7" target="_blank" rel="noopener">地圖</a></div></div></div><div class="leg"><div class="rail" style="border-color:#8c959b"></div><div class="txt"><span class="mode" style="background:#6b7a80">Grab</span>18:30 女生泡完到這裡會合，叫 Grab 到 Chomp Chomp 約 25 分鐘（3 人分攤）。</div></div><div class="stop"><div class="num" style="background:#8a5cc2">12</div>
+        <div><div class="t">19:00</div>
+        <div class="n">(AI)Chomp Chomp 熟食中心 晚餐</div>
+        <div class="d">20 Kensington Park Road，實龍崗花園的夜間熟食中心，離飯店很近。福建蝦麵、炒粿條、蠔煎、菜頭粿、烤魔鬼魚、沙爹、甘蔗汁一次補齊。晚上 6 點到午夜，各攤有些隔週公休，多數只收現金。這間攤位休息太多的話，改去 NEX 美食街。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Chomp%20Chomp%20Food%20Centre%2020%20Kensington%20Park%20Road" target="_blank" rel="noopener">地圖</a></div></div></div><div class="leg"><div class="rail" style="border-color:#8c959b"></div><div class="txt"><span class="mode" style="background:#6b7a80">Grab</span>叫 Grab 回飯店約 10 分鐘。</div></div><div class="stop"><div class="num" style="background:#1f2a2e">宿</div>
+        <div><div class="t">20:30</div>
+        <div class="n">回 布魯姆公寓式酒店 Bloom apart-hotel</div>
+        <div class="d">最後一晚早點回來，把剩下的行李整理好。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bloom%20Apartment%20Hotel%2C%20756%20Upper%20Serangoon%20Road%2C%20Singapore%20534626" target="_blank" rel="noopener">地圖</a></div></div></div></div><div class="day"><h2><span class="bar" style="background:#8c959b"></span>D6 1/5（二）</h2>
+      <div class="theme">Ya Kun 早餐、星耀樟宜瀑布、伴手禮、返程</div><div class="stop"><div class="num" style="background:#1f2a2e">宿</div>
+        <div><div class="t">08:00</div>
+        <div class="n">布魯姆公寓式酒店 Bloom apart-hotel 退房</div>
+        <div class="d">前一晚先確認行李，早餐到機場吃 Ya Kun。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bloom%20Apartment%20Hotel%2C%20756%20Upper%20Serangoon%20Road%2C%20Singapore%20534626" target="_blank" rel="noopener">地圖</a></div></div></div><div class="leg"><div class="rail" style="border-color:#8c959b"></div><div class="txt"><span class="mode" style="background:#6b7a80">Grab</span>約 25 分鐘到樟宜 T1（酷航在第一航廈），3 人加行李可叫 6 人座車型。</div></div><div class="stop"><div class="num" style="background:#8c959b">1</div>
+        <div><div class="t">08:30</div>
+        <div class="n">(AI)樟宜機場 Changi Airport T1 報到、托運</div>
+        <div class="d">先辦好報到和托運行李，再去星耀樟宜，比較安心。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Changi%20Airport%20Terminal%201" target="_blank" rel="noopener">地圖</a><a href="https://www.changiairport.com" target="_blank" rel="noopener">官網</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#8c959b"></div><div class="txt"><span class="mode" style="background:#8c959b">步行</span>從 T1 出境大廳走連通道到星耀樟宜，約 5–10 分鐘。</div></div><div class="stop"><div class="num" style="background:#8c959b">2</div>
+        <div><div class="t">09:00</div>
+        <div class="n">亞坤咖椰吐司 Ya Kun Kaya Toast（星耀樟宜）早餐</div>
+        <div class="d">星耀樟宜 1 樓，每天 07:30–22:00（官網店家頁寫 #01-K206/207，聖誕活動頁寫 #01-230，以現場指標為準）。咖椰吐司配半熟蛋和咖啡，吃完剛好去看 10:00 的雨漩渦。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Ya%20Kun%20Kaya%20Toast%20Jewel%20Changi%20Airport" target="_blank" rel="noopener">地圖</a><a href="https://www.jewelchangiairport.com/en/dine/ya-kun-kaya-toast.html" target="_blank" rel="noopener">官網</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#8c959b"></div><div class="txt"><span class="mode" style="background:#8c959b">步行</span>在星耀樟宜館內走到中央的雨漩渦，約 3 分鐘。</div></div><div class="stop"><div class="num" style="background:#8c959b">3</div>
+        <div><div class="t">10:00</div>
+        <div class="n">星耀樟宜 Jewel Changi 雨漩渦瀑布 Rain Vortex<span class="must">必去</span></div>
+        <div class="d">雨漩渦 10:00 開始。星耀樟宜在出境管制外面，看完要回 T1 出關。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Jewel%20Changi%20Airport%20Rain%20Vortex" target="_blank" rel="noopener">地圖</a><a href="https://www.jewelchangiairport.com" target="_blank" rel="noopener">官網</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#8c959b"></div><div class="txt"><span class="mode" style="background:#8c959b">步行</span>在星耀樟宜館內逛伴手禮店。</div></div><div class="stop"><div class="num" style="background:#8c959b">4</div>
+        <div><div class="t">10:15</div>
+        <div class="n">(AI)伴手禮：斑蘭蛋糕、TWG 茶</div>
+        <div class="d">在星耀樟宜或 T1 出關後的商店買斑蘭蛋糕（例如 Bengawan Solo）和 TWG 茶葉。這兩樣可以帶上飛機；咖椰醬要在 1/2 先買好放托運。店家位置出發前在樟宜機場官網查。推薦 Rich &amp; Good Cake Shop（星耀樟宜 #01-232，每天 10:00–22:00）：招牌咖椰瑞士捲（斑蘭咖椰內餡）、斑蘭起司捲，網友說台灣朋友都很愛。不耐放，常溫要當天吃完，回台灣當晚就吃掉；熱門口味常賣完，10:00 開門就去買。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Jewel%20Changi%20Airport" target="_blank" rel="noopener">地圖</a></div></div></div><div class="leg"><div class="rail walk" style="border-color:#8c959b"></div><div class="txt"><span class="mode" style="background:#8c959b">步行</span>走回 T1 出境大廳，約 5–10 分鐘。</div></div><div class="stop"><div class="num" style="background:#8c959b">5</div>
+        <div><div class="t">10:45</div>
+        <div class="n">樟宜機場 Changi Airport T1 出關</div>
+        <div class="d">酷航 TR872 12:20 起飛，17:00 抵達桃園。最晚 11:00 前出關。</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Changi%20Airport%20Terminal%201" target="_blank" rel="noopener">地圖</a><a href="https://www.changiairport.com" target="_blank" rel="noopener">官網</a></div></div></div></div></div>
+    <div class="note">
+      地圖線條：<span class="k" style="border-top:4px solid #2e8b57"></span>步行路線　<span class="k" style="border-top:6px solid #fa9e0d"></span>搭地鐵（線路顏色）　<span class="k" style="border-top:5px solid #e0559a"></span>騎車　<span class="k" style="border-top:3px dashed #8c959b"></span>Grab　<span class="k" style="border-top:3px dashed #2e8b57;opacity:.6"></span>備選<br>
+      「M」是地鐵上下車站，「S」是聖淘沙捷運站。步行路線與時間用 OpenStreetMap 規劃，實際以現場為準；站數依路線編號推算，搭車時以月台顯示的方向與終點站為準。地鐵資料來自 OpenStreetMap（sgraildata）。點景點可在地圖上定位；「地圖」連到 Google 地圖導航，「官網」連到官方網站。
+    </div>
+  </aside>
+  
+</div>
+
+<div class="prep-bg" id="prepBg"><div class="prep" role="dialog" aria-label="行前準備">
+  <h3>行前準備與注意事項<button class="x" id="prepX" type="button" aria-label="關閉">✕</button></h3>
+  <div class="psub">打勾會記在這台手機／電腦上，方便逐項確認。</div>
+
+  <h4>證件與文件</h4>
+  <div class="ck">
+    <label><input type="checkbox"><span>護照（效期還有 6 個月以上）</span></label>
+    <label><input type="checkbox"><span>✅ 已完成：SG Arrival Card（入境卡），三人都已送出，確認信存在手機裡</span></label>
+    <label><input type="checkbox"><span>✅ 已完成：酷航線上報到（去程 TR873）。回程 TR872（1/5）要另外報到，出發前幾天會開放，在酷航 App 辦</span></label>
+    <label><input type="checkbox"><span>回程經濟艙的托運行李額度確認，不夠的話先加購</span></label>
+    <label><input type="checkbox"><span>✅ 已確認：布魯姆公寓式酒店訂房 OK；12/31 早上 8 點可以寄放行李；廚房有電磁爐和平底鍋，只適合簡單料理（有火災警報器，避免大火快炒、油煙）</span></label>
+    <label><input type="checkbox"><span>✅ 已完成：旅遊平安險</span></label>
+    <label><input type="checkbox"><span>感應式信用卡（Visa／Mastercard），可直接刷地鐵；一點新幣現金備用（Maxwell 等小販中心很多攤位只收現金）</span></label>
+  </div>
+
+  <h4>要先預約的票</h4>
+  <div class="ck">
+    <label><input type="checkbox"><span>✅ 已買：12/31 吉卜力工作室物語（Klook，3 人共 NT$3,987）</span></label>
+    <label><input type="checkbox"><span>✅ 已訂：1/4 Nowhere Baths 16:30（每人 S$55）</span></label>
+    <label><input type="checkbox"><span>✅ 已買：1/3 環球影城（Klook 含 S$20 餐飲券方案，3 人共 NT$5,421）</span></label>
+    <label><input type="checkbox"><span>✅ 已買：1/2 斜坡滑車（10:00，3 人共 NT$2,316）、哈利波特（13:00 時段，3 人共 NT$5,724）</span></label>
+    <label><input type="checkbox"><span>✅ 已買：12/31 濱海灣花園「花穹＋雲霧林（侏羅紀世界）」（3 人共 NT$2,178，不可取消）、1/1 國家美術館（3 人共 NT$1,050）、1/4 新加坡國家蘭花園（3 人共 NT$600）</span></label>
+  </div>
+
+  <h4>手機 App 與網路</h4>
+  <div class="ck">
+    <label><input type="checkbox"><span>✅ 已完成：eSIM 購買（出發前先安裝好，落地再開啟漫遊）</span></label>
+    <label><input type="checkbox"><span>Grab（叫車）：綁 Mastercard 信用卡，在新加坡輸入優惠碼 <b>MastercardTW</b>，可以免費拿 4 週 Grab Travel Pass</span></label>
+    <label><input type="checkbox"><span>✅ 已訂：1/1 Jigger &amp; Pony 22:00、1/2 Nutmeg &amp; Clove 20:45（3 人；要取消須 24 小時前）</span></label>
+    <label><input type="checkbox"><span>蒂娜：Jal Yoga Kovan 填免費體驗表單、用 WhatsApp 確認 1/2、1/4 早上課表</span></label>
+    <label><input type="checkbox"><span>Google 地圖：把這份行程網頁加到書籤</span></label>
+  </div>
+
+  <h4>衣物</h4>
+  <div class="ck">
+    <label><input type="checkbox"><span>夏天衣服：白天約 30°C、很潮濕，選透氣好乾的</span></label>
+    <label><input type="checkbox"><span>薄外套：室內和地鐵冷氣很強</span></label>
+    <label><input type="checkbox"><span>好走的鞋＋拖鞋（每天步行量不少）</span></label>
+    <label><input type="checkbox"><span><b class="warn">泳衣</b>：Nowhere Baths 一定要穿（女生 1/4 去）</span></label>
+  </div>
+
+  <h4>隨身用品</h4>
+  <div class="ck">
+    <label><input type="checkbox"><span>✅ 已準備：輕便雨衣、鞋套（奧斯丁帶）。12–1 月是雨季，常有午後大雨，另外可帶把折傘</span></label>
+    <label><input type="checkbox"><span>轉接頭：新加坡是英規三孔插座（G 型），電壓 230V</span></label>
+    <label><input type="checkbox"><span>行動電源：跨年夜卡位一整晚會用到</span></label>
+    <label><input type="checkbox"><span>✅ 已準備：野餐墊（跨年卡位，奧斯丁帶）。隨身水壺自己帶</span></label>
+    <label><input type="checkbox"><span>防曬、防蚊液、個人常備藥</span></label>
+  </div>
+
+  <h4>注意事項</h4>
+  <ol>
+    <li><b>不要在 7-Eleven 買瓶裝水</b>，到 FairPrice 等超市買便宜很多；NEX 商場的 FairPrice Xtra 24 小時營業。</li>
+    <li><b>盡量不要搭計程車</b>，很貴。以地鐵為主，真的要叫車就 3 人一起用 Grab 分攤。</li>
+    <li><b>帶雨傘</b>，12–1 月是雨季。</li>
+    <li><b>住宿冰箱冰冰塊／冰水</b>，出門用水壺裝，一整天都有冰水喝，也省下買水的錢。</li>
+    <li><b>搭手扶梯靠左站</b>，右邊留給趕路的人走。</li>
+    <li>地鐵、公車可以直接用感應式信用卡或手機刷，不用另外買卡；海外發行的卡每天會收 S$0.60 手續費。</li>
+    <li><b class="warn">電子菸絕對不要帶</b>：持有、使用都違法，入境時會檢查，罰款很重，機場有丟棄箱。</li>
+    <li>地鐵車廂內禁止飲食，被抓到會罰款。</li>
+    <li><b>搭公車</b>：<b class="warn">從前門上車</b>，<b class="warn">上車、下車都要刷卡</b>（下車沒刷會被扣最遠的車資），後門下車；車上一樣<b class="warn">不能喝水、不能吃東西</b>。</li>
+    <li>菜單價格寫「++」表示要另加 10% 服務費和 9% 消費稅；新加坡不用另外給小費。</li>
+    <li>熟食中心吃完要自己把餐盤拿去回收處。</li>
+    <li>咖椰醬超過 100ml 不能帶上飛機，1/2 買了要放托運行李（1/5 早上就托運）。</li>
+    <li>出發前一天再確認：Alani 跨年夜、174BINGO 和 Heartware 元旦的營業時間。</li>
+  </ol>
+</div></div>
+<div class="prep-bg" id="ussBg"><div class="prep" role="dialog" aria-label="環球影城攻略">
+  <h3>1/3 環球影城攻略<button class="x" id="ussX" type="button" aria-label="關閉">✕</button></h3>
+  <div class="psub">1/3（日）10:00 入園，19:20 出園去名勝世界站。週日人多，開園就進去。💰 我們的票每人各有一張 S$10 園區餐飲／商品券，吃東西、買紀念品時記得用（星巴克、Oasis Spice Café、流動攤位、遊戲攤不能用）。</div>
+  <h4>⚠️ 設施暫停</h4>
+  <ol>
+    <li><b class="warn">侏羅紀河流探險 Jurassic Park Rapids Adventure 停開維修</b>：2026/12/1 起關閉，到 2027 年中才會重新開放，1/3 不能玩。網路上的攻略影片多半還有它，那段跳過。</li>
+    <li>其他設施出發前和當天早上再用 App 確認一次，臨時維修會公告在 App 和官網。</li>
+  </ol>
+  <h4>💰 我們的票：每人 2 張 S$10 券</h4>
+  <div class="psub">結帳時出示 Klook 電子憑證（入園時每人要各自掃 QR Code）。兩張只能 1/3 當天用。</div>
+  <ol>
+    <li><b>① 環球影城 S$10 餐飲／商品券</b>（園區裡面用）
+      <ul>
+        <li>沒有最低消費，園區內的餐廳、餐車、商店都能用。</li>
+        <li><b class="warn">不能用：星巴克、Oasis Spice Café、流動攤位（推車小攤）、嘉年華遊戲攤</b>；不確定的店結帳前先問。</li>
+        <li>一筆可以同時用好幾張，3 人合買一份也行。</li>
+        <li><b class="warn">只能在開園時間內用，閉園前 30 分鐘停止兌換</b>，出園前要用掉。</li>
+        <li>建議：小小兵辣椒蟹饅頭（S$12，折完只補 S$2）、Shrek 鬆餅、餅乾怪獸大餅乾、紀念品。</li>
+      </ul></li>
+    <li><b>② 名勝世界合作餐廳 S$10 餐飲券</b>（園區外、名勝世界裡用）
+      <ul>
+        <li><b class="warn">單筆要滿 S$50</b>，<b>一筆只能用 1 張</b>（3 人都要用就得分 3 筆，各滿 S$50）。</li>
+        <li>只能在營業時間內兌換。</li>
+        <li>合作店：海之味水族餐廳、風水廷、Syun 春日本料理、泰悅坊、圈火鍋、火紋、Pierre Hermé、Moutarde by Paul Pairet、亞洲美食坊、The Collector's Bar 收藏家、桂玥餐廳、Ton Ton、Sundae Royale、時釀。</li>
+        <li>我們的用法：19:20 出園後、去名勝世界站搭車前，順路去 <b>Pierre Hermé</b> 買滿 S$50 的馬卡龍當伴手禮，或去 <b>Sundae Royale</b> 吃冰淇淋。晚餐在花拉公園，用不到也沒關係。</li>
+      </ul></li>
+  </ol>
+  <h4>📱 官方 App</h4>
+  <ol>
+    <li>App Store／Google Play 搜尋 <b>Universal Studios Singapore</b>，開發者要是 <b>Resorts World Sentosa</b>（不是名字很像的非官方「USS Waiting Time」）。</li>
+    <li>可以看即時排隊時間、表演場次（WaterWorld 幾點演）、互動地圖、餐廳營業時間。</li>
+    <li>出發前先下載。園區有免費 Wi-Fi「GuestWifi@RWS」，人多時會慢，用 eSIM 比較穩。</li>
+  </ol>
+  <h4>🎢 遊玩順序（進門往左，逆時針繞一圈）</h4>
+  <div class="psub">好萊塢 → 小小兵樂園 → 遙遠王國 → 失落的世界 → 古埃及 → 科幻城市 → 紐約，不走回頭路。</div>
+  <ol>
+    <li><b>10:00 神偷奶爸小黃人鬧翻天</b>（小小兵樂園）：進門往左直接去排，熱門設施開園排最划算。之後拍照、吃小小兵辣椒蟹饅頭。</li>
+    <li><b>11:15 遙遠王國</b>：史瑞克城堡拍照，路過就好。</li>
+    <li><b>11:45 未來水世界 WaterWorld</b>（失落的世界）：看 App 場次，中午前後有就先看，沒有就下午再回來；提早 15–20 分鐘入座，<b class="warn">前幾排會被潑濕</b>，不想濕坐後面。</li>
+    <li><b>12:30 午餐</b>：古埃及 Oasis Spice Café（這間<b class="warn">不能用 S$10 券</b>，自己付）。</li>
+    <li><b>13:15 木乃伊復仇記</b>（古埃及）：室內全黑高速雲霄飛車，還會倒退。</li>
+    <li><b>14:00 太空堡壘卡拉狄加：人類戰隊 HUMAN</b>（科幻城市）：坐式雲霄飛車，身高 125 cm 以上。</li>
+    <li><b>15:00 太空堡壘卡拉狄加：機械戰隊 CYLON</b>：腳懸空的倒吊式。園區最熱門，下午可能各排 1 小時上下；傍晚 17:30 後通常比較短，可以留到那時再排。</li>
+    <li><b>16:00 之後自由時間</b>：還沒看的 WaterWorld、喜歡的再玩一次、變形金剛 3D（室內）、紐約區聖誕音樂秀、好萊塢大道 10 公尺甜點聖誕樹（1/3 是聖誕活動最後一天）、買紀念品。</li>
+  </ol>
+  <h4>🍽️ 必吃</h4>
+  <ol>
+    <li><b>小小兵辣椒蟹饅頭</b>（小小兵樂園 Super Hungry Food Stand）：新加坡限定，2 個 S$12。同一攤的 Stuart 日式咖哩炸雞飯 S$19 可當正餐。</li>
+    <li><b>奶油雞印度香飯</b>（古埃及 Oasis Spice Café）：S$16，室內有冷氣，適合當午餐；不能用 S$10 券。</li>
+    <li><b>Shrek 鬆餅＋冰淇淋</b>（遙遠王國 Goldilocks）：S$16。</li>
+    <li><b>餅乾怪獸大餅乾</b>（紐約區 Me Want Cookies!）：S$7。</li>
+  </ol>
+  <h4>注意事項</h4>
+  <ol>
+    <li><b>快速通關</b>：週日太空堡壘排很久，三個人都想坐雲霄飛車的話，加購 Universal Express 很值得（園內或官網買）。</li>
+    <li><b>置物櫃</b>：太空堡壘、木乃伊上車前，手機和包包通常要放置物櫃，帶信用卡或零錢。</li>
+    <li><b>下雨</b>：下午可能有雷陣雨，先玩室內設施：木乃伊、小小兵、變形金剛、Shrek 4-D、芝麻街。雨衣、折傘帶著。</li>
+    <li><b>穿著</b>：褲裝＋運動鞋；長髮綁起來，雲霄飛車上帽子、墨鏡要收好。</li>
+  </ol>
+</div></div>
+
+<div class="prep-bg" id="wearBg"><div class="prep" role="dialog" aria-label="女生穿搭注意事項">
+  <h3>女生穿搭注意事項<button class="x" id="wearX" type="button" aria-label="關閉">✕</button></h3>
+  <div class="psub">新加坡 12–1 月是雨季：天氣悶熱、常有雷陣雨，室內冷氣很強。</div>
+  <h4>☀️ 那幾天的天氣預報</h4>
+  <div class="wdays"><div class="wd"><div class="wdt">12/31（四）</div><div class="wem">🌧️</div><div class="wtx">雨</div><div class="wtp">🌡️ 26–30°C</div><div class="wrn">☔ 白天 75%｜🌙 夜 70%</div><div class="wtip">跨年夜可能下雨，雨衣、野餐墊備好</div></div><div class="wd"><div class="wdt">1/1（五）</div><div class="wem">🌦️</div><div class="wtx">毛毛雨</div><div class="wtp">🌡️ 25–28°C</div><div class="wrn">☔ 白天 75%｜🌙 夜 55%</div><div class="wtip">較涼，室內冷氣處帶外套</div></div><div class="wd"><div class="wdt">1/2（六）</div><div class="wem">⛅</div><div class="wtx">多雲</div><div class="wtp">🌡️ 25–30°C</div><div class="wrn">☔ 白天 20%｜🌙 夜 15%</div><div class="wtip">滑車好天氣</div></div><div class="wd"><div class="wdt">1/3（日）</div><div class="wem">⛈️</div><div class="wtx">午後雷雨</div><div class="wtp">🌡️ 26–32°C</div><div class="wrn">☔ 白天 45%｜🌙 夜 15%</div><div class="wtip">最熱的一天，防曬、補水</div></div><div class="wd"><div class="wdt">1/4（一）</div><div class="wem">🌤️</div><div class="wtx">晴時多雲</div><div class="wtp">🌡️ 26–31°C</div><div class="wrn">☔ 白天 25%｜🌙 夜 35%</div><div class="wtip">晚上可能有雷雨</div></div><div class="wd"><div class="wdt">1/5（二）</div><div class="wem">⛈️</div><div class="wtx">雷陣雨</div><div class="wtp">🌡️ 26–30°C</div><div class="wrn">☔ 白天 55%｜🌙 夜 55%</div><div class="wtip">去機場預留塞車時間</div></div></div>
+  <div class="psub">預報取自 12/29，越接近出發越準；出發前再看新加坡氣象局 weather.gov.sg 或 myENV App。🌡️ 低溫約清晨、高溫約午後。</div>
+  <h4>共通原則</h4>
+  <ol>
+    <li><b>衣服</b>：選透氣、快乾、不怕皺的材質（棉麻、排汗衣）。牛仔褲悶熱、淋濕難乾，盡量少帶。</li>
+    <li><b>薄外套</b>：商場、地鐵、雲霧林、餐廳冷氣很強，帶一件薄外套或開襟衫。</li>
+    <li><b>鞋子</b>：每天走很多路，以好走的運動鞋為主；再帶一雙可以泡水的涼鞋，下雨或鞋子濕了可以換。</li>
+    <li><b>包包</b>：斜背小包，空出雙手，人多的地方也比較安全。</li>
+    <li><b>雨具</b>：輕便雨衣奧斯丁有帶；女生再各帶一把折傘，也能當陽傘。</li>
+  </ol>
+  <h4>逐天提醒</h4>
+  <ol>
+    <li><b>12/31 跨年</b>：白天逛濱海灣花園，晚上要在野餐墊上坐好幾個小時，<b>褲裝或長度夠的裙子</b>比較方便；穿好走的鞋，雨衣隨身帶。</li>
+    <li><b>1/1 美術館＋酒吧</b>：晚上 22:00 去 Jigger &amp; Pony，穿白天到晚上都適合的洋裝，或上衣配長裙，加件小外套。酒吧限 18 歲以上，記得帶證件。</li>
+    <li><b>1/2 斜坡滑車＋調酒</b>：<b class="warn">滑車要穿褲裝</b>（座位低、要戴安全帽、坐吊椅上山），長裙、寬鬆長圍巾容易卡到；長髮綁起來。晚上 Nutmeg &amp; Clove 可帶件上衣替換。蒂娜早上瑜珈穿瑜珈服。</li>
+    <li><b>1/3 環球影城</b>：整天排隊、坐雲霄飛車，<b>褲裝＋運動鞋</b>最輕鬆；侏羅紀急流暫停中，不會玩到濕的設施（WaterWorld 別坐前排就好）；下午可能有雷陣雨，雨衣、折傘帶著。</li>
+    <li><b>1/4 回教堂＋湯屋</b>：<b class="warn">進蘇丹回教堂要遮住肩膀和膝蓋</b>，穿長褲或長裙配有袖上衣，或帶薄外套、披巾。Nowhere Baths <b class="warn">一定要穿泳衣</b>（週一女性專場也一樣），毛巾和盥洗用品館內有。</li>
+    <li><b>1/5 回程</b>：穿舒服的衣服加外套，飛機上冷氣很冷。</li>
+  </ol>
+  <h4>要特別帶的東西</h4>
+  <div class="ck">
+    <label><input type="checkbox"><span>泳衣（1/4 湯屋）</span></label>
+    <label><input type="checkbox"><span>瑜珈服（蒂娜）</span></label>
+    <label><input type="checkbox"><span>可以遮肩、遮膝的衣服或披巾（1/4 回教堂）</span></label>
+    <label><input type="checkbox"><span>薄外套或開襟衫</span></label>
+    <label><input type="checkbox"><span>好走的運動鞋＋可碰水的涼鞋</span></label>
+    <label><input type="checkbox"><span>髮圈（滑車戴安全帽）</span></label>
+    <label><input type="checkbox"><span>折傘</span></label>
+  </div>
+</div></div>
+
+
+
+
+
+
+
+</body></html>
